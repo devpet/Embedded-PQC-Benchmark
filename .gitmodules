@@ -1,0 +1,13 @@
+[submodule "firmware/third_party/wolfssl"]
+	path = firmware/third_party/wolfssl
+	url = https://github.com/wolfSSL/wolfssl.git
+[submodule "firmware/third_party/openssl"]
+	path = firmware/third_party/openssl
+	url = https://github.com/openssl/openssl.git
+	branch = openssl-3.5
+[submodule "firmware/third_party/mlkem-native"]
+	path = firmware/third_party/mlkem-native
+	url = https://github.com/pq-code-package/mlkem-native.git
+[submodule "firmware/third_party/hal_rpi_pico"]
+	path = firmware/third_party/hal_rpi_pico
+	url = https://github.com/zephyrproject-rtos/hal_rpi_pico.git

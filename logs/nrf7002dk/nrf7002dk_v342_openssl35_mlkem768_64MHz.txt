@@ -1,0 +1,107 @@
+[OpenSSL 3.5 ML-KEM-768] round 0, KAT tc_id=26, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1501,136,1106757,ok
+csv,0,keygen,1,cold,1458,136,1106808,ok
+csv,0,keygen,2,cold,1464,136,1106810,ok
+csv,0,keygen,3,warm,1464,136,1106810,ok
+csv,0,keygen,4,warm,1455,136,1106804,ok
+csv,0,keygen,5,warm,1455,136,1106804,ok
+csv,0,keygen,6,warm,1455,136,1106804,ok
+csv,0,keygen,7,warm,1455,136,1106804,ok
+csv,0,keygen,8,warm,1455,136,1106804,ok
+csv,0,keygen,9,warm,1455,136,1106804,ok
+csv,0,keygen,10,warm,1455,136,1106804,ok
+csv,0,keygen,11,warm,1455,136,1106804,ok
+csv,0,keygen,12,warm,1455,136,1106804,ok
+csv,0,keygen,13,warm,1455,136,1106804,ok
+csv,0,keygen,14,warm,1455,136,1106804,ok
+csv,0,keygen,15,warm,1455,136,1106804,ok
+csv,0,keygen,16,warm,1455,136,1106804,ok
+csv,0,keygen,17,warm,1455,136,1106804,ok
+csv,0,keygen,18,warm,1455,136,1106804,ok
+csv,0,keygen,19,warm,1455,136,1106804,ok
+csv,0,keygen,20,warm,1455,136,1106804,ok
+csv,0,keygen,21,warm,1455,136,1106804,ok
+csv,0,keygen,22,warm,1455,136,1106804,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1106804,med=1106804,max=1106810,med_us=17293
+csv,0,encaps,0,cold,1499,642350,636203,ok
+csv,0,encaps,1,cold,1457,642251,636177,ok
+csv,0,encaps,2,cold,1463,642252,636177,ok
+csv,0,encaps,3,warm,1463,642252,636177,ok
+csv,0,encaps,4,warm,1454,642251,636177,ok
+csv,0,encaps,5,warm,1454,642251,636177,ok
+csv,0,encaps,6,warm,1454,642251,636177,ok
+csv,0,encaps,7,warm,1454,642251,636177,ok
+csv,0,encaps,8,warm,1454,642251,636177,ok
+csv,0,encaps,9,warm,1454,642251,636177,ok
+csv,0,encaps,10,warm,1454,642251,636177,ok
+csv,0,encaps,11,warm,1454,642251,636177,ok
+csv,0,encaps,12,warm,1454,642251,636177,ok
+csv,0,encaps,13,warm,1454,642251,636177,ok
+csv,0,encaps,14,warm,1454,642251,636177,ok
+csv,0,encaps,15,warm,1454,642251,636177,ok
+csv,0,encaps,16,warm,1454,642251,636177,ok
+csv,0,encaps,17,warm,1454,642251,636177,ok
+csv,0,encaps,18,warm,1454,642251,636177,ok
+csv,0,encaps,19,warm,1454,642251,636177,ok
+csv,0,encaps,20,warm,1454,642251,636177,ok
+csv,0,encaps,21,warm,1454,642251,636177,ok
+csv,0,encaps,22,warm,1454,642251,636177,ok
+sum,0,encaps,warm_runs=20,fails=0,min=636177,med=636177,max=636177,med_us=9940
+csv,0,decaps,0,cold,1497,652485,1032289,ok
+csv,0,decaps,1,cold,1471,652508,1032297,ok
+csv,0,decaps,2,cold,1477,652508,1032297,ok
+csv,0,decaps,3,warm,1477,652508,1032297,ok
+csv,0,decaps,4,warm,1468,652508,1032297,ok
+csv,0,decaps,5,warm,1468,652508,1032297,ok
+csv,0,decaps,6,warm,1468,652508,1032297,ok
+csv,0,decaps,7,warm,1468,652508,1032297,ok
+csv,0,decaps,8,warm,1468,652508,1032297,ok
+csv,0,decaps,9,warm,1468,652508,1032297,ok
+csv,0,decaps,10,warm,1468,652508,1032297,ok
+csv,0,decaps,11,warm,1468,652508,1032297,ok
+csv,0,decaps,12,warm,1468,652508,1032297,ok
+csv,0,decaps,13,warm,1468,652508,1032297,ok
+csv,0,decaps,14,warm,1468,652508,1032297,ok
+csv,0,decaps,15,warm,1468,652508,1032297,ok
+csv,0,decaps,16,warm,1468,652508,1032297,ok
+csv,0,decaps,17,warm,1468,652508,1032297,ok
+csv,0,decaps,18,warm,1468,652508,1032297,ok
+csv,0,decaps,19,warm,1468,652508,1032297,ok
+csv,0,decaps,20,warm,1468,652508,1032297,ok
+csv,0,decaps,21,warm,1468,652508,1032297,ok
+csv,0,decaps,22,warm,1468,652508,1032297,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1032297,med=1032297,max=1032297,med_us=16129
+csv,0,decaps_rej,0,cold,1498,652455,1032572,ok
+csv,0,decaps_rej,1,cold,1471,652533,1032308,ok
+csv,0,decaps_rej,2,cold,1477,652510,1032308,ok
+csv,0,decaps_rej,3,warm,1477,652510,1032308,ok
+csv,0,decaps_rej,4,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,5,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,6,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,7,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,8,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,9,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,10,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,11,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,12,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,13,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,14,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,15,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,16,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,17,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,18,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,19,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,20,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,21,warm,1468,652510,1032308,ok
+csv,0,decaps_rej,22,warm,1468,652510,1032308,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1032308,med=1032308,max=1032308,med_us=16129
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-KEM-768 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=1106804 (17.29 ms) | prep=136 | prep+op=1106940 | range=6 | cold0=-47 | init=1455
+  encaps     op=636177 (9.94 ms) | prep=642251 | prep+op=1278428 | range=0 | cold0=26 | init=1454
+  decaps     op=1032297 (16.12 ms) | prep=652508 | prep+op=1684805 | range=0 | cold0=-8 | init=1468
+  decaps_rej op=1032308 (16.12 ms) | prep=652510 | prep+op=1684818 | range=0 | cold0=264 | init=1468
+  decaps/keygen ratio (op): 0.93x
+  decaps_rej - decaps median delta: 11 cycles

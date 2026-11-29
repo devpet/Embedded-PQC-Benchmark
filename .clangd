@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: firmware/build_nrf7002dk/firmware
+  Remove:
+    - -fno-printf-return-value
+    - -mfp16-format=ieee
+    - -fno-reorder-functions
+    - --param=min-pagesize=0
+    - -fno-defer-pop
+    - -specs=picolibc.specs
+    - -mtp=soft

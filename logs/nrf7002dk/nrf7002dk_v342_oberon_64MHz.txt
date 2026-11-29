@@ -1,0 +1,364 @@
+*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***
+*** Using Zephyr OS v4.4.2-9133dab6b066 ***
+=== Running Nordic/Oberon PSA Crypto ML-KEM-512 Tests ===
+  [PASS] Oberon ML-KEM-512 param_sizes (ek=800, dk=1632, ct=768, ss=32)
+  [PASS] Oberon ML-KEM-512 kat_keygen (tc_id=1)
+  [PASS] Oberon ML-KEM-512 kat_encaps_decaps_exact (ct & ss match)
+  [PASS] Oberon ML-KEM-512 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] Oberon ML-KEM-512 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-KEM-512 (import seed -> export pk == KAT -> encaps/decaps/rej)
+
+=== Running Nordic/Oberon PSA Crypto ML-KEM-768 Tests ===
+  [PASS] Oberon ML-KEM-768 param_sizes (ek=1184, dk=2400, ct=1088, ss=32)
+  [PASS] Oberon ML-KEM-768 kat_keygen (25/25 NIST ACVP vectors)
+  [PASS] Oberon ML-KEM-768 kat_encaps_decaps (tc_id=26, fixed m=0x00..0x1F)
+  [PASS] Oberon ML-KEM-768 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-KEM-768 (import seed -> export pk == KAT -> encaps/decaps/rej)
+
+=== Running Nordic/Oberon PSA Crypto ML-KEM-1024 Tests ===
+  [PASS] Oberon ML-KEM-1024 param_sizes (ek=1568, dk=3168, ct=1568, ss=32)
+  [PASS] Oberon ML-KEM-1024 kat_keygen (tc_id=1)
+  [PASS] Oberon ML-KEM-1024 kat_encaps_decaps_exact (ct & ss match)
+  [PASS] Oberon ML-KEM-1024 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] Oberon ML-KEM-1024 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-KEM-1024 (import seed -> export pk == KAT -> encaps/decaps/rej)
+
+=== Running Nordic/Oberon ML-KEM Cycle Benchmarks ===
+
+--- Nordic/Oberon ocrypto ML-KEM-512 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,370198,ok
+csv,0,keygen,1,cold,0,0,369713,ok
+csv,0,keygen,2,cold,0,0,370056,ok
+csv,0,keygen,3,warm,0,0,369698,ok
+csv,0,keygen,4,warm,0,0,370067,ok
+csv,0,keygen,5,warm,0,0,369723,ok
+csv,0,keygen,6,warm,0,0,369711,ok
+csv,0,keygen,7,warm,0,0,370076,ok
+csv,0,keygen,8,warm,0,0,369711,ok
+csv,0,keygen,9,warm,0,0,370076,ok
+csv,0,keygen,10,warm,0,0,369718,ok
+csv,0,keygen,11,warm,0,0,369711,ok
+csv,0,keygen,12,warm,0,0,370076,ok
+csv,0,keygen,13,warm,0,0,369711,ok
+csv,0,keygen,14,warm,0,0,370076,ok
+csv,0,keygen,15,warm,0,0,369723,ok
+csv,0,keygen,16,warm,0,0,369711,ok
+csv,0,keygen,17,warm,0,0,370076,ok
+csv,0,keygen,18,warm,0,0,369711,ok
+csv,0,keygen,19,warm,0,0,370076,ok
+csv,0,keygen,20,warm,0,0,369723,ok
+csv,0,keygen,21,warm,0,0,369711,ok
+csv,0,keygen,22,warm,0,0,370076,ok
+sum,0,keygen,warm_runs=20,fails=0,min=369698,med=369723,max=370076,med_us=5776
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,3179,373053,ok
+csv,0,encaps,1,cold,0,3168,372523,ok
+csv,0,encaps,2,cold,0,3168,372916,ok
+csv,0,encaps,3,warm,0,3168,372530,ok
+csv,0,encaps,4,warm,0,3168,372936,ok
+csv,0,encaps,5,warm,0,3168,372543,ok
+csv,0,encaps,6,warm,0,3168,372542,ok
+csv,0,encaps,7,warm,0,3168,372936,ok
+csv,0,encaps,8,warm,0,3168,372542,ok
+csv,0,encaps,9,warm,0,3168,372936,ok
+csv,0,encaps,10,warm,0,3168,372543,ok
+csv,0,encaps,11,warm,0,3168,372936,ok
+csv,0,encaps,12,warm,0,3168,372543,ok
+csv,0,encaps,13,warm,0,3168,372542,ok
+csv,0,encaps,14,warm,0,3168,372936,ok
+csv,0,encaps,15,warm,0,3168,372542,ok
+csv,0,encaps,16,warm,0,3168,372936,ok
+csv,0,encaps,17,warm,0,3168,372543,ok
+csv,0,encaps,18,warm,0,3168,372936,ok
+csv,0,encaps,19,warm,0,3168,372543,ok
+csv,0,encaps,20,warm,0,3168,372542,ok
+csv,0,encaps,21,warm,0,3168,372936,ok
+csv,0,encaps,22,warm,0,3168,372542,ok
+sum,0,encaps,warm_runs=20,fails=0,min=372530,med=372543,max=372936,med_us=5820
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,411996,ok
+csv,0,decaps,1,cold,0,0,411871,ok
+csv,0,decaps,2,cold,0,0,411515,ok
+csv,0,decaps,3,warm,0,0,411870,ok
+csv,0,decaps,4,warm,0,0,411528,ok
+csv,0,decaps,5,warm,0,0,411883,ok
+csv,0,decaps,6,warm,0,0,411528,ok
+csv,0,decaps,7,warm,0,0,411883,ok
+csv,0,decaps,8,warm,0,0,411528,ok
+csv,0,decaps,9,warm,0,0,411528,ok
+csv,0,decaps,10,warm,0,0,411883,ok
+csv,0,decaps,11,warm,0,0,411528,ok
+csv,0,decaps,12,warm,0,0,411883,ok
+csv,0,decaps,13,warm,0,0,411528,ok
+csv,0,decaps,14,warm,0,0,411883,ok
+csv,0,decaps,15,warm,0,0,411528,ok
+csv,0,decaps,16,warm,0,0,411883,ok
+csv,0,decaps,17,warm,0,0,411528,ok
+csv,0,decaps,18,warm,0,0,411883,ok
+csv,0,decaps,19,warm,0,0,411528,ok
+csv,0,decaps,20,warm,0,0,411528,ok
+csv,0,decaps,21,warm,0,0,411883,ok
+csv,0,decaps,22,warm,0,0,411528,ok
+sum,0,decaps,warm_runs=20,fails=0,min=411528,med=411528,max=411883,med_us=6430
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,411984,ok
+csv,0,decaps_rej,1,cold,0,0,411869,ok
+csv,0,decaps_rej,2,cold,0,0,411513,ok
+csv,0,decaps_rej,3,warm,0,0,411868,ok
+csv,0,decaps_rej,4,warm,0,0,411526,ok
+csv,0,decaps_rej,5,warm,0,0,411881,ok
+csv,0,decaps_rej,6,warm,0,0,411526,ok
+csv,0,decaps_rej,7,warm,0,0,411881,ok
+csv,0,decaps_rej,8,warm,0,0,411526,ok
+csv,0,decaps_rej,9,warm,0,0,411881,ok
+csv,0,decaps_rej,10,warm,0,0,411526,ok
+csv,0,decaps_rej,11,warm,0,0,411881,ok
+csv,0,decaps_rej,12,warm,0,0,411526,ok
+csv,0,decaps_rej,13,warm,0,0,411881,ok
+csv,0,decaps_rej,14,warm,0,0,411526,ok
+csv,0,decaps_rej,15,warm,0,0,411881,ok
+csv,0,decaps_rej,16,warm,0,0,411526,ok
+csv,0,decaps_rej,17,warm,0,0,411881,ok
+csv,0,decaps_rej,18,warm,0,0,411526,ok
+csv,0,decaps_rej,19,warm,0,0,411881,ok
+csv,0,decaps_rej,20,warm,0,0,411526,ok
+csv,0,decaps_rej,21,warm,0,0,411881,ok
+csv,0,decaps_rej,22,warm,0,0,411526,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=411526,med=411868,max=411881,med_us=6435
+
+--- Nordic/Oberon ocrypto ML-KEM-512 Summary (warm medians) ---
+  keygen     op=369723 (5.77 ms) | prep=0 | range=378 | cold0=475
+  encaps     op=372543 (5.82 ms) | prep=3168 | range=406 | cold0=510
+  decaps     op=411528 (6.43 ms) | prep=0 | range=355 | cold0=468
+  decaps_rej op=411868 (6.43 ms) | prep=0 | range=355 | cold0=116
+  decaps_rej - decaps median delta: 340 cycles
+
+--- Nordic/Oberon ocrypto ML-KEM-768 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,595824,ok
+csv,0,keygen,1,cold,0,0,595756,ok
+csv,0,keygen,2,cold,0,0,595345,ok
+csv,0,keygen,3,warm,0,0,595755,ok
+csv,0,keygen,4,warm,0,0,595359,ok
+csv,0,keygen,5,warm,0,0,595769,ok
+csv,0,keygen,6,warm,0,0,595359,ok
+csv,0,keygen,7,warm,0,0,595769,ok
+csv,0,keygen,8,warm,0,0,595359,ok
+csv,0,keygen,9,warm,0,0,595769,ok
+csv,0,keygen,10,warm,0,0,595359,ok
+csv,0,keygen,11,warm,0,0,595781,ok
+csv,0,keygen,12,warm,0,0,595371,ok
+csv,0,keygen,13,warm,0,0,595781,ok
+csv,0,keygen,14,warm,0,0,595371,ok
+csv,0,keygen,15,warm,0,0,595781,ok
+csv,0,keygen,16,warm,0,0,595371,ok
+csv,0,keygen,17,warm,0,0,595781,ok
+csv,0,keygen,18,warm,0,0,595371,ok
+csv,0,keygen,19,warm,0,0,595781,ok
+csv,0,keygen,20,warm,0,0,595371,ok
+csv,0,keygen,21,warm,0,0,595781,ok
+csv,0,keygen,22,warm,0,0,595371,ok
+sum,0,keygen,warm_runs=20,fails=0,min=595359,med=595755,max=595781,med_us=9308
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,4682,622176,ok
+csv,0,encaps,1,cold,0,4676,622044,ok
+csv,0,encaps,2,cold,0,4636,621693,ok
+csv,0,encaps,3,warm,0,4676,622051,ok
+csv,0,encaps,4,warm,0,4636,621704,ok
+csv,0,encaps,5,warm,0,4676,622062,ok
+csv,0,encaps,6,warm,0,4636,621704,ok
+csv,0,encaps,7,warm,0,4676,622062,ok
+csv,0,encaps,8,warm,0,4636,621704,ok
+csv,0,encaps,9,warm,0,4676,622062,ok
+csv,0,encaps,10,warm,0,4636,621704,ok
+csv,0,encaps,11,warm,0,4676,622062,ok
+csv,0,encaps,12,warm,0,4636,621704,ok
+csv,0,encaps,13,warm,0,4676,622062,ok
+csv,0,encaps,14,warm,0,4636,621704,ok
+csv,0,encaps,15,warm,0,4676,622062,ok
+csv,0,encaps,16,warm,0,4636,621704,ok
+csv,0,encaps,17,warm,0,4676,622062,ok
+csv,0,encaps,18,warm,0,4636,621704,ok
+csv,0,encaps,19,warm,0,4676,622062,ok
+csv,0,encaps,20,warm,0,4636,621704,ok
+csv,0,encaps,21,warm,0,4676,622062,ok
+csv,0,encaps,22,warm,0,4636,621704,ok
+sum,0,encaps,warm_runs=20,fails=0,min=621704,med=622051,max=622062,med_us=9719
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,673171,ok
+csv,0,decaps,1,cold,0,0,672988,ok
+csv,0,decaps,2,cold,0,0,672639,ok
+csv,0,decaps,3,warm,0,0,672987,ok
+csv,0,decaps,4,warm,0,0,672653,ok
+csv,0,decaps,5,warm,0,0,673001,ok
+csv,0,decaps,6,warm,0,0,672653,ok
+csv,0,decaps,7,warm,0,0,673001,ok
+csv,0,decaps,8,warm,0,0,672653,ok
+csv,0,decaps,9,warm,0,0,673001,ok
+csv,0,decaps,10,warm,0,0,672653,ok
+csv,0,decaps,11,warm,0,0,673001,ok
+csv,0,decaps,12,warm,0,0,672653,ok
+csv,0,decaps,13,warm,0,0,673001,ok
+csv,0,decaps,14,warm,0,0,672653,ok
+csv,0,decaps,15,warm,0,0,673001,ok
+csv,0,decaps,16,warm,0,0,672653,ok
+csv,0,decaps,17,warm,0,0,673001,ok
+csv,0,decaps,18,warm,0,0,672653,ok
+csv,0,decaps,19,warm,0,0,673001,ok
+csv,0,decaps,20,warm,0,0,672653,ok
+csv,0,decaps,21,warm,0,0,673001,ok
+csv,0,decaps,22,warm,0,0,672653,ok
+sum,0,decaps,warm_runs=20,fails=0,min=672653,med=672987,max=673001,med_us=10515
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,673168,ok
+csv,0,decaps_rej,1,cold,0,0,672989,ok
+csv,0,decaps_rej,2,cold,0,0,672640,ok
+csv,0,decaps_rej,3,warm,0,0,672988,ok
+csv,0,decaps_rej,4,warm,0,0,672654,ok
+csv,0,decaps_rej,5,warm,0,0,673002,ok
+csv,0,decaps_rej,6,warm,0,0,672654,ok
+csv,0,decaps_rej,7,warm,0,0,673002,ok
+csv,0,decaps_rej,8,warm,0,0,672654,ok
+csv,0,decaps_rej,9,warm,0,0,673002,ok
+csv,0,decaps_rej,10,warm,0,0,672654,ok
+csv,0,decaps_rej,11,warm,0,0,673002,ok
+csv,0,decaps_rej,12,warm,0,0,672654,ok
+csv,0,decaps_rej,13,warm,0,0,673002,ok
+csv,0,decaps_rej,14,warm,0,0,672654,ok
+csv,0,decaps_rej,15,warm,0,0,673002,ok
+csv,0,decaps_rej,16,warm,0,0,672654,ok
+csv,0,decaps_rej,17,warm,0,0,673002,ok
+csv,0,decaps_rej,18,warm,0,0,672654,ok
+csv,0,decaps_rej,19,warm,0,0,673002,ok
+csv,0,decaps_rej,20,warm,0,0,672654,ok
+csv,0,decaps_rej,21,warm,0,0,673002,ok
+csv,0,decaps_rej,22,warm,0,0,672654,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=672654,med=672988,max=673002,med_us=10515
+
+--- Nordic/Oberon ocrypto ML-KEM-768 Summary (warm medians) ---
+  keygen     op=595755 (9.30 ms) | prep=0 | range=422 | cold0=69
+  encaps     op=622051 (9.71 ms) | prep=4676 | range=358 | cold0=125
+  decaps     op=672987 (10.51 ms) | prep=0 | range=348 | cold0=184
+  decaps_rej op=672988 (10.51 ms) | prep=0 | range=348 | cold0=180
+  decaps_rej - decaps median delta: 1 cycles
+
+--- Nordic/Oberon ocrypto ML-KEM-1024 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,956496,ok
+csv,0,keygen,1,cold,0,0,956727,ok
+csv,0,keygen,2,cold,0,0,956722,ok
+csv,0,keygen,3,warm,0,0,956371,ok
+csv,0,keygen,4,warm,0,0,956749,ok
+csv,0,keygen,5,warm,0,0,956742,ok
+csv,0,keygen,6,warm,0,0,956383,ok
+csv,0,keygen,7,warm,0,0,956749,ok
+csv,0,keygen,8,warm,0,0,956742,ok
+csv,0,keygen,9,warm,0,0,956383,ok
+csv,0,keygen,10,warm,0,0,956749,ok
+csv,0,keygen,11,warm,0,0,956742,ok
+csv,0,keygen,12,warm,0,0,956378,ok
+csv,0,keygen,13,warm,0,0,956749,ok
+csv,0,keygen,14,warm,0,0,956742,ok
+csv,0,keygen,15,warm,0,0,956378,ok
+csv,0,keygen,16,warm,0,0,956749,ok
+csv,0,keygen,17,warm,0,0,956742,ok
+csv,0,keygen,18,warm,0,0,956378,ok
+csv,0,keygen,19,warm,0,0,956749,ok
+csv,0,keygen,20,warm,0,0,956742,ok
+csv,0,keygen,21,warm,0,0,956383,ok
+csv,0,keygen,22,warm,0,0,956749,ok
+sum,0,keygen,warm_runs=20,fails=0,min=956371,med=956742,max=956749,med_us=14949
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,6187,983732,ok
+csv,0,encaps,1,cold,0,6198,983605,ok
+csv,0,encaps,2,cold,0,6198,983612,ok
+csv,0,encaps,3,warm,0,6198,983612,ok
+csv,0,encaps,4,warm,0,6168,983382,ok
+csv,0,encaps,5,warm,0,6198,983624,ok
+csv,0,encaps,6,warm,0,6198,983624,ok
+csv,0,encaps,7,warm,0,6198,983624,ok
+csv,0,encaps,8,warm,0,6198,983624,ok
+csv,0,encaps,9,warm,0,6168,983382,ok
+csv,0,encaps,10,warm,0,6198,983624,ok
+csv,0,encaps,11,warm,0,6198,983624,ok
+csv,0,encaps,12,warm,0,6198,983624,ok
+csv,0,encaps,13,warm,0,6198,983624,ok
+csv,0,encaps,14,warm,0,6168,983382,ok
+csv,0,encaps,15,warm,0,6198,983624,ok
+csv,0,encaps,16,warm,0,6198,983624,ok
+csv,0,encaps,17,warm,0,6198,983624,ok
+csv,0,encaps,18,warm,0,6198,983624,ok
+csv,0,encaps,19,warm,0,6168,983382,ok
+csv,0,encaps,20,warm,0,6198,983624,ok
+csv,0,encaps,21,warm,0,6198,983624,ok
+csv,0,encaps,22,warm,0,6198,983624,ok
+sum,0,encaps,warm_runs=20,fails=0,min=983382,med=983624,max=983624,med_us=15369
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,1048444,ok
+csv,0,decaps,1,cold,0,0,1048326,ok
+csv,0,decaps,2,cold,0,0,1048327,ok
+csv,0,decaps,3,warm,0,0,1048327,ok
+csv,0,decaps,4,warm,0,0,1048328,ok
+csv,0,decaps,5,warm,0,0,1048328,ok
+csv,0,decaps,6,warm,0,0,1048328,ok
+csv,0,decaps,7,warm,0,0,1048328,ok
+csv,0,decaps,8,warm,0,0,1048328,ok
+csv,0,decaps,9,warm,0,0,1048328,ok
+csv,0,decaps,10,warm,0,0,1048328,ok
+csv,0,decaps,11,warm,0,0,1048328,ok
+csv,0,decaps,12,warm,0,0,1048328,ok
+csv,0,decaps,13,warm,0,0,1048328,ok
+csv,0,decaps,14,warm,0,0,1048328,ok
+csv,0,decaps,15,warm,0,0,1048328,ok
+csv,0,decaps,16,warm,0,0,1048328,ok
+csv,0,decaps,17,warm,0,0,1048328,ok
+csv,0,decaps,18,warm,0,0,1048328,ok
+csv,0,decaps,19,warm,0,0,1048328,ok
+csv,0,decaps,20,warm,0,0,1048328,ok
+csv,0,decaps,21,warm,0,0,1048328,ok
+csv,0,decaps,22,warm,0,0,1048328,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1048327,med=1048328,max=1048328,med_us=16380
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,1048414,ok
+csv,0,decaps_rej,1,cold,0,0,1048321,ok
+csv,0,decaps_rej,2,cold,0,0,1048322,ok
+csv,0,decaps_rej,3,warm,0,0,1048322,ok
+csv,0,decaps_rej,4,warm,0,0,1048323,ok
+csv,0,decaps_rej,5,warm,0,0,1048323,ok
+csv,0,decaps_rej,6,warm,0,0,1048323,ok
+csv,0,decaps_rej,7,warm,0,0,1048323,ok
+csv,0,decaps_rej,8,warm,0,0,1048323,ok
+csv,0,decaps_rej,9,warm,0,0,1048323,ok
+csv,0,decaps_rej,10,warm,0,0,1048323,ok
+csv,0,decaps_rej,11,warm,0,0,1048323,ok
+csv,0,decaps_rej,12,warm,0,0,1048323,ok
+csv,0,decaps_rej,13,warm,0,0,1048323,ok
+csv,0,decaps_rej,14,warm,0,0,1048323,ok
+csv,0,decaps_rej,15,warm,0,0,1048323,ok
+csv,0,decaps_rej,16,warm,0,0,1048323,ok
+csv,0,decaps_rej,17,warm,0,0,1048323,ok
+csv,0,decaps_rej,18,warm,0,0,1048323,ok
+csv,0,decaps_rej,19,warm,0,0,1048323,ok
+csv,0,decaps_rej,20,warm,0,0,1048323,ok
+csv,0,decaps_rej,21,warm,0,0,1048323,ok
+csv,0,decaps_rej,22,warm,0,0,1048323,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1048322,med=1048323,max=1048323,med_us=16380
+
+--- Nordic/Oberon ocrypto ML-KEM-1024 Summary (warm medians) ---
+  keygen     op=956742 (14.94 ms) | prep=0 | range=378 | cold0=-246
+  encaps     op=983624 (15.36 ms) | prep=6198 | range=242 | cold0=108
+  decaps     op=1048328 (16.38 ms) | prep=0 | range=1 | cold0=116
+  decaps_rej op=1048323 (16.38 ms) | prep=0 | range=1 | cold0=91
+  decaps_rej - decaps median delta: -5 cycles
+
+--- Oberon PSA Crypto 1.4 API Summary (64-byte seed keypair, warm n=20) ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+  PSA ML-KEM-512  | export_pk=296734 (4.63 ms) | encaps=381239 (5.95 ms) | decaps=784433 (12.25 ms) | rej_delta=36
+  PSA ML-KEM-768  | export_pk=486039 (7.59 ms) | encaps=632290 (9.87 ms) | decaps=1270786 (19.85 ms) | rej_delta=-25
+  PSA ML-KEM-1024 | export_pk=813045 (12.70 ms) | encaps=993300 (15.52 ms) | decaps=2008929 (31.38 ms) | rej_delta=-256
+
+=== Nordic/Oberon PSA Crypto ALL BENCHMARKS DONE ===

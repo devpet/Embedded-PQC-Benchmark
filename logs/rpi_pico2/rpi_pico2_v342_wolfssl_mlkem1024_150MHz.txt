@@ -1,0 +1,107 @@
+[ML-KEM-1024] round 0, KAT tc_id=1, counter 150 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,3660,0,1519301,ok
+csv,0,keygen,1,cold,2890,0,1528489,ok
+csv,0,keygen,2,cold,2163,0,1530356,ok
+csv,0,keygen,3,warm,2030,0,1525600,ok
+csv,0,keygen,4,warm,2339,0,1527141,ok
+csv,0,keygen,5,warm,2257,0,1530725,ok
+csv,0,keygen,6,warm,2090,0,1525193,ok
+csv,0,keygen,7,warm,2336,0,1530507,ok
+csv,0,keygen,8,warm,2544,0,1523750,ok
+csv,0,keygen,9,warm,2002,0,1527450,ok
+csv,0,keygen,10,warm,2166,0,1526333,ok
+csv,0,keygen,11,warm,2190,0,1527933,ok
+csv,0,keygen,12,warm,2326,0,1525512,ok
+csv,0,keygen,13,warm,2454,0,1529258,ok
+csv,0,keygen,14,warm,1852,0,1521338,ok
+csv,0,keygen,15,warm,2279,0,1527468,ok
+csv,0,keygen,16,warm,2334,0,1526835,ok
+csv,0,keygen,17,warm,2564,0,1529863,ok
+csv,0,keygen,18,warm,2444,0,1528077,ok
+csv,0,keygen,19,warm,2504,0,1526647,ok
+csv,0,keygen,20,warm,2494,0,1524704,ok
+csv,0,keygen,21,warm,2244,0,1523616,ok
+csv,0,keygen,22,warm,2248,0,1526705,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1521338,med=1526835,max=1530725,med_us=10178
+csv,0,encaps,0,cold,2542,279544,1658895,ok
+csv,0,encaps,1,cold,3269,275682,1651396,ok
+csv,0,encaps,2,cold,2747,271127,1644672,ok
+csv,0,encaps,3,warm,2519,273314,1647177,ok
+csv,0,encaps,4,warm,2728,267731,1644783,ok
+csv,0,encaps,5,warm,2360,270778,1637322,ok
+csv,0,encaps,6,warm,2445,267599,1642113,ok
+csv,0,encaps,7,warm,2498,272693,1644509,ok
+csv,0,encaps,8,warm,2538,268742,1642244,ok
+csv,0,encaps,9,warm,2696,271647,1644563,ok
+csv,0,encaps,10,warm,2500,268993,1636234,ok
+csv,0,encaps,11,warm,2651,270083,1645403,ok
+csv,0,encaps,12,warm,2735,269902,1645242,ok
+csv,0,encaps,13,warm,2537,273282,1645877,ok
+csv,0,encaps,14,warm,2331,265367,1645824,ok
+csv,0,encaps,15,warm,2758,270828,1649232,ok
+csv,0,encaps,16,warm,2396,270003,1641370,ok
+csv,0,encaps,17,warm,2548,271024,1649282,ok
+csv,0,encaps,18,warm,2547,272279,1642437,ok
+csv,0,encaps,19,warm,2700,269678,1643811,ok
+csv,0,encaps,20,warm,2727,268531,1640616,ok
+csv,0,encaps,21,warm,2515,270393,1642233,ok
+csv,0,encaps,22,warm,2512,269426,1639922,ok
+sum,0,encaps,warm_runs=20,fails=0,min=1636234,med=1644509,max=1649282,med_us=10963
+csv,0,decaps,0,cold,2626,295613,2069643,ok
+csv,0,decaps,1,cold,3144,286289,2062303,ok
+csv,0,decaps,2,cold,2916,279210,2068373,ok
+csv,0,decaps,3,warm,2568,278877,2055308,ok
+csv,0,decaps,4,warm,3044,285491,2070647,ok
+csv,0,decaps,5,warm,2799,280157,2067123,ok
+csv,0,decaps,6,warm,2685,280190,2065000,ok
+csv,0,decaps,7,warm,3179,284529,2064794,ok
+csv,0,decaps,8,warm,2631,278602,2063421,ok
+csv,0,decaps,9,warm,2709,282214,2062071,ok
+csv,0,decaps,10,warm,2881,280526,2062765,ok
+csv,0,decaps,11,warm,2845,281586,2059410,ok
+csv,0,decaps,12,warm,3156,285653,2065344,ok
+csv,0,decaps,13,warm,2809,278385,2061158,ok
+csv,0,decaps,14,warm,3181,283583,2066295,ok
+csv,0,decaps,15,warm,2501,281280,2067788,ok
+csv,0,decaps,16,warm,2686,279159,2061987,ok
+csv,0,decaps,17,warm,3119,284621,2065775,ok
+csv,0,decaps,18,warm,2797,280963,2069598,ok
+csv,0,decaps,19,warm,2590,279881,2060493,ok
+csv,0,decaps,20,warm,3157,282948,2061839,ok
+csv,0,decaps,21,warm,2670,280058,2069643,ok
+csv,0,decaps,22,warm,2797,278764,2067329,ok
+sum,0,decaps,warm_runs=20,fails=0,min=2055308,med=2065000,max=2070647,med_us=13766
+csv,0,decaps_rej,0,cold,3686,287639,2067212,ok
+csv,0,decaps_rej,1,cold,3375,283590,2067110,ok
+csv,0,decaps_rej,2,cold,2796,278294,2065463,ok
+csv,0,decaps_rej,3,warm,2920,277968,2063040,ok
+csv,0,decaps_rej,4,warm,2980,285598,2060637,ok
+csv,0,decaps_rej,5,warm,2522,278878,2070638,ok
+csv,0,decaps_rej,6,warm,2993,278350,2060425,ok
+csv,0,decaps_rej,7,warm,3067,286177,2065408,ok
+csv,0,decaps_rej,8,warm,2632,279815,2070291,ok
+csv,0,decaps_rej,9,warm,2914,281483,2065211,ok
+csv,0,decaps_rej,10,warm,3106,285539,2060942,ok
+csv,0,decaps_rej,11,warm,2759,280699,2073587,ok
+csv,0,decaps_rej,12,warm,2795,280197,2066502,ok
+csv,0,decaps_rej,13,warm,2933,283018,2066324,ok
+csv,0,decaps_rej,14,warm,2989,281041,2067369,ok
+csv,0,decaps_rej,15,warm,2733,280175,2061054,ok
+csv,0,decaps_rej,16,warm,2942,283207,2071348,ok
+csv,0,decaps_rej,17,warm,2617,280349,2071252,ok
+csv,0,decaps_rej,18,warm,2541,279760,2065345,ok
+csv,0,decaps_rej,19,warm,3398,283748,2059696,ok
+csv,0,decaps_rej,20,warm,2847,277458,2070220,ok
+csv,0,decaps_rej,21,warm,2780,280389,2067063,ok
+csv,0,decaps_rej,22,warm,3228,283875,2066905,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=2059696,med=2066502,max=2073587,med_us=13776
+round 0 fails=0
+
+--- ML-KEM-1024 Characterization Summary (clock=150 MHz, warm n=20) ---
+  keygen     med=1526835 cyc (10.17 ms) | range=9387 | cold0_delta=-7534 | init=2326 | prep=0 (0%)
+  encaps     med=1644509 cyc (10.96 ms) | range=13048 | cold0_delta=14386 | init=2538 | prep=270083 (16%)
+  decaps     med=2065000 cyc (13.76 ms) | range=15339 | cold0_delta=4643 | init=2799 | prep=280963 (13%)
+  decaps_rej med=2066502 cyc (13.77 ms) | range=13891 | cold0_delta=710 | init=2920 | prep=280699 (13%)
+  decaps/keygen ratio: 1.35x
+  decaps_rej - decaps median delta: 1502 cycles

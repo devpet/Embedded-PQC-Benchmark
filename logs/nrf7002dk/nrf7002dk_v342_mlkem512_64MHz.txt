@@ -1,0 +1,136 @@
+*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***
+*** Using Zephyr OS v4.4.2-9133dab6b066 ***
+=== Running ML-KEM-512 Tests ===
+  [PASS] ML-KEM-512 param_sizes (ek=800, dk=1632, ct=768, ss=32)
+  [PASS] ML-KEM-512 full FIPS 203 KAT (keyGen + encaps + decaps)
+  [PASS] ML-KEM-512 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] ML-KEM-512 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] ML-KEM-512 random_roundtrip (HW TRNG keygen/encaps/decaps)
+ML-KEM-512 test summary: ALL PASSED (0 failures)
+
+=== Running ML-KEM-768 Tests ===
+  [PASS] ML-KEM-768 param_sizes (ek=1184, dk=2400, ct=1088, ss=32)
+  [PASS] ML-KEM-768 ACVP keyGen KATs (25/25 vectors, tc_id 26..50)
+  [PASS] ML-KEM-768 kat_encaps_decaps (tc_id=26, fixed m=0x00..0x1F)
+  [PASS] ML-KEM-768 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] ML-KEM-768 random_roundtrip (HW TRNG keygen/encaps/decaps)
+ML-KEM-768 test summary: ALL PASSED (0 failures)
+
+=== Running ML-KEM-1024 Tests ===
+  [PASS] ML-KEM-1024 param_sizes (ek=1568, dk=3168, ct=1568, ss=32)
+  [PASS] ML-KEM-1024 full FIPS 203 KAT (keyGen + encaps + decaps)
+  [PASS] ML-KEM-1024 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] ML-KEM-1024 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] ML-KEM-1024 overflow_vector round-trip
+  [PASS] ML-KEM-1024 random_roundtrip (HW TRNG keygen/encaps/decaps)
+ML-KEM-1024 test summary: ALL PASSED (0 failures)
+
+=== Running ML-KEM-512 Cycle Benchmark ===
+
+[ML-KEM-512] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1184,0,508746,ok
+csv,0,keygen,1,cold,1171,0,508707,ok
+csv,0,keygen,2,cold,1171,0,508725,ok
+csv,0,keygen,3,warm,1171,0,508727,ok
+csv,0,keygen,4,warm,1174,0,508719,ok
+csv,0,keygen,5,warm,1174,0,508702,ok
+csv,0,keygen,6,warm,1174,0,508719,ok
+csv,0,keygen,7,warm,1174,0,508702,ok
+csv,0,keygen,8,warm,1174,0,508719,ok
+csv,0,keygen,9,warm,1174,0,508702,ok
+csv,0,keygen,10,warm,1174,0,508719,ok
+csv,0,keygen,11,warm,1174,0,508702,ok
+csv,0,keygen,12,warm,1174,0,508719,ok
+csv,0,keygen,13,warm,1174,0,508702,ok
+csv,0,keygen,14,warm,1174,0,508719,ok
+csv,0,keygen,15,warm,1174,0,508702,ok
+csv,0,keygen,16,warm,1174,0,508719,ok
+csv,0,keygen,17,warm,1174,0,508702,ok
+csv,0,keygen,18,warm,1174,0,508719,ok
+csv,0,keygen,19,warm,1174,0,508702,ok
+csv,0,keygen,20,warm,1174,0,508719,ok
+csv,0,keygen,21,warm,1174,0,508702,ok
+csv,0,keygen,22,warm,1174,0,508719,ok
+sum,0,keygen,warm_runs=20,fails=0,min=508702,med=508719,max=508727,med_us=7948
+csv,0,encaps,0,cold,1195,115235,561139,ok
+csv,0,encaps,1,cold,1185,115327,561103,ok
+csv,0,encaps,2,cold,1184,115274,561093,ok
+csv,0,encaps,3,warm,1184,115315,561102,ok
+csv,0,encaps,4,warm,1184,115274,561403,ok
+csv,0,encaps,5,warm,1184,115274,561093,ok
+csv,0,encaps,6,warm,1184,115315,561102,ok
+csv,0,encaps,7,warm,1184,115274,561402,ok
+csv,0,encaps,8,warm,1184,115274,561093,ok
+csv,0,encaps,9,warm,1184,115315,561102,ok
+csv,0,encaps,10,warm,1184,115274,561402,ok
+csv,0,encaps,11,warm,1184,115274,561093,ok
+csv,0,encaps,12,warm,1184,115315,561102,ok
+csv,0,encaps,13,warm,1184,115274,561402,ok
+csv,0,encaps,14,warm,1184,115274,561093,ok
+csv,0,encaps,15,warm,1184,115315,561102,ok
+csv,0,encaps,16,warm,1184,115274,561093,ok
+csv,0,encaps,17,warm,1184,115315,561102,ok
+csv,0,encaps,18,warm,1184,115274,561402,ok
+csv,0,encaps,19,warm,1184,115274,561093,ok
+csv,0,encaps,20,warm,1184,115315,561102,ok
+csv,0,encaps,21,warm,1184,115274,561093,ok
+csv,0,encaps,22,warm,1184,115315,561102,ok
+sum,0,encaps,warm_runs=20,fails=0,min=561093,med=561102,max=561403,med_us=8767
+csv,0,decaps,0,cold,1206,124110,761802,ok
+csv,0,decaps,1,cold,1185,124012,761801,ok
+csv,0,decaps,2,cold,1196,124011,761801,ok
+csv,0,decaps,3,warm,1184,123889,761909,ok
+csv,0,decaps,4,warm,1184,123900,761790,ok
+csv,0,decaps,5,warm,1184,123995,761802,ok
+csv,0,decaps,6,warm,1196,124011,761801,ok
+csv,0,decaps,7,warm,1184,123900,761908,ok
+csv,0,decaps,8,warm,1184,123900,761790,ok
+csv,0,decaps,9,warm,1184,123995,761802,ok
+csv,0,decaps,10,warm,1196,124011,761801,ok
+csv,0,decaps,11,warm,1184,123900,761908,ok
+csv,0,decaps,12,warm,1184,123900,761790,ok
+csv,0,decaps,13,warm,1184,123995,761802,ok
+csv,0,decaps,14,warm,1196,124011,761801,ok
+csv,0,decaps,15,warm,1185,124012,761802,ok
+csv,0,decaps,16,warm,1184,123900,761908,ok
+csv,0,decaps,17,warm,1184,123900,761790,ok
+csv,0,decaps,18,warm,1184,123995,761802,ok
+csv,0,decaps,19,warm,1196,124011,761801,ok
+csv,0,decaps,20,warm,1184,123900,761908,ok
+csv,0,decaps,21,warm,1184,123900,761790,ok
+csv,0,decaps,22,warm,1184,123995,761802,ok
+sum,0,decaps,warm_runs=20,fails=0,min=761790,med=761802,max=761909,med_us=11903
+csv,0,decaps_rej,0,cold,1206,124029,761801,ok
+csv,0,decaps_rej,1,cold,1184,123994,761803,ok
+csv,0,decaps_rej,2,cold,1196,124011,761801,ok
+csv,0,decaps_rej,3,warm,1185,124012,761802,ok
+csv,0,decaps_rej,4,warm,1184,123900,761908,ok
+csv,0,decaps_rej,5,warm,1184,123900,761790,ok
+csv,0,decaps_rej,6,warm,1184,123995,761802,ok
+csv,0,decaps_rej,7,warm,1196,124011,761801,ok
+csv,0,decaps_rej,8,warm,1184,124015,761802,ok
+csv,0,decaps_rej,9,warm,1184,123900,761789,ok
+csv,0,decaps_rej,10,warm,1184,123995,761802,ok
+csv,0,decaps_rej,11,warm,1196,124011,761801,ok
+csv,0,decaps_rej,12,warm,1185,124011,761801,ok
+csv,0,decaps_rej,13,warm,1184,123900,761908,ok
+csv,0,decaps_rej,14,warm,1184,123900,761790,ok
+csv,0,decaps_rej,15,warm,1184,123995,761802,ok
+csv,0,decaps_rej,16,warm,1196,124011,761801,ok
+csv,0,decaps_rej,17,warm,1185,124011,761801,ok
+csv,0,decaps_rej,18,warm,1184,123900,761908,ok
+csv,0,decaps_rej,19,warm,1184,123900,761790,ok
+csv,0,decaps_rej,20,warm,1184,123995,761802,ok
+csv,0,decaps_rej,21,warm,1196,124011,761801,ok
+csv,0,decaps_rej,22,warm,1185,124012,761802,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=761789,med=761802,max=761908,med_us=11903
+round 0 fails=0
+
+--- ML-KEM-512 Characterization Summary (clock=64 MHz, warm n=20) ---
+  keygen     med=508719 cyc (7.94 ms) | range=25 | cold0_delta=27 | init=1174 | prep=0 (0%)
+  encaps     med=561102 cyc (8.76 ms) | range=310 | cold0_delta=37 | init=1184 | prep=115274 (20%)
+  decaps     med=761802 cyc (11.90 ms) | range=119 | cold0_delta=0 | init=1184 | prep=123995 (16%)
+  decaps_rej med=761802 cyc (11.90 ms) | range=119 | cold0_delta=-1 | init=1184 | prep=123995 (16%)
+  decaps/keygen ratio: 1.49x
+  decaps_rej - decaps median delta: 0 cycles
