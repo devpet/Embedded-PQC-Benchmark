@@ -116,8 +116,7 @@ target_include_directories(app PRIVATE
 )
 
 target_sources(app PRIVATE
-    src/mlkem_tests.c
-    src/mlkem_cycles.c
+    src/wolfssl_mlkem_bench.c
     src/mlkem_xcheck.c
     src/wolfssl_mldsa_bench.c
     src/mldsa_xcheck.c

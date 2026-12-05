@@ -13,9 +13,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
 
-#include "mlkem_cycles.h"
+#include "wolfssl_mlkem_bench.h"
 #include "mlkem_native_bench.h"
-#include "mlkem_tests.h"
 #include "oberon_mlkem_bench.h"
 #include "openssl_mlkem_bench.h"
 #include "mlkem_xcheck.h"
@@ -50,17 +49,17 @@ int main(void)
 
     /* 1. wolfSSL 5.9.4 */
     printk("\n=== [nRF7002-DK 1/4] wolfSSL 5.9.4 ML-KEM-512/768/1024 Tests ===\n");
-    fails += mlkem512_run_all_tests();
-    fails += mlkem_run_all_tests();
-    fails += mlkem1024_run_all_tests();
+    fails += wolfssl_mlkem512_run_all_tests();
+    fails += wolfssl_mlkem768_run_all_tests();
+    fails += wolfssl_mlkem1024_run_all_tests();
     if (fails != 0) {
         printk("nRF7002-DK wolfSSL tests failed (%d errors). Aborting.\n", fails);
         return -1;
     }
     printk("\n=== [nRF7002-DK 1/4] wolfSSL 5.9.4 ML-KEM-512/768/1024 Cycle Benchmarks ===\n");
-    mlkem512_measure_cycles();
-    mlkem_measure_cycles();
-    mlkem1024_measure_cycles();
+    wolfssl_mlkem512_measure_cycles();
+    wolfssl_mlkem768_measure_cycles();
+    wolfssl_mlkem1024_measure_cycles();
 
     /* 2. OpenSSL 3.5 */
     printk("\n=== [nRF7002-DK 2/4] OpenSSL 3.5 ML-KEM-512/768/1024 Tests ===\n");

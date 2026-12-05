@@ -40,7 +40,7 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │   │   ├── main_rpi_pico2.c                   # Standalone main() for Raspberry Pi Pico 2 (3 libraries, ML-KEM + ML-DSA)
 │   │   ├── kat_mlkem512.h / 768.h / 1024.h    # NIST FIPS 203 / ACVP ML-KEM KAT vectors
 │   │   ├── kat_mldsa.h                        # NIST ACVP FIPS 204 ML-DSA-44/65/87 keyGen KAT vectors (tcId 1, 26, 51)
-│   │   ├── mlkem_tests.c / mlkem_cycles.c     # wolfSSL ML-KEM-512/768/1024 tests & DWT cycle harness
+│   │   ├── wolfssl_mlkem_bench.c / .h         # wolfSSL ML-KEM-512/768/1024 tests & DWT cycle harness
 │   │   ├── wolfssl_mldsa_bench.c / .h         # wolfSSL ML-DSA-44/65/87 tests & DWT cycle harness
 │   │   ├── openssl_mlkem_bench.c / .h         # OpenSSL 3.5 ML-KEM-512/768/1024 tests & DWT harness
 │   │   ├── openssl_mldsa_bench.c / .h         # OpenSSL 3.5 ML-DSA-44/65/87 tests & DWT harness
@@ -352,9 +352,9 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 |---|---|---:|---:|---:|---:|---:|
 | **nRF7002 DK** (ML-KEM single-lib: OpenSSL / `mlkem-native` / Oberon / wolfSSL) | 1 library (ML-KEM-512/768/1024 + KATs) | 164–188 KB / 1 MB | 15.6–18.0% | 57–76 KB / 448 KB | 12.5–16.6% | >370 KB |
 | **nRF7002 DK** (ML-KEM combined, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + Oberon | 658,744 B / 1 MB | 62.82% | 119,396 B / 448 KB | 26.03% | ~330 KB |
-| **nRF7002 DK** (Full ML-KEM + ML-DSA + X-Checks, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` + Oberon | 836,368 B / 1 MB | 79.76% | 239,572 B / 448 KB | 52.22% | ~214 KB |
+| **nRF7002 DK** (Full ML-KEM + ML-DSA + X-Checks, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` + Oberon | 735,268 B / 1 MB | 70.12% | 226,548 B / 448 KB | 49.38% | ~227 KB |
 | **Raspberry Pi Pico 2** (ML-KEM combined, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` | 513,584 B / 4 MB | 12.24% | 111,868 B / 520 KB | 21.01% | ~410 KB |
-| **Raspberry Pi Pico 2** (Full ML-KEM + ML-DSA + X-Checks, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` | 652,972 B / 4 MB | 15.57% | 176,684 B / 520 KB | 33.18% | ~350 KB |
+| **Raspberry Pi Pico 2** (Full ML-KEM + ML-DSA + X-Checks, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` | 551,872 B / 4 MB | 13.16% | 163,660 B / 520 KB | 30.74% | ~365 KB |
 
 ---
 
