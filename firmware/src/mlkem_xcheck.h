@@ -31,9 +31,9 @@ int wolfssl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk);
 int wolfssl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32]);
 int wolfssl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32]);
 
-int ossl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk);
-int ossl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32]);
-int ossl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32]);
+int openssl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk);
+int openssl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32]);
+int openssl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32]);
 
 int mlkn_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk);
 int mlkn_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32]);

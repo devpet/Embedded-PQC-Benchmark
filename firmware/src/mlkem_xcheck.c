@@ -39,7 +39,7 @@ typedef struct {
 
 static const xck_lib_t xck_libs[] = {
     { "wolfSSL",      0, wolfssl_mlkem_xc_keygen, wolfssl_mlkem_xc_encaps, wolfssl_mlkem_xc_decaps },
-    { "OpenSSL",      0, ossl_mlkem_xc_keygen,    ossl_mlkem_xc_encaps,    ossl_mlkem_xc_decaps    },
+    { "OpenSSL",      0, openssl_mlkem_xc_keygen, openssl_mlkem_xc_encaps, openssl_mlkem_xc_decaps },
     { "mlkem-native", 0, mlkn_mlkem_xc_keygen,    mlkn_mlkem_xc_encaps,    mlkn_mlkem_xc_decaps    },
 #if defined(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
     { "Oberon",       0, oberon_mlkem_xc_keygen,  oberon_mlkem_xc_encaps,  oberon_mlkem_xc_decaps  },

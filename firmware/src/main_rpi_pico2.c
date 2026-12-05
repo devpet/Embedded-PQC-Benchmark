@@ -59,17 +59,17 @@ int main(void)
 
     /* 2. OpenSSL 3.5 */
     printk("\n=== [Pico 2 2/3] OpenSSL 3.5 ML-KEM-512/768/1024 Tests ===\n");
-    fails += ossl_mlkem512_run_all_tests();
-    fails += ossl_mlkem768_run_all_tests();
-    fails += ossl_mlkem1024_run_all_tests();
+    fails += openssl_mlkem512_run_all_tests();
+    fails += openssl_mlkem768_run_all_tests();
+    fails += openssl_mlkem1024_run_all_tests();
     if (fails != 0) {
         printk("Pico 2 OpenSSL 3.5 tests failed (%d errors). Aborting.\n", fails);
         return -1;
     }
     printk("\n=== [Pico 2 2/3] OpenSSL 3.5 ML-KEM-512/768/1024 Cycle Benchmarks ===\n");
-    ossl_mlkem512_measure_cycles();
-    ossl_mlkem768_measure_cycles();
-    ossl_mlkem1024_measure_cycles();
+    openssl_mlkem512_measure_cycles();
+    openssl_mlkem768_measure_cycles();
+    openssl_mlkem1024_measure_cycles();
 
     /* 3. pq-code-package/mlkem-native v2.1.0 */
     printk("\n=== [Pico 2 3/3] mlkem-native v2.1.0 ML-KEM-512/768/1024 Tests ===\n");
@@ -114,17 +114,17 @@ int main(void)
 
     /* 5. OpenSSL 3.5 ML-DSA */
     printk("\n=== [Pico 2 ML-DSA 2/3] OpenSSL 3.5 ML-DSA-44/65/87 Tests ===\n");
-    fails += ossl_mldsa44_run_all_tests();
-    fails += ossl_mldsa65_run_all_tests();
-    fails += ossl_mldsa87_run_all_tests();
+    fails += openssl_mldsa44_run_all_tests();
+    fails += openssl_mldsa65_run_all_tests();
+    fails += openssl_mldsa87_run_all_tests();
     if (fails != 0) {
         printk("Pico 2 OpenSSL 3.5 ML-DSA tests failed (%d errors). Aborting.\n", fails);
         return -1;
     }
     printk("\n=== [Pico 2 ML-DSA 2/3] OpenSSL 3.5 ML-DSA-44/65/87 Cycle Benchmarks ===\n");
-    ossl_mldsa44_measure_cycles();
-    ossl_mldsa65_measure_cycles();
-    ossl_mldsa87_measure_cycles();
+    openssl_mldsa44_measure_cycles();
+    openssl_mldsa65_measure_cycles();
+    openssl_mldsa87_measure_cycles();
 
     /* 6. pq-code-package/mldsa-native */
     printk("\n=== [Pico 2 ML-DSA 3/3] mldsa-native ML-DSA-44/65/87 Tests ===\n");

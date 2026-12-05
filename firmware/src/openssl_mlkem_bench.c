@@ -51,7 +51,7 @@ typedef struct {
     const uint8_t *z;
     const uint8_t *ek;
     const uint8_t *dk;
-} ossl_profile_t;
+} openssl_profile_t;
 
 typedef struct {
     const char *name;
@@ -64,9 +64,9 @@ typedef struct {
     uint32_t    op_med;
     uint32_t    op_max;
     uint64_t    med_us;
-} ossl_op_stats_t;
+} openssl_op_stats_t;
 
-static const uint8_t ossl_fixed_m[32] = {
+static const uint8_t openssl_fixed_m[32] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
     0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
     0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
@@ -74,7 +74,7 @@ static const uint8_t ossl_fixed_m[32] = {
 };
 
 /* Static buffers keep large ML-KEM buffers off the thread stack. */
-static const ossl_profile_t *o_prof;
+static const openssl_profile_t *o_prof;
 static ML_KEM_KEY *o_key;
 static uint8_t  o_seed[ML_KEM_SEED_BYTES];
 static uint8_t  o_ek[OSSL_MAX_PK_SZ];
@@ -92,7 +92,7 @@ static uint32_t ow_op[OSSL_WARM_RUNS];
 
 /* ==================== Correctness Tests ==================== */
 
-static int ossl_test_param_sizes(int evp_type, const char *label,
+static int openssl_test_param_sizes(int evp_type, const char *label,
                                  size_t exp_pk, size_t exp_sk, size_t exp_ct)
 {
     const ML_KEM_VINFO *vinfo = ossl_ml_kem_get_vinfo(evp_type);
@@ -112,7 +112,7 @@ static int ossl_test_param_sizes(int evp_type, const char *label,
     return 0;
 }
 
-static int ossl_test_fixed_m_and_rejection(int evp_type, const char *label,
+static int openssl_test_fixed_m_and_rejection(int evp_type, const char *label,
                                            int tc_id,
                                            const uint8_t *ek, size_t pk_sz,
                                            const uint8_t *dk, size_t sk_sz,
@@ -126,7 +126,7 @@ static int ossl_test_fixed_m_and_rejection(int evp_type, const char *label,
     if (key != NULL &&
         ossl_ml_kem_parse_public_key(ek, pk_sz, key) == 1 &&
         ossl_ml_kem_encap_seed(o_ct, ct_sz, o_ss_enc, OSSL_SS_SZ,
-                               ossl_fixed_m, sizeof(ossl_fixed_m), key) == 1) {
+                               openssl_fixed_m, sizeof(openssl_fixed_m), key) == 1) {
         ok = 1;
     }
     ossl_ml_kem_key_free(key);
@@ -176,7 +176,7 @@ static int ossl_test_fixed_m_and_rejection(int evp_type, const char *label,
     return 0;
 }
 
-static int ossl_test_random_roundtrip(int evp_type, const char *label,
+static int openssl_test_random_roundtrip(int evp_type, const char *label,
                                       size_t pk_sz, size_t sk_sz, size_t ct_sz)
 {
     ML_KEM_KEY *key = NULL;
@@ -232,7 +232,7 @@ static int ossl_test_random_roundtrip(int evp_type, const char *label,
     return 0;
 }
 
-static int ossl_test_full_kat(int evp_type, const char *label,
+static int openssl_test_full_kat(int evp_type, const char *label,
                               const uint8_t *d, const uint8_t *z,
                               const uint8_t *ek, size_t pk_sz,
                               const uint8_t *dk, size_t sk_sz,
@@ -270,23 +270,23 @@ static int ossl_test_full_kat(int evp_type, const char *label,
     return 0;
 }
 
-int ossl_mlkem512_run_all_tests(void)
+int openssl_mlkem512_run_all_tests(void)
 {
     const mlkem512_kat_t *kat = &mlkem512_kat;
     int fails = 0;
 
-    fails += ossl_test_param_sizes(EVP_PKEY_ML_KEM_512, "ML-KEM-512", 800, 1632, 768);
-    fails += ossl_test_full_kat(EVP_PKEY_ML_KEM_512, "ML-KEM-512",
+    fails += openssl_test_param_sizes(EVP_PKEY_ML_KEM_512, "ML-KEM-512", 800, 1632, 768);
+    fails += openssl_test_full_kat(EVP_PKEY_ML_KEM_512, "ML-KEM-512",
                                 kat->d, kat->z,
                                 kat->ek, sizeof(kat->ek),
                                 kat->dk, sizeof(kat->dk),
                                 kat->m, kat->ct, sizeof(kat->ct), kat->ss);
-    fails += ossl_test_fixed_m_and_rejection(EVP_PKEY_ML_KEM_512, "ML-KEM-512",
+    fails += openssl_test_fixed_m_and_rejection(EVP_PKEY_ML_KEM_512, "ML-KEM-512",
                                              kat->tc_id,
                                              kat->ek, sizeof(kat->ek),
                                              kat->dk, sizeof(kat->dk),
                                              sizeof(kat->ct));
-    fails += ossl_test_random_roundtrip(EVP_PKEY_ML_KEM_512, "ML-KEM-512",
+    fails += openssl_test_random_roundtrip(EVP_PKEY_ML_KEM_512, "ML-KEM-512",
                                         800, 1632, 768);
 
     printk("OpenSSL 3.5 ML-KEM-512 test summary: %s (%d failures)\n",
@@ -294,14 +294,14 @@ int ossl_mlkem512_run_all_tests(void)
     return fails;
 }
 
-int ossl_mlkem768_run_all_tests(void)
+int openssl_mlkem768_run_all_tests(void)
 {
     const mlkem768_keygen_kat_t *kat0 = &mlkem768_keygen_kats[0];
     unsigned int total = (unsigned int)MLKEM768_KEYGEN_KAT_COUNT;
     int fails = 0;
     int kat_fails = 0;
 
-    fails += ossl_test_param_sizes(EVP_PKEY_ML_KEM_768, "ML-KEM-768", 1184, 2400, 1088);
+    fails += openssl_test_param_sizes(EVP_PKEY_ML_KEM_768, "ML-KEM-768", 1184, 2400, 1088);
 
     for (unsigned int i = 0; i < total; i++) {
         const mlkem768_keygen_kat_t *kat = &mlkem768_keygen_kats[i];
@@ -333,11 +333,11 @@ int ossl_mlkem768_run_all_tests(void)
     }
     fails += kat_fails;
 
-    fails += ossl_test_fixed_m_and_rejection(EVP_PKEY_ML_KEM_768, "ML-KEM-768",
+    fails += openssl_test_fixed_m_and_rejection(EVP_PKEY_ML_KEM_768, "ML-KEM-768",
                                              kat0->tc_id,
                                              kat0->ek, 1184,
                                              kat0->dk, 2400, 1088);
-    fails += ossl_test_random_roundtrip(EVP_PKEY_ML_KEM_768, "ML-KEM-768",
+    fails += openssl_test_random_roundtrip(EVP_PKEY_ML_KEM_768, "ML-KEM-768",
                                         1184, 2400, 1088);
 
     printk("OpenSSL 3.5 ML-KEM-768 test summary: %s (%d failures)\n",
@@ -345,20 +345,20 @@ int ossl_mlkem768_run_all_tests(void)
     return fails;
 }
 
-int ossl_mlkem1024_run_all_tests(void)
+int openssl_mlkem1024_run_all_tests(void)
 {
     const mlkem1024_kat_t *kat = &mlkem1024_kat;
     ML_KEM_KEY *key = NULL;
     int fails = 0;
     int ok = 0;
 
-    fails += ossl_test_param_sizes(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024", 1568, 3168, 1568);
-    fails += ossl_test_full_kat(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024",
+    fails += openssl_test_param_sizes(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024", 1568, 3168, 1568);
+    fails += openssl_test_full_kat(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024",
                                 kat->d, kat->z,
                                 kat->ek, sizeof(kat->ek),
                                 kat->dk, sizeof(kat->dk),
                                 kat->m, kat->ct, sizeof(kat->ct), kat->ss);
-    fails += ossl_test_fixed_m_and_rejection(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024",
+    fails += openssl_test_fixed_m_and_rejection(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024",
                                              kat->tc_id,
                                              kat->ek, sizeof(kat->ek),
                                              kat->dk, sizeof(kat->dk),
@@ -385,7 +385,7 @@ int ossl_mlkem1024_run_all_tests(void)
         printk("  [PASS] OpenSSL ML-KEM-1024 overflow_vector round-trip\n");
     }
 
-    fails += ossl_test_random_roundtrip(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024",
+    fails += openssl_test_random_roundtrip(EVP_PKEY_ML_KEM_1024, "ML-KEM-1024",
                                         1568, 3168, 1568);
 
     printk("OpenSSL 3.5 ML-KEM-1024 test summary: %s (%d failures)\n",
@@ -395,49 +395,49 @@ int ossl_mlkem1024_run_all_tests(void)
 
 /* ==================== DWT Cycle Benchmark ==================== */
 
-static int ossl_call_init(void)
+static int openssl_call_init(void)
 {
     o_key = ossl_ml_kem_key_new(NULL, NULL, o_prof->evp_type);
     return (o_key != NULL) ? 0 : -1;
 }
 
-static int ossl_call_prep_keygen(void)
+static int openssl_call_prep_keygen(void)
 {
     return (ossl_ml_kem_set_seed(o_seed, sizeof(o_seed), o_key) != NULL) ? 0 : -1;
 }
 
-static int ossl_call_prep_encaps(void)
+static int openssl_call_prep_encaps(void)
 {
     return (ossl_ml_kem_parse_public_key(o_prof->ek, o_prof->pk_sz, o_key) == 1) ? 0 : -1;
 }
 
-static int ossl_call_prep_decaps(void)
+static int openssl_call_prep_decaps(void)
 {
     return (ossl_ml_kem_parse_private_key(o_prof->dk, o_prof->sk_sz, o_key) == 1) ? 0 : -1;
 }
 
-static int ossl_call_keygen(void)
+static int openssl_call_keygen(void)
 {
     return (ossl_ml_kem_genkey(NULL, 0, o_key) == 1) ? 0 : -1;
 }
 
-static int ossl_call_encaps(void)
+static int openssl_call_encaps(void)
 {
     return (ossl_ml_kem_encap_seed(o_ct, o_prof->ct_sz, o_ss_enc, OSSL_SS_SZ,
-                                   ossl_fixed_m, sizeof(ossl_fixed_m), o_key) == 1) ? 0 : -1;
+                                   openssl_fixed_m, sizeof(openssl_fixed_m), o_key) == 1) ? 0 : -1;
 }
 
-static int ossl_call_decaps(void)
+static int openssl_call_decaps(void)
 {
     return (ossl_ml_kem_decap(o_ss_dec, OSSL_SS_SZ, o_ct, o_prof->ct_sz, o_key) == 1) ? 0 : -1;
 }
 
-static int ossl_call_decaps_rej(void)
+static int openssl_call_decaps_rej(void)
 {
     return (ossl_ml_kem_decap(o_ss_dec, OSSL_SS_SZ, o_ct_bad, o_prof->ct_sz, o_key) == 1) ? 0 : -1;
 }
 
-static int ossl_verify_keygen(void)
+static int openssl_verify_keygen(void)
 {
     if (ossl_ml_kem_encode_public_key(o_ek, o_prof->pk_sz, o_key) != 1 ||
         ossl_ml_kem_encode_private_key(o_dk, o_prof->sk_sz, o_key) != 1) {
@@ -452,17 +452,17 @@ static int ossl_verify_keygen(void)
     return 0;
 }
 
-static int ossl_verify_decaps(void)
+static int openssl_verify_decaps(void)
 {
     return (memcmp(o_ss_dec, o_ss_enc, OSSL_SS_SZ) == 0) ? 0 : -3;
 }
 
-static int ossl_verify_decaps_rej(void)
+static int openssl_verify_decaps_rej(void)
 {
     return (memcmp(o_ss_dec, o_ss_enc, OSSL_SS_SZ) != 0) ? 0 : -4;
 }
 
-static uint32_t ossl_measure_window(int (*fn)(void), int *ret)
+static uint32_t openssl_measure_window(int (*fn)(void), int *ret)
 {
     timing_t t0, t1;
     unsigned int lock = irq_lock();
@@ -475,7 +475,7 @@ static uint32_t ossl_measure_window(int (*fn)(void), int *ret)
     return (uint32_t)timing_cycles_get(&t0, &t1);
 }
 
-static void ossl_sort_u32(uint32_t *a, int n)
+static void openssl_sort_u32(uint32_t *a, int n)
 {
     for (int i = 1; i < n; i++) {
         uint32_t x = a[i];
@@ -488,9 +488,9 @@ static void ossl_sort_u32(uint32_t *a, int n)
     }
 }
 
-static int ossl_benchmark_op(uint32_t round, const char *name,
+static int openssl_benchmark_op(uint32_t round, const char *name,
                              int (*prep)(void), int (*op)(void),
-                             int (*check)(void), ossl_op_stats_t *out)
+                             int (*check)(void), openssl_op_stats_t *out)
 {
     int fails = 0;
     int n = 0;
@@ -503,12 +503,12 @@ static int ossl_benchmark_op(uint32_t round, const char *name,
         int ret;
 
         o_key = NULL;
-        c_init = ossl_measure_window(ossl_call_init, &ret);
+        c_init = openssl_measure_window(openssl_call_init, &ret);
         if (ret == 0 && prep != NULL) {
-            c_prep = ossl_measure_window(prep, &ret);
+            c_prep = openssl_measure_window(prep, &ret);
         }
         if (ret == 0) {
-            c_op = ossl_measure_window(op, &ret);
+            c_op = openssl_measure_window(op, &ret);
         }
         if (ret == 0 && check != NULL) {
             ret = check();
@@ -540,9 +540,9 @@ static int ossl_benchmark_op(uint32_t round, const char *name,
     out->fails  = fails;
 
     if (n > 0) {
-        ossl_sort_u32(ow_init, n);
-        ossl_sort_u32(ow_prep, n);
-        ossl_sort_u32(ow_op, n);
+        openssl_sort_u32(ow_init, n);
+        openssl_sort_u32(ow_prep, n);
+        openssl_sort_u32(ow_op, n);
 
         out->init_med = ow_init[n / 2];
         out->prep_med = ow_prep[n / 2];
@@ -560,8 +560,8 @@ static int ossl_benchmark_op(uint32_t round, const char *name,
     return fails;
 }
 
-static void ossl_print_report(const char *label, uint32_t mhz,
-                              const ossl_op_stats_t *st, int count)
+static void openssl_print_report(const char *label, uint32_t mhz,
+                              const openssl_op_stats_t *st, int count)
 {
     printk("\n--- OpenSSL 3.5 %s Summary (clock=%u MHz, warm n=%d) ---\n",
            label, mhz, OSSL_WARM_RUNS);
@@ -589,7 +589,7 @@ static void ossl_print_report(const char *label, uint32_t mhz,
     }
 }
 
-static void ossl_configure_clock(void)
+static void openssl_configure_clock(void)
 {
 #if defined(CONFIG_SOC_NRF5340_CPUAPP)
 #if defined(NRF5340_USE_64MHZ)
@@ -601,15 +601,15 @@ static void ossl_configure_clock(void)
 #endif
 }
 
-static int ossl_run_benchmark(const ossl_profile_t *prof)
+static int openssl_run_benchmark(const openssl_profile_t *prof)
 {
-    ossl_op_stats_t stats[4];
+    openssl_op_stats_t stats[4];
     uint32_t round = 0;
     uint32_t mhz;
     int fails = 0;
 
     o_prof = prof;
-    ossl_configure_clock();
+    openssl_configure_clock();
 
     timing_init();
     timing_start();
@@ -622,27 +622,27 @@ static int ossl_run_benchmark(const ossl_profile_t *prof)
            prof->label, round, prof->tc_id, mhz);
     printk("csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status\n");
 
-    fails += ossl_benchmark_op(round, "keygen", ossl_call_prep_keygen,
-                               ossl_call_keygen, ossl_verify_keygen, &stats[0]);
-    fails += ossl_benchmark_op(round, "encaps", ossl_call_prep_encaps,
-                               ossl_call_encaps, NULL, &stats[1]);
-    fails += ossl_benchmark_op(round, "decaps", ossl_call_prep_decaps,
-                               ossl_call_decaps, ossl_verify_decaps, &stats[2]);
+    fails += openssl_benchmark_op(round, "keygen", openssl_call_prep_keygen,
+                               openssl_call_keygen, openssl_verify_keygen, &stats[0]);
+    fails += openssl_benchmark_op(round, "encaps", openssl_call_prep_encaps,
+                               openssl_call_encaps, NULL, &stats[1]);
+    fails += openssl_benchmark_op(round, "decaps", openssl_call_prep_decaps,
+                               openssl_call_decaps, openssl_verify_decaps, &stats[2]);
 
     memcpy(o_ct_bad, o_ct, prof->ct_sz);
     o_ct_bad[0] ^= 0x01;
-    fails += ossl_benchmark_op(round, "decaps_rej", ossl_call_prep_decaps,
-                               ossl_call_decaps_rej, ossl_verify_decaps_rej, &stats[3]);
+    fails += openssl_benchmark_op(round, "decaps_rej", openssl_call_prep_decaps,
+                               openssl_call_decaps_rej, openssl_verify_decaps_rej, &stats[3]);
 
     printk("round %u fails=%d\n", round, fails);
-    ossl_print_report(prof->label, mhz, stats, 4);
+    openssl_print_report(prof->label, mhz, stats, 4);
 
     return fails;
 }
 
-int ossl_mlkem512_measure_cycles(void)
+int openssl_mlkem512_measure_cycles(void)
 {
-    static const ossl_profile_t prof_512 = {
+    static const openssl_profile_t prof_512 = {
         .evp_type = EVP_PKEY_ML_KEM_512,
         .label    = "ML-KEM-512",
         .tc_id    = 1,
@@ -654,12 +654,12 @@ int ossl_mlkem512_measure_cycles(void)
         .ek       = mlkem512_kat.ek,
         .dk       = mlkem512_kat.dk,
     };
-    return ossl_run_benchmark(&prof_512);
+    return openssl_run_benchmark(&prof_512);
 }
 
-int ossl_mlkem768_measure_cycles(void)
+int openssl_mlkem768_measure_cycles(void)
 {
-    static const ossl_profile_t prof_768 = {
+    static const openssl_profile_t prof_768 = {
         .evp_type = EVP_PKEY_ML_KEM_768,
         .label    = "ML-KEM-768",
         .tc_id    = 26,
@@ -671,12 +671,12 @@ int ossl_mlkem768_measure_cycles(void)
         .ek       = mlkem768_keygen_kats[0].ek,
         .dk       = mlkem768_keygen_kats[0].dk,
     };
-    return ossl_run_benchmark(&prof_768);
+    return openssl_run_benchmark(&prof_768);
 }
 
-int ossl_mlkem1024_measure_cycles(void)
+int openssl_mlkem1024_measure_cycles(void)
 {
-    static const ossl_profile_t prof_1024 = {
+    static const openssl_profile_t prof_1024 = {
         .evp_type = EVP_PKEY_ML_KEM_1024,
         .label    = "ML-KEM-1024",
         .tc_id    = 1,
@@ -688,14 +688,14 @@ int ossl_mlkem1024_measure_cycles(void)
         .ek       = mlkem1024_kat.ek,
         .dk       = mlkem1024_kat.dk,
     };
-    return ossl_run_benchmark(&prof_1024);
+    return openssl_run_benchmark(&prof_1024);
 }
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
 #include "mlkem_xcheck.h"
 
-static int ossl_mlkem_params(int level, int *evp_type,
+static int openssl_mlkem_params(int level, int *evp_type,
                              size_t *pk_sz, size_t *sk_sz, size_t *ct_sz,
                              const uint8_t **d, const uint8_t **z,
                              const uint8_t **ek, const uint8_t **dk)
@@ -724,7 +724,7 @@ static int ossl_mlkem_params(int level, int *evp_type,
     }
 }
 
-int ossl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
+int openssl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
 {
     int evp_type, ok = 0;
     size_t pk_sz, sk_sz, ct_sz;
@@ -732,7 +732,7 @@ int ossl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
     uint8_t seed[64];
     ML_KEM_KEY *key;
 
-    if (ossl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+    if (openssl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
         return -1;
     }
     memcpy(seed, d, 32);
@@ -748,21 +748,21 @@ int ossl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
     return ok ? 0 : -1;
 }
 
-int ossl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
+int openssl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
 {
     int evp_type, ok = 0;
     size_t pk_sz, sk_sz, ct_sz;
     const uint8_t *d, *z, *ek, *dk;
     ML_KEM_KEY *key;
 
-    if (ossl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+    if (openssl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
         return -1;
     }
     key = ossl_ml_kem_key_new(NULL, NULL, evp_type);
     if (key != NULL &&
         ossl_ml_kem_parse_public_key(ek, pk_sz, key) == 1 &&
         ossl_ml_kem_encap_seed(ct, ct_sz, ss, OSSL_SS_SZ,
-                               ossl_fixed_m, sizeof(ossl_fixed_m), key) == 1) {
+                               openssl_fixed_m, sizeof(openssl_fixed_m), key) == 1) {
         ok = 1;
     }
     ossl_ml_kem_key_free(key);
@@ -770,14 +770,14 @@ int ossl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
     return ok ? 0 : -1;
 }
 
-int ossl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
+int openssl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
 {
     int evp_type, ok = 0;
     size_t pk_sz, sk_sz, ct_sz;
     const uint8_t *d, *z, *ek, *dk;
     ML_KEM_KEY *key;
 
-    if (ossl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+    if (openssl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
         ct_len != ct_sz) {
         return -1;
     }

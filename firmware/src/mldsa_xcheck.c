@@ -32,7 +32,7 @@ typedef struct {
 
 static const xc_lib_t xc_libs[] = {
     { "wolfSSL",      wolfssl_mldsa_xc_sign,    wolfssl_mldsa_xc_verify    },
-    { "OpenSSL",      ossl_mldsa_xc_sign,       ossl_mldsa_xc_verify       },
+    { "OpenSSL",      openssl_mldsa_xc_sign,    openssl_mldsa_xc_verify    },
     { "mldsa-native", mldn_mldsa_xc_sign,       mldn_mldsa_xc_verify       },
 #if defined(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
     { "Oberon",       oberon_mldsa_xc_sign,     oberon_mldsa_xc_verify     },

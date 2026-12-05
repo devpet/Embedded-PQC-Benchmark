@@ -20,8 +20,8 @@
 int wolfssl_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len);
 int wolfssl_mldsa_xc_verify(int level, const uint8_t *sig, size_t sig_len);
 
-int ossl_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len);
-int ossl_mldsa_xc_verify(int level, const uint8_t *sig, size_t sig_len);
+int openssl_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len);
+int openssl_mldsa_xc_verify(int level, const uint8_t *sig, size_t sig_len);
 
 int mldn_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len);
 int mldn_mldsa_xc_verify(int level, const uint8_t *sig, size_t sig_len);

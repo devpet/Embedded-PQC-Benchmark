@@ -214,17 +214,17 @@ static const odsa_profile_t odsa_prof_87 = {
     .sk       = mldsa87_kat_sk,
 };
 
-int ossl_mldsa44_run_all_tests(void)
+int openssl_mldsa44_run_all_tests(void)
 {
     return odsa_run_tests_for_profile(&odsa_prof_44);
 }
 
-int ossl_mldsa65_run_all_tests(void)
+int openssl_mldsa65_run_all_tests(void)
 {
     return odsa_run_tests_for_profile(&odsa_prof_65);
 }
 
-int ossl_mldsa87_run_all_tests(void)
+int openssl_mldsa87_run_all_tests(void)
 {
     return odsa_run_tests_for_profile(&odsa_prof_87);
 }
@@ -473,17 +473,17 @@ static int odsa_run_benchmark(const odsa_profile_t *prof)
     return fails;
 }
 
-int ossl_mldsa44_measure_cycles(void)
+int openssl_mldsa44_measure_cycles(void)
 {
     return odsa_run_benchmark(&odsa_prof_44);
 }
 
-int ossl_mldsa65_measure_cycles(void)
+int openssl_mldsa65_measure_cycles(void)
 {
     return odsa_run_benchmark(&odsa_prof_65);
 }
 
-int ossl_mldsa87_measure_cycles(void)
+int openssl_mldsa87_measure_cycles(void)
 {
     return odsa_run_benchmark(&odsa_prof_87);
 }
@@ -502,7 +502,7 @@ static const odsa_profile_t *odsa_prof_for(int level)
     }
 }
 
-int ossl_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len)
+int openssl_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len)
 {
     const odsa_profile_t *p = odsa_prof_for(level);
     ML_DSA_KEY *key;
@@ -524,7 +524,7 @@ int ossl_mldsa_xc_sign(int level, uint8_t *sig, size_t *sig_len)
     return ok ? 0 : -1;
 }
 
-int ossl_mldsa_xc_verify(int level, const uint8_t *sig, size_t sig_len)
+int openssl_mldsa_xc_verify(int level, const uint8_t *sig, size_t sig_len)
 {
     const odsa_profile_t *p = odsa_prof_for(level);
     ML_DSA_KEY *key;
