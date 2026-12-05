@@ -33,9 +33,9 @@
 #include <nrfx_clock.h>
 #endif
 
-#include "kat_mlkem512.h"
-#include "kat_mlkem768.h"
-#include "kat_mlkem1024.h"
+#include "KATs/kat_mlkem512.h"
+#include "KATs/kat_mlkem768.h"
+#include "KATs/kat_mlkem1024.h"
 
 #define CYC_COLD_RUNS 3
 #define CYC_WARM_RUNS 20

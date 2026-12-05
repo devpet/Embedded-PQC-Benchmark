@@ -38,8 +38,9 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │   ├── src/
 │   │   ├── main_nrf7002dk.c                   # Standalone main() for Nordic nRF7002 DK (4 libraries, ML-KEM + ML-DSA)
 │   │   ├── main_rpi_pico2.c                   # Standalone main() for Raspberry Pi Pico 2 (3 libraries, ML-KEM + ML-DSA)
-│   │   ├── kat_mlkem512.h / 768.h / 1024.h    # NIST FIPS 203 / ACVP ML-KEM KAT vectors
-│   │   ├── kat_mldsa.h                        # NIST ACVP FIPS 204 ML-DSA-44/65/87 keyGen KAT vectors (tcId 1, 26, 51)
+│   │   ├── KATs/                              # NIST FIPS 203 & FIPS 204 ACVP Known Answer Test vectors
+│   │   │   ├── kat_mlkem512.h / 768.h / 1024.h
+│   │   │   └── kat_mldsa.h
 │   │   ├── wolfssl_mlkem_bench.c / .h         # wolfSSL ML-KEM-512/768/1024 tests & DWT cycle harness
 │   │   ├── wolfssl_mldsa_bench.c / .h         # wolfSSL ML-DSA-44/65/87 tests & DWT cycle harness
 │   │   ├── openssl_mlkem_bench.c / .h         # OpenSSL 3.5 ML-KEM-512/768/1024 tests & DWT harness

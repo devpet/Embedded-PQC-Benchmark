@@ -22,7 +22,7 @@
 #include <crypto/evp.h>
 #include <crypto/ml_dsa.h>
 
-#include "kat_mldsa.h"
+#include "KATs/kat_mldsa.h"
 
 #define ODSA_COLD_RUNS 3
 #define ODSA_WARM_RUNS 20

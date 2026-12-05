@@ -1,5 +1,5 @@
 CompileFlags:
-  CompilationDatabase: firmware/build_nrf7002dk/firmware
+  CompilationDatabase: firmware/build_nrf7002dk
   Remove:
     - -fno-printf-return-value
     - -mfp16-format=ieee
@@ -8,3 +8,9 @@ CompileFlags:
     - -fno-defer-pop
     - -specs=picolibc.specs
     - -mtp=soft
+
+---
+If:
+  PathMatch: .*main_rpi_pico2\.c
+CompileFlags:
+  CompilationDatabase: firmware/build_rpi_pico2

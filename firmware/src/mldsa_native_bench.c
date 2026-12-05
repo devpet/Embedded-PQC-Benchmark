@@ -24,7 +24,7 @@
 #include <nrfx_clock.h>
 #endif
 
-#include "kat_mldsa.h"
+#include "KATs/kat_mldsa.h"
 
 #define MLDN_COLD_RUNS 3
 #define MLDN_WARM_RUNS 20

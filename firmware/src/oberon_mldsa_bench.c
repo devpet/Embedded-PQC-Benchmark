@@ -30,7 +30,7 @@
 #include <nrfx_clock.h>
 #endif
 
-#include "kat_mldsa.h"
+#include "KATs/kat_mldsa.h"
 
 #define OBDSA_COLD_RUNS 3
 #define OBDSA_WARM_RUNS 20

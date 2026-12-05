@@ -20,7 +20,7 @@
 #include <wolfssl/wolfcrypt/sha256.h>
 #include <wolfssl/wolfcrypt/hash.h>
 
-#include "kat_mldsa.h"
+#include "KATs/kat_mldsa.h"
 
 #define XC_MAX_SIG_SZ KAT_MLDSA87_SIG_BYTES
 

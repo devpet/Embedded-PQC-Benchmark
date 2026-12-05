@@ -28,9 +28,9 @@
 
 #include <crypto/ml_kem.h>
 
-#include "kat_mlkem512.h"
-#include "kat_mlkem768.h"
-#include "kat_mlkem1024.h"
+#include "KATs/kat_mlkem512.h"
+#include "KATs/kat_mlkem768.h"
+#include "KATs/kat_mlkem1024.h"
 
 #define OSSL_COLD_RUNS 3
 #define OSSL_WARM_RUNS 20
