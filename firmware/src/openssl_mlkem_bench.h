@@ -1,5 +1,5 @@
-#ifndef OSSL_MLKEM_BENCH_H
-#define OSSL_MLKEM_BENCH_H
+#ifndef OPENSSL_MLKEM_BENCH_H
+#define OPENSSL_MLKEM_BENCH_H
 
 /* OpenSSL 3.5 ML-KEM correctness tests (matching the wolfSSL test suite):
  *   - Parameter sizes, FIPS 203 / NIST ACVP KATs, fixed-m encaps/decaps,
@@ -16,4 +16,4 @@ int ossl_mlkem512_measure_cycles(void);
 int ossl_mlkem768_measure_cycles(void);
 int ossl_mlkem1024_measure_cycles(void);
 
-#endif /* OSSL_MLKEM_BENCH_H */
+#endif /* OPENSSL_MLKEM_BENCH_H */

@@ -573,3 +573,73 @@ void mlkn_mlkem1024_measure_cycles(void)
     };
     mlkn_measure_profile(&p);
 }
+
+/* ==================== Cross-Library Check Adapters ==================== */
+
+#include "mlkem_xcheck.h"
+
+static int mlkn_mlkem_params(int level, size_t *ct_sz,
+                             const uint8_t **d, const uint8_t **z,
+                             const uint8_t **ek, const uint8_t **dk)
+{
+    switch (level) {
+    case 512:
+        *ct_sz = 768;
+        *d = mlkem512_kat.d; *z = mlkem512_kat.z;
+        *ek = mlkem512_kat.ek; *dk = mlkem512_kat.dk;
+        return 0;
+    case 768:
+        *ct_sz = 1088;
+        *d = mlkem768_keygen_kats[0].d; *z = mlkem768_keygen_kats[0].z;
+        *ek = mlkem768_keygen_kats[0].ek; *dk = mlkem768_keygen_kats[0].dk;
+        return 0;
+    case 1024:
+        *ct_sz = 1568;
+        *d = mlkem1024_kat.d; *z = mlkem1024_kat.z;
+        *ek = mlkem1024_kat.ek; *dk = mlkem1024_kat.dk;
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+int mlkn_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
+{
+    size_t ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+    uint8_t coins[64];
+
+    if (mlkn_mlkem_params(level, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    memcpy(coins, d, 32);
+    memcpy(coins + 32, z, 32);
+    return mlkn_dispatch_keygen_derand(level, pk, sk, coins) == 0 ? 0 : -1;
+}
+
+int mlkn_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
+{
+    size_t ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (mlkn_mlkem_params(level, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    if (mlkn_dispatch_enc_derand(level, ct, ss, ek, mlkn_fixed_m) != 0) {
+        *ct_len = 0;
+        return -1;
+    }
+    *ct_len = ct_sz;
+    return 0;
+}
+
+int mlkn_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
+{
+    size_t ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (mlkn_mlkem_params(level, &ct_sz, &d, &z, &ek, &dk) != 0 || ct_len != ct_sz) {
+        return -1;
+    }
+    return mlkn_dispatch_dec(level, ss, ct, dk) == 0 ? 0 : -1;
+}

@@ -764,3 +764,142 @@ void oberon_psa_measure_all_cycles(void)
 
     timing_stop();
 }
+
+/* ==================== Cross-Library Check Adapters ==================== */
+
+#include "mlkem_xcheck.h"
+
+static int ob_mlkem_params(int level, size_t *pk_sz, size_t *ct_sz,
+                           const uint8_t **d, const uint8_t **z,
+                           const uint8_t **ek, const uint8_t **dk)
+{
+    switch (level) {
+    case 512:
+        *pk_sz = ocrypto_ml_kem512_PK_SIZE; *ct_sz = ocrypto_ml_kem512_CT_SIZE;
+        *d = mlkem512_kat.d; *z = mlkem512_kat.z;
+        *ek = mlkem512_kat.ek; *dk = mlkem512_kat.dk;
+        return 0;
+    case 768:
+        *pk_sz = ocrypto_ml_kem768_PK_SIZE; *ct_sz = ocrypto_ml_kem768_CT_SIZE;
+        *d = mlkem768_keygen_kats[0].d; *z = mlkem768_keygen_kats[0].z;
+        *ek = mlkem768_keygen_kats[0].ek; *dk = mlkem768_keygen_kats[0].dk;
+        return 0;
+    case 1024:
+        *pk_sz = ocrypto_ml_kem1024_PK_SIZE; *ct_sz = ocrypto_ml_kem1024_CT_SIZE;
+        *d = mlkem1024_kat.d; *z = mlkem1024_kat.z;
+        *ek = mlkem1024_kat.ek; *dk = mlkem1024_kat.dk;
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+int oberon_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
+{
+    size_t pk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (ob_mlkem_params(level, &pk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    ob_dispatch_keypair(level, sk, pk, d, z);
+    return 0;
+}
+
+int oberon_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
+{
+    size_t pk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (ob_mlkem_params(level, &pk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+        ob_dispatch_check_pk(level, ek) != 0) {
+        *ct_len = 0;
+        return -1;
+    }
+    ob_dispatch_encaps(level, ss, ct, ek, ob_fixed_m);
+    *ct_len = ct_sz;
+    return 0;
+}
+
+int oberon_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
+{
+    size_t pk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (ob_mlkem_params(level, &pk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+        ct_len != ct_sz) {
+        return -1;
+    }
+    ob_dispatch_decaps(level, ss, dk, ct);
+    return 0;
+}
+
+int oberon_psa_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
+{
+    size_t pk_sz, ct_sz, plen = 0;
+    const uint8_t *d, *z, *ek, *dk;
+    psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
+    psa_key_id_t kp_id = 0;
+    psa_status_t st;
+
+    (void)sk; /* PSA stores compact 64B seed rather than expanded dk */
+    if (ob_mlkem_params(level, &pk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+        psa_crypto_init() != PSA_SUCCESS) {
+        return -1;
+    }
+    memcpy(ob_seed, d, 32);
+    memcpy(ob_seed + 32, z, 32);
+    psa_set_key_usage_flags(&attr, PSA_KEY_USAGE_DECRYPT | PSA_KEY_USAGE_EXPORT);
+    psa_set_key_algorithm(&attr, PSA_ALG_ML_KEM);
+    psa_set_key_type(&attr, PSA_KEY_TYPE_ML_KEM_KEY_PAIR);
+    psa_set_key_bits(&attr, (size_t)level);
+    st = psa_import_key(&attr, ob_seed, sizeof(ob_seed), &kp_id);
+    if (st == PSA_SUCCESS) {
+        st = psa_export_public_key(kp_id, pk, pk_sz, &plen);
+    }
+    if (kp_id) {
+        psa_destroy_key(kp_id);
+    }
+    return (st == PSA_SUCCESS && plen == pk_sz) ? 0 : -1;
+}
+
+int oberon_psa_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
+{
+    size_t pk_sz, ct_sz, slen = 0;
+    const uint8_t *d, *z, *ek, *dk;
+    psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
+    psa_key_attributes_t out_attr = PSA_KEY_ATTRIBUTES_INIT;
+    psa_key_id_t kp_id = 0, ss_id = 0;
+    psa_status_t st;
+
+    if (ob_mlkem_params(level, &pk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+        ct_len != ct_sz || psa_crypto_init() != PSA_SUCCESS) {
+        return -1;
+    }
+    memcpy(ob_seed, d, 32);
+    memcpy(ob_seed + 32, z, 32);
+    psa_set_key_usage_flags(&attr, PSA_KEY_USAGE_DECRYPT);
+    psa_set_key_algorithm(&attr, PSA_ALG_ML_KEM);
+    psa_set_key_type(&attr, PSA_KEY_TYPE_ML_KEM_KEY_PAIR);
+    psa_set_key_bits(&attr, (size_t)level);
+    st = psa_import_key(&attr, ob_seed, sizeof(ob_seed), &kp_id);
+
+    psa_set_key_usage_flags(&out_attr, PSA_KEY_USAGE_ENCRYPT | PSA_KEY_USAGE_EXPORT);
+    psa_set_key_algorithm(&out_attr, PSA_ALG_CCM);
+    psa_set_key_type(&out_attr, PSA_KEY_TYPE_AES);
+    psa_set_key_bits(&out_attr, 256);
+
+    if (st == PSA_SUCCESS) {
+        st = psa_decapsulate(kp_id, PSA_ALG_ML_KEM, ct, ct_len, &out_attr, &ss_id);
+    }
+    if (st == PSA_SUCCESS) {
+        st = psa_export_key(ss_id, ss, 32, &slen);
+    }
+    if (ss_id) {
+        psa_destroy_key(ss_id);
+    }
+    if (kp_id) {
+        psa_destroy_key(kp_id);
+    }
+    return (st == PSA_SUCCESS && slen == 32) ? 0 : -1;
+}

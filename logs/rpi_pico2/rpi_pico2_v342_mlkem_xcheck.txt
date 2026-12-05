@@ -1,0 +1,57 @@
+=== [Pico 2 ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===
+
+[X-CHECK ML-KEM-512] KAT tc_id=1, m=0x00..0x1F (ek=800 B, dk=1632 B, ct=768 B, ss=32 B)
+  keygen wolfSSL      ret=0 ek=KAT_OK dk=KAT_OK
+  keygen OpenSSL      ret=0 ek=KAT_OK dk=KAT_OK
+  keygen mlkem-native ret=0 ek=KAT_OK dk=KAT_OK
+  encaps wolfSSL      ret=0 len=768 ct_sha256=09d136c59ee49d6c389e1695111bde0ba3267f9e3999bd16c584566b673b9808 ss_sha256=4966e5cd46e4b7d076b49a218e80f90fbe8ac6f310ff52fcfa2fe72362d0e138
+  encaps OpenSSL      ret=0 len=768 ct_sha256=09d136c59ee49d6c389e1695111bde0ba3267f9e3999bd16c584566b673b9808 ss_sha256=4966e5cd46e4b7d076b49a218e80f90fbe8ac6f310ff52fcfa2fe72362d0e138
+  encaps mlkem-native ret=0 len=768 ct_sha256=09d136c59ee49d6c389e1695111bde0ba3267f9e3999bd16c584566b673b9808 ss_sha256=4966e5cd46e4b7d076b49a218e80f90fbe8ac6f310ff52fcfa2fe72362d0e138
+  bytes  OpenSSL      == wolfSSL : ct & ss identical
+  bytes  mlkem-native == wolfSSL : ct & ss identical
+  decaps matrix (row = encapsulator, col = decapsulator; 1 = ss match, R = rej_ss match, 0 = mismatch, E = error)
+                    wolfSSL      OpenSSL mlkem-native
+  wolfSSL                 1            1            1
+  OpenSSL                 1            1            1
+  mlkem-native            1            1            1
+  bitflip(ref)            R            R            R
+  rej_ss sha256=9cb7a0a36e963f2f16a105ef921dcdd8e825a8f33ac37ce7cc5d4738bbd54bb9 (identical across all 3 decapsulators)
+  [PASS] ML-KEM-512 cross-library check (0 failures)
+
+[X-CHECK ML-KEM-768] KAT tc_id=26, m=0x00..0x1F (ek=1184 B, dk=2400 B, ct=1088 B, ss=32 B)
+  keygen wolfSSL      ret=0 ek=KAT_OK dk=KAT_OK
+  keygen OpenSSL      ret=0 ek=KAT_OK dk=KAT_OK
+  keygen mlkem-native ret=0 ek=KAT_OK dk=KAT_OK
+  encaps wolfSSL      ret=0 len=1088 ct_sha256=f6aafde6146e9f03eae7cea57ccbc34540bc709e98787fdecc798bead3c9095d ss_sha256=c67f804274ececb77b10fdb58a3ff7e47710c4b07938ed1e595fb9a7d43c940c
+  encaps OpenSSL      ret=0 len=1088 ct_sha256=f6aafde6146e9f03eae7cea57ccbc34540bc709e98787fdecc798bead3c9095d ss_sha256=c67f804274ececb77b10fdb58a3ff7e47710c4b07938ed1e595fb9a7d43c940c
+  encaps mlkem-native ret=0 len=1088 ct_sha256=f6aafde6146e9f03eae7cea57ccbc34540bc709e98787fdecc798bead3c9095d ss_sha256=c67f804274ececb77b10fdb58a3ff7e47710c4b07938ed1e595fb9a7d43c940c
+  bytes  OpenSSL      == wolfSSL : ct & ss identical
+  bytes  mlkem-native == wolfSSL : ct & ss identical
+  decaps matrix (row = encapsulator, col = decapsulator; 1 = ss match, R = rej_ss match, 0 = mismatch, E = error)
+                    wolfSSL      OpenSSL mlkem-native
+  wolfSSL                 1            1            1
+  OpenSSL                 1            1            1
+  mlkem-native            1            1            1
+  bitflip(ref)            R            R            R
+  rej_ss sha256=93f5ad57787b4e7992307eccf089682b6803f12d25b7ebc8c823d7f08bb22281 (identical across all 3 decapsulators)
+  [PASS] ML-KEM-768 cross-library check (0 failures)
+
+[X-CHECK ML-KEM-1024] KAT tc_id=1, m=0x00..0x1F (ek=1568 B, dk=3168 B, ct=1568 B, ss=32 B)
+  keygen wolfSSL      ret=0 ek=KAT_OK dk=KAT_OK
+  keygen OpenSSL      ret=0 ek=KAT_OK dk=KAT_OK
+  keygen mlkem-native ret=0 ek=KAT_OK dk=KAT_OK
+  encaps wolfSSL      ret=0 len=1568 ct_sha256=63a5c682af4d81d5786b1c3975efc2815ae73f5293e7f25c52a501b4a01c3405 ss_sha256=2f2c26e9393fba6fae3ec839e55420fbd51b7908ea8a2facff8243dcd80da3ff
+  encaps OpenSSL      ret=0 len=1568 ct_sha256=63a5c682af4d81d5786b1c3975efc2815ae73f5293e7f25c52a501b4a01c3405 ss_sha256=2f2c26e9393fba6fae3ec839e55420fbd51b7908ea8a2facff8243dcd80da3ff
+  encaps mlkem-native ret=0 len=1568 ct_sha256=63a5c682af4d81d5786b1c3975efc2815ae73f5293e7f25c52a501b4a01c3405 ss_sha256=2f2c26e9393fba6fae3ec839e55420fbd51b7908ea8a2facff8243dcd80da3ff
+  bytes  OpenSSL      == wolfSSL : ct & ss identical
+  bytes  mlkem-native == wolfSSL : ct & ss identical
+  decaps matrix (row = encapsulator, col = decapsulator; 1 = ss match, R = rej_ss match, 0 = mismatch, E = error)
+                    wolfSSL      OpenSSL mlkem-native
+  wolfSSL                 1            1            1
+  OpenSSL                 1            1            1
+  mlkem-native            1            1            1
+  bitflip(ref)            R            R            R
+  rej_ss sha256=128ac81da1c06416ff436f3ebdd4fd039549a465336854d336a823a1f3fe2565 (identical across all 3 decapsulators)
+  [PASS] ML-KEM-1024 cross-library check (0 failures)
+
+ML-KEM cross-library check summary: ALL PASSED (0 failures)

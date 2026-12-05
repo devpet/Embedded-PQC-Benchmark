@@ -16,9 +16,10 @@
 #include "mlkem_cycles.h"
 #include "mlkem_native_bench.h"
 #include "mlkem_tests.h"
-#include "ossl_mlkem_bench.h"
+#include "openssl_mlkem_bench.h"
+#include "mlkem_xcheck.h"
 #include "wolfssl_mldsa_bench.h"
-#include "ossl_mldsa_bench.h"
+#include "openssl_mldsa_bench.h"
 #include "mldsa_native_bench.h"
 #include "mldsa_xcheck.h"
 
@@ -30,6 +31,12 @@ int main(void)
     printk("  Board: Raspberry Pi Pico 2 (RP2350A Arm Cortex-M33 @ 150 MHz)\n");
     printk("================================================================\n");
 
+#if defined(MLKEM_XCHECK_ONLY)
+    printk("\n=== [Pico 2 ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===\n");
+    (void)mlkem_crosscheck_run_all();
+    printk("\n=== Raspberry Pi Pico 2 ALL BENCHMARKS DONE ===\n");
+    return 0;
+#endif
 #if defined(MLDSA_XCHECK_ONLY)
     printk("\n=== [Pico 2 ML-DSA X-CHECK] Cross-library deterministic signature check ===\n");
     (void)mldsa_crosscheck_run_all();
@@ -78,6 +85,15 @@ int main(void)
     mlkn_mlkem512_measure_cycles();
     mlkn_mlkem768_measure_cycles();
     mlkn_mlkem1024_measure_cycles();
+
+    /* Cross-library ML-KEM interoperability (byte-identical ct, ss, and
+     * FIPS 203 implicit-rejection ss_rej across all stacks). */
+    printk("\n=== [Pico 2 ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===\n");
+    fails += mlkem_crosscheck_run_all();
+    if (fails != 0) {
+        printk("Pico 2 ML-KEM cross-check failed (%d errors). Aborting.\n", fails);
+        return -1;
+    }
 
     printk("\n================================================================\n");
     printk("  FIPS 204 ML-DSA-44 / ML-DSA-65 / ML-DSA-87 Benchmarks\n");

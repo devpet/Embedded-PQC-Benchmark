@@ -10,7 +10,7 @@
  * parsing (prep_cyc), whereas plain wolfSSL re-expands A inside encaps/decaps.
  */
 
-#include "ossl_mlkem_bench.h"
+#include "openssl_mlkem_bench.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -689,4 +689,104 @@ int ossl_mlkem1024_measure_cycles(void)
         .dk       = mlkem1024_kat.dk,
     };
     return ossl_run_benchmark(&prof_1024);
+}
+
+/* ==================== Cross-Library Check Adapters ==================== */
+
+#include "mlkem_xcheck.h"
+
+static int ossl_mlkem_params(int level, int *evp_type,
+                             size_t *pk_sz, size_t *sk_sz, size_t *ct_sz,
+                             const uint8_t **d, const uint8_t **z,
+                             const uint8_t **ek, const uint8_t **dk)
+{
+    switch (level) {
+    case 512:
+        *evp_type = EVP_PKEY_ML_KEM_512;
+        *pk_sz = 800; *sk_sz = 1632; *ct_sz = 768;
+        *d = mlkem512_kat.d; *z = mlkem512_kat.z;
+        *ek = mlkem512_kat.ek; *dk = mlkem512_kat.dk;
+        return 0;
+    case 768:
+        *evp_type = EVP_PKEY_ML_KEM_768;
+        *pk_sz = 1184; *sk_sz = 2400; *ct_sz = 1088;
+        *d = mlkem768_keygen_kats[0].d; *z = mlkem768_keygen_kats[0].z;
+        *ek = mlkem768_keygen_kats[0].ek; *dk = mlkem768_keygen_kats[0].dk;
+        return 0;
+    case 1024:
+        *evp_type = EVP_PKEY_ML_KEM_1024;
+        *pk_sz = 1568; *sk_sz = 3168; *ct_sz = 1568;
+        *d = mlkem1024_kat.d; *z = mlkem1024_kat.z;
+        *ek = mlkem1024_kat.ek; *dk = mlkem1024_kat.dk;
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+int ossl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
+{
+    int evp_type, ok = 0;
+    size_t pk_sz, sk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+    uint8_t seed[64];
+    ML_KEM_KEY *key;
+
+    if (ossl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    memcpy(seed, d, 32);
+    memcpy(seed + 32, z, 32);
+    key = ossl_ml_kem_key_new(NULL, NULL, evp_type);
+    if (key != NULL &&
+        ossl_ml_kem_set_seed(seed, sizeof(seed), key) != NULL &&
+        ossl_ml_kem_genkey(pk, pk_sz, key) == 1 &&
+        ossl_ml_kem_encode_private_key(sk, sk_sz, key) == 1) {
+        ok = 1;
+    }
+    ossl_ml_kem_key_free(key);
+    return ok ? 0 : -1;
+}
+
+int ossl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
+{
+    int evp_type, ok = 0;
+    size_t pk_sz, sk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+    ML_KEM_KEY *key;
+
+    if (ossl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    key = ossl_ml_kem_key_new(NULL, NULL, evp_type);
+    if (key != NULL &&
+        ossl_ml_kem_parse_public_key(ek, pk_sz, key) == 1 &&
+        ossl_ml_kem_encap_seed(ct, ct_sz, ss, OSSL_SS_SZ,
+                               ossl_fixed_m, sizeof(ossl_fixed_m), key) == 1) {
+        ok = 1;
+    }
+    ossl_ml_kem_key_free(key);
+    *ct_len = ok ? ct_sz : 0;
+    return ok ? 0 : -1;
+}
+
+int ossl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
+{
+    int evp_type, ok = 0;
+    size_t pk_sz, sk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+    ML_KEM_KEY *key;
+
+    if (ossl_mlkem_params(level, &evp_type, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+        ct_len != ct_sz) {
+        return -1;
+    }
+    key = ossl_ml_kem_key_new(NULL, NULL, evp_type);
+    if (key != NULL &&
+        ossl_ml_kem_parse_private_key(dk, sk_sz, key) == 1 &&
+        ossl_ml_kem_decap(ss, OSSL_SS_SZ, ct, ct_sz, key) == 1) {
+        ok = 1;
+    }
+    ossl_ml_kem_key_free(key);
+    return ok ? 0 : -1;
 }

@@ -79,10 +79,10 @@ target_link_libraries(mldsa_native_lib PRIVATE zephyr_interface)
 add_dependencies(mldsa_native_lib zephyr_generated_headers)
 
 # Isolated static library for unmodified OpenSSL 3.5 ML-KEM + ML-DSA + Keccak-1600
-add_library(ossl_mlkem STATIC
-    src/ossl_shim/ossl_zephyr_shim.c
-    src/ossl_mlkem_bench.c
-    src/ossl_mldsa_bench.c
+add_library(openssl_lib STATIC
+    src/openssl_shim/openssl_zephyr_shim.c
+    src/openssl_mlkem_bench.c
+    src/openssl_mldsa_bench.c
     ${OPENSSL_DIR}/crypto/ml_kem/ml_kem.c
     ${OPENSSL_DIR}/crypto/ml_dsa/ml_dsa_encoders.c
     ${OPENSSL_DIR}/crypto/ml_dsa/ml_dsa_key.c
@@ -96,14 +96,14 @@ add_library(ossl_mlkem STATIC
     ${OPENSSL_DIR}/crypto/sha/keccak1600.c
 )
 
-target_include_directories(ossl_mlkem PRIVATE
+target_include_directories(openssl_lib PRIVATE
     src
-    src/ossl_shim/include
+    src/openssl_shim/include
     ${OPENSSL_DIR}/include
 )
 
-target_link_libraries(ossl_mlkem PRIVATE zephyr_interface)
-add_dependencies(ossl_mlkem zephyr_generated_headers)
+target_link_libraries(openssl_lib PRIVATE zephyr_interface)
+add_dependencies(openssl_lib zephyr_generated_headers)
 
 target_compile_definitions(app PRIVATE
     WOLFSSL_USER_SETTINGS
@@ -118,6 +118,7 @@ target_include_directories(app PRIVATE
 target_sources(app PRIVATE
     src/mlkem_tests.c
     src/mlkem_cycles.c
+    src/mlkem_xcheck.c
     src/wolfssl_mldsa_bench.c
     src/mldsa_xcheck.c
     ${WOLFSSL_DIR}/wolfcrypt/src/wc_port.c
@@ -152,4 +153,4 @@ else()
     endif()
 endif()
 
-target_link_libraries(app PRIVATE ossl_mlkem mlkem_native_lib mldsa_native_lib)
+target_link_libraries(app PRIVATE openssl_lib mlkem_native_lib mldsa_native_lib)

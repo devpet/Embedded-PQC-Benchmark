@@ -515,3 +515,118 @@ int mlkem1024_run_all_tests(void)
            (fails == 0) ? "ALL PASSED" : "FAILED", fails);
     return fails;
 }
+
+/* ==================== Cross-Library Check Adapters ==================== */
+
+#include "mlkem_xcheck.h"
+
+static int wolfssl_mlkem_params(int level, int *key_type,
+                                word32 *pk_sz, word32 *sk_sz, word32 *ct_sz,
+                                const uint8_t **d, const uint8_t **z,
+                                const uint8_t **ek, const uint8_t **dk)
+{
+    switch (level) {
+    case 512:
+        *key_type = WC_ML_KEM_512;
+        *pk_sz = WC_ML_KEM_512_PUBLIC_KEY_SIZE;
+        *sk_sz = WC_ML_KEM_512_PRIVATE_KEY_SIZE;
+        *ct_sz = WC_ML_KEM_512_CIPHER_TEXT_SIZE;
+        *d = mlkem512_kat.d; *z = mlkem512_kat.z;
+        *ek = mlkem512_kat.ek; *dk = mlkem512_kat.dk;
+        return 0;
+    case 768:
+        *key_type = WC_ML_KEM_768;
+        *pk_sz = WC_ML_KEM_768_PUBLIC_KEY_SIZE;
+        *sk_sz = WC_ML_KEM_768_PRIVATE_KEY_SIZE;
+        *ct_sz = WC_ML_KEM_768_CIPHER_TEXT_SIZE;
+        *d = mlkem768_keygen_kats[0].d; *z = mlkem768_keygen_kats[0].z;
+        *ek = mlkem768_keygen_kats[0].ek; *dk = mlkem768_keygen_kats[0].dk;
+        return 0;
+    case 1024:
+        *key_type = WC_ML_KEM_1024;
+        *pk_sz = WC_ML_KEM_1024_PUBLIC_KEY_SIZE;
+        *sk_sz = WC_ML_KEM_1024_PRIVATE_KEY_SIZE;
+        *ct_sz = WC_ML_KEM_1024_CIPHER_TEXT_SIZE;
+        *d = mlkem1024_kat.d; *z = mlkem1024_kat.z;
+        *ek = mlkem1024_kat.ek; *dk = mlkem1024_kat.dk;
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+int wolfssl_mlkem_xc_keygen(int level, uint8_t *pk, uint8_t *sk)
+{
+    int kt, ret;
+    word32 pk_sz, sk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (wolfssl_mlkem_params(level, &kt, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    memcpy(t_seed, d, 32);
+    memcpy(t_seed + 32, z, 32);
+    ret = wc_MlKemKey_Init(&t_key, kt, NULL, INVALID_DEVID);
+    if (ret == 0) ret = wc_MlKemKey_MakeKeyWithRandom(&t_key, t_seed, sizeof(t_seed));
+    if (ret == 0) ret = wc_MlKemKey_EncodePublicKey(&t_key, pk, pk_sz);
+    if (ret == 0) ret = wc_MlKemKey_EncodePrivateKey(&t_key, sk, sk_sz);
+    wc_MlKemKey_Free(&t_key);
+    return ret;
+}
+
+int wolfssl_mlkem_xc_encaps(int level, uint8_t *ct, size_t *ct_len, uint8_t ss[32])
+{
+    int kt, ret;
+    word32 pk_sz, sk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (wolfssl_mlkem_params(level, &kt, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0) {
+        return -1;
+    }
+    ret = wc_MlKemKey_Init(&t_key, kt, NULL, INVALID_DEVID);
+    if (ret == 0) ret = wc_MlKemKey_DecodePublicKey(&t_key, ek, pk_sz);
+    if (ret == 0) {
+        ret = wc_MlKemKey_EncapsulateWithRandom(&t_key, ct, ss,
+                                                test_fixed_m, sizeof(test_fixed_m));
+    }
+    wc_MlKemKey_Free(&t_key);
+    *ct_len = (ret == 0) ? (size_t)ct_sz : 0;
+    return ret;
+}
+
+int wolfssl_mlkem_xc_decaps(int level, const uint8_t *ct, size_t ct_len, uint8_t ss[32])
+{
+    int kt, ret;
+    word32 pk_sz, sk_sz, ct_sz;
+    const uint8_t *d, *z, *ek, *dk;
+
+    if (wolfssl_mlkem_params(level, &kt, &pk_sz, &sk_sz, &ct_sz, &d, &z, &ek, &dk) != 0 ||
+        ct_len != (size_t)ct_sz) {
+        return -1;
+    }
+    ret = wc_MlKemKey_Init(&t_key, kt, NULL, INVALID_DEVID);
+    if (ret == 0) ret = wc_MlKemKey_DecodePrivateKey(&t_key, dk, sk_sz);
+    if (ret == 0) ret = wc_MlKemKey_Decapsulate(&t_key, ss, ct, ct_sz);
+    wc_MlKemKey_Free(&t_key);
+    return ret;
+}
+
+int wolfssl_mlkem_xc_kat_info(int level, int *tc_id,
+                              const uint8_t **ek, size_t *pk_sz,
+                              const uint8_t **dk, size_t *sk_sz,
+                              size_t *ct_sz)
+{
+    int kt;
+    word32 pk_w, sk_w, ct_w;
+    const uint8_t *d, *z;
+
+    if (wolfssl_mlkem_params(level, &kt, &pk_w, &sk_w, &ct_w, &d, &z, ek, dk) != 0) {
+        return -1;
+    }
+    *tc_id = (level == 768) ? mlkem768_keygen_kats[0].tc_id
+           : (level == 512) ? mlkem512_kat.tc_id : mlkem1024_kat.tc_id;
+    *pk_sz = pk_w;
+    *sk_sz = sk_w;
+    *ct_sz = ct_w;
+    return 0;
+}

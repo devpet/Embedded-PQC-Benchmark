@@ -7,7 +7,7 @@
  * 20 warm IRQ-locked DWT windows, and csv/sum format as the wolfSSL harness.
  */
 
-#include "ossl_mldsa_bench.h"
+#include "openssl_mldsa_bench.h"
 
 #include <stdint.h>
 #include <string.h>

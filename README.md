@@ -4,7 +4,7 @@
 
 This repository provides a reproducible, multi-board, multi-library post-quantum cryptography (PQC) benchmark suite on **Zephyr RTOS**, extending the methodology of Linevych Olha's study, *ML-KEM-768 on Three Microcontrollers — Setup and Results* ([DOI: 10.5281/zenodo.24583516](https://doi.org/10.5281/zenodo.24583516)):
 
-- **Full NIST FIPS 203 ML-KEM Triad:** **ML-KEM-512** ($k=2$), **ML-KEM-768** ($k=3$), and **ML-KEM-1024** ($k=4$) — measuring `keygen`, `encaps`, `decaps`, and implicit-rejection `decaps_rej` (1-bit ciphertext flip `ct[0] ^= 0x01`).
+- **Full NIST FIPS 203 ML-KEM Triad:** **ML-KEM-512** ($k=2$), **ML-KEM-768** ($k=3$), and **ML-KEM-1024** ($k=4$) — measuring `keygen`, `encaps`, `decaps`, and implicit-rejection `decaps_rej` (1-bit ciphertext flip `ct[0] ^= 0x01`), plus an on-device **cross-library & cross-board deterministic `keygen`/`encaps`/`decaps`/`rej_ss` check** (`src/mlkem_xcheck.c`).
 - **Full NIST FIPS 204 ML-DSA Triad:** **ML-DSA-44** ($(k,l)=(4,4)$), **ML-DSA-65** ($(k,l)=(6,5)$), and **ML-DSA-87** ($(k,l)=(8,7)$) — measuring deterministic `keygen`, deterministic pure `sign` (`ctx = empty`, `rnd = 0x00*32`, fixed message `0x00..0x1F`), valid `verify`, invalid `verify_bad` (1-bit signature flip `sig[0] ^= 0x01`), plus an on-device **cross-library & cross-board deterministic signature check** (`src/mldsa_xcheck.c`).
 - **Four Cryptographic Stacks:**
   1. **Nordic / Oberon PSA Crypto `2.1.0` + `nrf_oberon`** — Cortex-M33-optimized implementation shipped in nRF Connect SDK `v3.4.2`, benchmarked both via direct `ocrypto_ml_kem{512,768,1024}` / `ocrypto_ml_dsa{44,65,87}` calls and via the standard **Arm PSA Crypto 1.4 PQC Extension API** (`psa_encapsulate`, `psa_decapsulate`, `psa_sign_message`, `psa_verify_message`).
@@ -42,15 +42,16 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │   │   ├── kat_mldsa.h                        # NIST ACVP FIPS 204 ML-DSA-44/65/87 keyGen KAT vectors (tcId 1, 26, 51)
 │   │   ├── mlkem_tests.c / mlkem_cycles.c     # wolfSSL ML-KEM-512/768/1024 tests & DWT cycle harness
 │   │   ├── wolfssl_mldsa_bench.c / .h         # wolfSSL ML-DSA-44/65/87 tests & DWT cycle harness
-│   │   ├── ossl_mlkem_bench.c / .h            # OpenSSL 3.5 ML-KEM-512/768/1024 tests & DWT harness
-│   │   ├── ossl_mldsa_bench.c / .h            # OpenSSL 3.5 ML-DSA-44/65/87 tests & DWT harness
-│   │   ├── ossl_shim/                         # Minimal Zephyr/TRNG/WPACKET shim for unmodified OpenSSL 3.5
+│   │   ├── openssl_mlkem_bench.c / .h         # OpenSSL 3.5 ML-KEM-512/768/1024 tests & DWT harness
+│   │   ├── openssl_mldsa_bench.c / .h         # OpenSSL 3.5 ML-DSA-44/65/87 tests & DWT harness
+│   │   ├── openssl_shim/                      # Minimal Zephyr/TRNG/WPACKET shim for unmodified OpenSSL 3.5
 │   │   ├── mlkem_native_bench.c / .h          # mlkem-native v2.1.0 ML-KEM-512/768/1024 tests & DWT harness
 │   │   ├── mlkem_native_cfg/                  # Monolithic multilevel config for mlkem-native v2.1.0
 │   │   ├── mldsa_native_bench.c / .h          # mldsa-native ML-DSA-44/65/87 tests & DWT harness
 │   │   ├── mldsa_native_cfg/                  # Monolithic multilevel config for mldsa-native
 │   │   ├── oberon_mlkem_bench.c / .h          # Nordic/Oberon ocrypto + PSA Crypto 1.4 ML-KEM tests & DWT harness
 │   │   ├── oberon_mldsa_bench.c / .h          # Nordic/Oberon ocrypto + PSA Crypto 1.4 ML-DSA tests & DWT harness
+│   │   ├── mlkem_xcheck.c / .h                # Cross-library & cross-board deterministic ML-KEM encaps/decaps/rej verifier
 │   │   ├── mldsa_xcheck.c / .h                # Cross-library & cross-board deterministic ML-DSA signature verifier
 │   │   └── oberon_psa_compat.h                # CMake shim for NCS v3.4.2 PSA ML-KEM/ML-DSA wrapper & config macros
 │   └── third_party/                           # Clean Git submodules (unmodified)
@@ -108,7 +109,7 @@ nrfjprog --family NRF53 \
   --sectorerase --verify --reset
 ```
 
-To benchmark at **64 MHz** instead of **128 MHz** on nRF5340, append `-- -DCMAKE_C_FLAGS="-DNRF5340_USE_64MHZ"`. To run only the fast ML-DSA cross-library signature check, pass `-DCMAKE_C_FLAGS="-DMLDSA_XCHECK_ONLY"`.
+To benchmark at **64 MHz** instead of **128 MHz** on nRF5340, append `-- -DCMAKE_C_FLAGS="-DNRF5340_USE_64MHZ"`. To run only the fast cross-library checks, pass `-DCMAKE_C_FLAGS="-DMLKEM_XCHECK_ONLY"` or `-DCMAKE_C_FLAGS="-DMLDSA_XCHECK_ONLY"`.
 
 ### 2.4 Build & Flash: Raspberry Pi Pico 2 (`src/main_rpi_pico2.c`)
 
@@ -171,7 +172,19 @@ python3 -I scripts/verify_cycles.py \
 
 ---
 
-### 3.2 Nordic nRF7002 DK @ 128 MHz — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
+### 3.2 Cross-Library & Cross-Board Deterministic ML-KEM Verification (`src/mlkem_xcheck.c`)
+
+Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit rejection `J(z || ct_bad) = SHAKE256(z || ct_bad, 32)` (`ct_bad = ct` with `ct_bad[0] ^= 0x01`) are completely deterministic. On-device execution of `mlkem_crosscheck_run_all()` confirmed **100% byte-identical `ek`, `dk`, `ct`, valid `ss`, and implicit-rejection `ss_rej`** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mlkem_xcheck.txt`) and all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mlkem_xcheck.txt`):
+
+| Variant | KAT `tcId` | `ct` SHA-256 (Identical Across All Stacks & Both Boards) | Valid `ss` SHA-256 (nRF 20/20 · Pico 2 9/9 Match) | Implicit-Rejection `ss_rej` SHA-256 (nRF 5/5 · Pico 2 3/3 Identical) |
+|---|---:|---|---|---|
+| **ML-KEM-512** | 1 | `09d136c59ee49d6c...673b9808` | `4966e5cd46e4b7d0...62d0e138` | `9cb7a0a36e963f2f...bbd54bb9` |
+| **ML-KEM-768** | 26 | `f6aafde6146e9f03...d3c9095d` | `c67f804274ececb7...d43c940c` | `93f5ad57787b4e79...8bb22281` |
+| **ML-KEM-1024** | 1 | `63a5c682af4d81d5...a01c3405` | `2f2c26e9393fba6f...d80da3ff` | `128ac81da1c06416...f3fe2565` |
+
+---
+
+### 3.3 Nordic nRF7002 DK @ 128 MHz — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
 
 | Variant | Op | **Oberon `ocrypto`** (`op` / `prep+op`) | **wolfSSL 5.9.4** (`op` / `prep+op`) | **`mlkem-native v2.1.0`** (`op`, `prep=0`) | **OpenSSL 3.5** (`op` cached A / `prep+op`) | **Oberon PSA 1.4** (64B seed API) |
 |---|---|---:|---:|---:|---:|---:|
@@ -190,7 +203,7 @@ python3 -I scripts/verify_cycles.py \
 
 ---
 
-### 3.3 Nordic nRF7002 DK @ 64 MHz — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
+### 3.4 Nordic nRF7002 DK @ 64 MHz — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
 
 | Variant | Op | **Oberon `ocrypto`** (`op` / `prep+op`) | **wolfSSL 5.9.4** (`op` / `prep+op`) | **`mlkem-native v2.1.0`** (`op`, `prep=0`) | **OpenSSL 3.5** (`op` cached A / `prep+op`) | **Oberon PSA 1.4** (64B seed API) |
 |---|---|---:|---:|---:|---:|---:|
@@ -209,7 +222,7 @@ python3 -I scripts/verify_cycles.py \
 
 ---
 
-### 3.4 Raspberry Pi Pico 2 (RP2350A Cortex-M33 @ 150 MHz) — ML-KEM Three-Library Matrix (Warm Medians, 20 Runs)
+### 3.5 Raspberry Pi Pico 2 (RP2350A Cortex-M33 @ 150 MHz) — ML-KEM Three-Library Matrix (Warm Medians, 20 Runs)
 
 | Variant | Op | **wolfSSL 5.9.4** `op` | **wolfSSL 5.9.4** `prep + op` (one-shot) | **`mlkem-native v2.1.0`** `op` (`prep=0`, one-shot) | **OpenSSL 3.5** `op` (cached A) | **OpenSSL 3.5** `prep + op` (one-shot) |
 |---|---|---:|---:|---:|---:|---:|
@@ -228,7 +241,7 @@ python3 -I scripts/verify_cycles.py \
 
 ---
 
-### 3.5 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
+### 3.6 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
 
 | Library (One-Shot `prep+op`) | Variant | Op | **Pico 2 (RP2350 @ 150 MHz)** Cycles · Time | **nRF7002 DK (nRF5340 @ 128 MHz)** Cycles · Time | Cycle Delta (Pico 2 vs nRF) | Wall-Clock Delta (Pico 2 vs nRF) |
 |---|---|---|---:|---:|---:|---:|
@@ -339,9 +352,9 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 |---|---|---:|---:|---:|---:|---:|
 | **nRF7002 DK** (ML-KEM single-lib: OpenSSL / `mlkem-native` / Oberon / wolfSSL) | 1 library (ML-KEM-512/768/1024 + KATs) | 164–188 KB / 1 MB | 15.6–18.0% | 57–76 KB / 448 KB | 12.5–16.6% | >370 KB |
 | **nRF7002 DK** (ML-KEM combined, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + Oberon | 658,744 B / 1 MB | 62.82% | 119,396 B / 448 KB | 26.03% | ~330 KB |
-| **nRF7002 DK** (Full ML-KEM + ML-DSA + X-Check, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` + Oberon | 831,276 B / 1 MB | 79.28% | 225,036 B / 448 KB | 49.05% | ~228 KB |
+| **nRF7002 DK** (Full ML-KEM + ML-DSA + X-Checks, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` + Oberon | 836,368 B / 1 MB | 79.76% | 239,572 B / 448 KB | 52.22% | ~214 KB |
 | **Raspberry Pi Pico 2** (ML-KEM combined, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` | 513,584 B / 4 MB | 12.24% | 111,868 B / 520 KB | 21.01% | ~410 KB |
-| **Raspberry Pi Pico 2** (Full ML-KEM + ML-DSA + X-Check, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` | 648,824 B / 4 MB | 15.47% | 165,428 B / 520 KB | 31.07% | ~360 KB |
+| **Raspberry Pi Pico 2** (Full ML-KEM + ML-DSA + X-Checks, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` | 652,972 B / 4 MB | 15.57% | 176,684 B / 520 KB | 33.18% | ~350 KB |
 
 ---
 

@@ -17,9 +17,10 @@
 #include "mlkem_native_bench.h"
 #include "mlkem_tests.h"
 #include "oberon_mlkem_bench.h"
-#include "ossl_mlkem_bench.h"
+#include "openssl_mlkem_bench.h"
+#include "mlkem_xcheck.h"
 #include "wolfssl_mldsa_bench.h"
-#include "ossl_mldsa_bench.h"
+#include "openssl_mldsa_bench.h"
 #include "mldsa_native_bench.h"
 #include "oberon_mldsa_bench.h"
 #include "mldsa_xcheck.h"
@@ -32,6 +33,12 @@ int main(void)
     printk("  Board: Nordic nRF7002 DK (nRF5340 Arm Cortex-M33)\n");
     printk("================================================================\n");
 
+#if defined(MLKEM_XCHECK_ONLY) && defined(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
+    printk("\n=== [nRF7002-DK ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===\n");
+    (void)mlkem_crosscheck_run_all();
+    printk("\n=== nRF7002-DK ALL BENCHMARKS DONE ===\n");
+    return 0;
+#endif
 #if defined(MLDSA_XCHECK_ONLY) && defined(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
     /* Quick build: -DCMAKE_C_FLAGS="-DMLDSA_XCHECK_ONLY" runs only the
      * ML-DSA cross-library check (~seconds instead of minutes). */
@@ -98,6 +105,11 @@ int main(void)
     oberon_mlkem768_measure_cycles();
     oberon_mlkem1024_measure_cycles();
     oberon_psa_measure_all_cycles();
+
+    /* Cross-library ML-KEM interoperability (byte-identical ct, ss, and
+     * FIPS 203 implicit-rejection ss_rej across all 5 implementations). */
+    printk("\n=== [nRF7002-DK ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===\n");
+    (void)mlkem_crosscheck_run_all();
 #endif
 
     printk("\n================================================================\n");
