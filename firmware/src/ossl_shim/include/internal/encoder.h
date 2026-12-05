@@ -1,0 +1,3 @@
+#ifndef OSSL_INTERNAL_ENCODER_H
+#define OSSL_INTERNAL_ENCODER_H
+#endif

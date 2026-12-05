@@ -12,6 +12,7 @@
 #include <crypto/evp.h>
 #include <openssl/rand.h>
 #include <internal/sha3.h>
+#include <internal/packet.h>
 
 #if defined(CONFIG_PSA_CRYPTO) || defined(CONFIG_MBEDTLS_PSA_CRYPTO_C)
 #include <psa/crypto.h>
@@ -48,10 +49,10 @@ EVP_MD *EVP_MD_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,
     if (algorithm == NULL) {
         return NULL;
     }
-    if (strcmp(algorithm, "SHAKE128") == 0) {
+    if (strcmp(algorithm, "SHAKE128") == 0 || strcmp(algorithm, "SHAKE-128") == 0) {
         return &md_shake128;
     }
-    if (strcmp(algorithm, "SHAKE256") == 0) {
+    if (strcmp(algorithm, "SHAKE256") == 0 || strcmp(algorithm, "SHAKE-256") == 0) {
         return &md_shake256;
     }
     if (strcmp(algorithm, "SHA3-256") == 0) {
@@ -106,6 +107,13 @@ int EVP_DigestInit_ex(EVP_MD_CTX *ctx, const EVP_MD *type, ENGINE *impl)
     return ossl_sha3_init(&ctx->kctx, type->pad, type->bitlen);
 }
 
+int EVP_DigestInit_ex2(EVP_MD_CTX *ctx, const EVP_MD *type,
+                       const OSSL_PARAM *params)
+{
+    (void)params;
+    return EVP_DigestInit_ex(ctx, type, NULL);
+}
+
 int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *d, size_t cnt)
 {
     if (ctx == NULL) {
@@ -152,9 +160,78 @@ void *OPENSSL_malloc(size_t num)
     return malloc(num);
 }
 
+void *OPENSSL_zalloc(size_t num)
+{
+    if (num == 0) {
+        return NULL;
+    }
+    return calloc(1, num);
+}
+
 void OPENSSL_free(void *addr)
 {
     free(addr);
+}
+
+void OPENSSL_clear_free(void *addr, size_t num)
+{
+    if (addr != NULL) {
+        OPENSSL_cleanse(addr, num);
+        free(addr);
+    }
+}
+
+int WPACKET_init_static_len(WPACKET *pkt, unsigned char *buf, size_t len,
+                            size_t lenbytes)
+{
+    if (pkt == NULL || buf == NULL || len == 0 || lenbytes != 0) {
+        return 0;
+    }
+    memset(pkt, 0, sizeof(*pkt));
+    pkt->staticbuf = buf;
+    pkt->maxsize   = len;
+    return 1;
+}
+
+int WPACKET_allocate_bytes(WPACKET *pkt, size_t len, unsigned char **allocbytes)
+{
+    if (pkt == NULL || pkt->staticbuf == NULL || len > pkt->maxsize - pkt->written) {
+        return 0;
+    }
+    if (allocbytes != NULL) {
+        *allocbytes = pkt->staticbuf + pkt->curr;
+    }
+    pkt->curr    += len;
+    pkt->written += len;
+    return 1;
+}
+
+int WPACKET_memcpy(WPACKET *pkt, const void *src, size_t len)
+{
+    unsigned char *dest = NULL;
+
+    if (len == 0) {
+        return 1;
+    }
+    if (src == NULL || !WPACKET_allocate_bytes(pkt, len, &dest)) {
+        return 0;
+    }
+    memcpy(dest, src, len);
+    return 1;
+}
+
+int WPACKET_get_total_written(WPACKET *pkt, size_t *written)
+{
+    if (pkt == NULL || written == NULL) {
+        return 0;
+    }
+    *written = pkt->written;
+    return 1;
+}
+
+int WPACKET_finish(WPACKET *pkt)
+{
+    return (pkt != NULL && pkt->staticbuf != NULL) ? 1 : 0;
 }
 
 void *OPENSSL_memdup(const void *data, size_t siz)
@@ -167,6 +244,25 @@ void *OPENSSL_memdup(const void *data, size_t siz)
     ret = malloc(siz);
     if (ret != NULL) {
         memcpy(ret, data, siz);
+    }
+    return ret;
+}
+
+char *OPENSSL_strndup(const char *str, size_t s)
+{
+    size_t len = 0;
+    char *ret;
+
+    if (str == NULL) {
+        return NULL;
+    }
+    while (len < s && str[len] != '\0') {
+        len++;
+    }
+    ret = (char *)malloc(len + 1);
+    if (ret != NULL) {
+        memcpy(ret, str, len);
+        ret[len] = '\0';
     }
     return ret;
 }

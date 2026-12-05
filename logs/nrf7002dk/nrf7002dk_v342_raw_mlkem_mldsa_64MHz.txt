@@ -1,0 +1,2871 @@
+*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***
+*** Using Zephyr OS v4.4.2-9133dab6b066 ***
+================================================================
+  Board: Nordic nRF7002 DK (nRF5340 Arm Cortex-M33)
+================================================================
+
+=== [nRF7002-DK 1/4] wolfSSL 5.9.4 ML-KEM-512/768/1024 Tests ===
+  [PASS] ML-KEM-512 param_sizes (ek=800, dk=1632, ct=768, ss=32)
+  [PASS] ML-KEM-512 full FIPS 203 KAT (keyGen + encaps + decaps)
+  [PASS] ML-KEM-512 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] ML-KEM-512 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] ML-KEM-512 random_roundtrip (HW TRNG keygen/encaps/decaps)
+ML-KEM-512 test summary: ALL PASSED (0 failures)
+  [PASS] ML-KEM-768 param_sizes (ek=1184, dk=2400, ct=1088, ss=32)
+  [PASS] ML-KEM-768 ACVP keyGen KATs (25/25 vectors, tc_id 26..50)
+  [PASS] ML-KEM-768 kat_encaps_decaps (tc_id=26, fixed m=0x00..0x1F)
+  [PASS] ML-KEM-768 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] ML-KEM-768 random_roundtrip (HW TRNG keygen/encaps/decaps)
+ML-KEM-768 test summary: ALL PASSED (0 failures)
+  [PASS] ML-KEM-1024 param_sizes (ek=1568, dk=3168, ct=1568, ss=32)
+  [PASS] ML-KEM-1024 full FIPS 203 KAT (keyGen + encaps + decaps)
+  [PASS] ML-KEM-1024 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] ML-KEM-1024 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] ML-KEM-1024 overflow_vector round-trip
+  [PASS] ML-KEM-1024 random_roundtrip (HW TRNG keygen/encaps/decaps)
+ML-KEM-1024 test summary: ALL PASSED (0 failures)
+
+=== [nRF7002-DK 1/4] wolfSSL 5.9.4 ML-KEM-512/768/1024 Cycle Benchmarks ===
+
+[ML-KEM-512] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1198,0,506055,ok
+csv,0,keygen,1,cold,1183,0,505943,ok
+csv,0,keygen,2,cold,1183,0,505942,ok
+csv,0,keygen,3,warm,1183,0,505943,ok
+csv,0,keygen,4,warm,1183,0,505935,ok
+csv,0,keygen,5,warm,1183,0,505936,ok
+csv,0,keygen,6,warm,1183,0,505935,ok
+csv,0,keygen,7,warm,1183,0,505936,ok
+csv,0,keygen,8,warm,1183,0,505935,ok
+csv,0,keygen,9,warm,1183,0,505936,ok
+csv,0,keygen,10,warm,1183,0,505935,ok
+csv,0,keygen,11,warm,1183,0,505936,ok
+csv,0,keygen,12,warm,1183,0,505935,ok
+csv,0,keygen,13,warm,1183,0,505936,ok
+csv,0,keygen,14,warm,1183,0,505935,ok
+csv,0,keygen,15,warm,1183,0,505936,ok
+csv,0,keygen,16,warm,1183,0,505935,ok
+csv,0,keygen,17,warm,1183,0,505936,ok
+csv,0,keygen,18,warm,1183,0,505935,ok
+csv,0,keygen,19,warm,1183,0,505936,ok
+csv,0,keygen,20,warm,1183,0,505935,ok
+csv,0,keygen,21,warm,1183,0,505936,ok
+csv,0,keygen,22,warm,1183,0,505935,ok
+sum,0,keygen,warm_runs=20,fails=0,min=505935,med=505936,max=505943,med_us=7905
+csv,0,encaps,0,cold,1186,114721,558451,ok
+csv,0,encaps,1,cold,1181,114971,558437,ok
+csv,0,encaps,2,cold,1181,114963,558832,ok
+csv,0,encaps,3,warm,1181,114963,558422,ok
+csv,0,encaps,4,warm,1181,114971,558437,ok
+csv,0,encaps,5,warm,1181,114963,558422,ok
+csv,0,encaps,6,warm,1181,114971,558437,ok
+csv,0,encaps,7,warm,1181,114963,558832,ok
+csv,0,encaps,8,warm,1181,114963,558422,ok
+csv,0,encaps,9,warm,1181,114971,558437,ok
+csv,0,encaps,10,warm,1181,114963,558422,ok
+csv,0,encaps,11,warm,1181,114971,558437,ok
+csv,0,encaps,12,warm,1181,114963,558832,ok
+csv,0,encaps,13,warm,1181,114963,558422,ok
+csv,0,encaps,14,warm,1181,114971,558437,ok
+csv,0,encaps,15,warm,1181,114963,558832,ok
+csv,0,encaps,16,warm,1181,114963,558422,ok
+csv,0,encaps,17,warm,1181,114971,558437,ok
+csv,0,encaps,18,warm,1181,114963,558832,ok
+csv,0,encaps,19,warm,1181,114963,558422,ok
+csv,0,encaps,20,warm,1181,114971,558437,ok
+csv,0,encaps,21,warm,1181,114963,558832,ok
+csv,0,encaps,22,warm,1181,114963,558422,ok
+sum,0,encaps,warm_runs=20,fails=0,min=558422,med=558437,max=558832,med_us=8725
+csv,0,decaps,0,cold,1186,123846,759143,ok
+csv,0,decaps,1,cold,1181,123679,759137,ok
+csv,0,decaps,2,cold,1207,123679,759137,ok
+csv,0,decaps,3,warm,1181,123556,759216,ok
+csv,0,decaps,4,warm,1181,123558,759136,ok
+csv,0,decaps,5,warm,1181,123681,759137,ok
+csv,0,decaps,6,warm,1207,123681,759136,ok
+csv,0,decaps,7,warm,1181,123558,759216,ok
+csv,0,decaps,8,warm,1181,123558,759136,ok
+csv,0,decaps,9,warm,1181,123681,759137,ok
+csv,0,decaps,10,warm,1207,123681,759136,ok
+csv,0,decaps,11,warm,1181,123558,759216,ok
+csv,0,decaps,12,warm,1181,123558,759136,ok
+csv,0,decaps,13,warm,1181,123681,759137,ok
+csv,0,decaps,14,warm,1207,123681,759136,ok
+csv,0,decaps,15,warm,1181,123558,759216,ok
+csv,0,decaps,16,warm,1181,123558,759136,ok
+csv,0,decaps,17,warm,1181,123681,759137,ok
+csv,0,decaps,18,warm,1207,123681,759136,ok
+csv,0,decaps,19,warm,1181,123558,759216,ok
+csv,0,decaps,20,warm,1181,123558,759136,ok
+csv,0,decaps,21,warm,1181,123681,759137,ok
+csv,0,decaps,22,warm,1207,123681,759136,ok
+sum,0,decaps,warm_runs=20,fails=0,min=759136,med=759137,max=759216,med_us=11861
+csv,0,decaps_rej,0,cold,1209,123696,759143,ok
+csv,0,decaps_rej,1,cold,1181,123679,759137,ok
+csv,0,decaps_rej,2,cold,1207,123679,759136,ok
+csv,0,decaps_rej,3,warm,1207,123679,759137,ok
+csv,0,decaps_rej,4,warm,1181,123558,759216,ok
+csv,0,decaps_rej,5,warm,1181,123558,759136,ok
+csv,0,decaps_rej,6,warm,1181,123681,759137,ok
+csv,0,decaps_rej,7,warm,1207,123681,759136,ok
+csv,0,decaps_rej,8,warm,1207,123681,759137,ok
+csv,0,decaps_rej,9,warm,1181,123558,759216,ok
+csv,0,decaps_rej,10,warm,1181,123558,759136,ok
+csv,0,decaps_rej,11,warm,1181,123681,759137,ok
+csv,0,decaps_rej,12,warm,1207,123681,759136,ok
+csv,0,decaps_rej,13,warm,1207,123681,759137,ok
+csv,0,decaps_rej,14,warm,1181,123558,759216,ok
+csv,0,decaps_rej,15,warm,1181,123558,759136,ok
+csv,0,decaps_rej,16,warm,1181,123681,759137,ok
+csv,0,decaps_rej,17,warm,1207,123681,759136,ok
+csv,0,decaps_rej,18,warm,1207,123681,759137,ok
+csv,0,decaps_rej,19,warm,1181,123558,759216,ok
+csv,0,decaps_rej,20,warm,1181,123558,759136,ok
+csv,0,decaps_rej,21,warm,1181,123681,759137,ok
+csv,0,decaps_rej,22,warm,1207,123681,759136,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=759136,med=759137,max=759216,med_us=11861
+round 0 fails=0
+
+--- ML-KEM-512 Characterization Summary (clock=64 MHz, warm n=20) ---
+  keygen     med=505936 cyc (7.90 ms) | range=8 | cold0_delta=119 | init=1183 | prep=0 (0%)
+  encaps     med=558437 cyc (8.72 ms) | range=410 | cold0_delta=14 | init=1181 | prep=114963 (20%)
+  decaps     med=759137 cyc (11.86 ms) | range=80 | cold0_delta=6 | init=1181 | prep=123681 (16%)
+  decaps_rej med=759137 cyc (11.86 ms) | range=80 | cold0_delta=6 | init=1181 | prep=123681 (16%)
+  decaps/keygen ratio: 1.50x
+  decaps_rej - decaps median delta: 0 cycles
+
+[ML-KEM-768] round 0, KAT tc_id=26, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1197,0,832543,ok
+csv,0,keygen,1,cold,1182,0,832460,ok
+csv,0,keygen,2,cold,1182,0,832459,ok
+csv,0,keygen,3,warm,1182,0,832459,ok
+csv,0,keygen,4,warm,1182,0,832452,ok
+csv,0,keygen,5,warm,1182,0,832452,ok
+csv,0,keygen,6,warm,1182,0,832452,ok
+csv,0,keygen,7,warm,1182,0,832452,ok
+csv,0,keygen,8,warm,1182,0,832452,ok
+csv,0,keygen,9,warm,1182,0,832453,ok
+csv,0,keygen,10,warm,1182,0,832453,ok
+csv,0,keygen,11,warm,1182,0,832453,ok
+csv,0,keygen,12,warm,1182,0,832453,ok
+csv,0,keygen,13,warm,1182,0,832452,ok
+csv,0,keygen,14,warm,1182,0,832452,ok
+csv,0,keygen,15,warm,1182,0,832452,ok
+csv,0,keygen,16,warm,1182,0,832452,ok
+csv,0,keygen,17,warm,1182,0,832453,ok
+csv,0,keygen,18,warm,1182,0,832453,ok
+csv,0,keygen,19,warm,1182,0,832453,ok
+csv,0,keygen,20,warm,1182,0,832452,ok
+csv,0,keygen,21,warm,1182,0,832452,ok
+csv,0,keygen,22,warm,1182,0,832452,ok
+sum,0,keygen,warm_runs=20,fails=0,min=832452,med=832452,max=832459,med_us=13007
+csv,0,encaps,0,cold,1185,171383,938314,ok
+csv,0,encaps,1,cold,1180,171525,938297,ok
+csv,0,encaps,2,cold,1180,171525,938297,ok
+csv,0,encaps,3,warm,1180,171525,938297,ok
+csv,0,encaps,4,warm,1180,171525,938297,ok
+csv,0,encaps,5,warm,1180,171525,938297,ok
+csv,0,encaps,6,warm,1180,171525,938297,ok
+csv,0,encaps,7,warm,1180,171525,938297,ok
+csv,0,encaps,8,warm,1180,171525,938297,ok
+csv,0,encaps,9,warm,1180,171525,938297,ok
+csv,0,encaps,10,warm,1180,171525,938297,ok
+csv,0,encaps,11,warm,1180,171525,938297,ok
+csv,0,encaps,12,warm,1180,171525,938297,ok
+csv,0,encaps,13,warm,1180,171525,938297,ok
+csv,0,encaps,14,warm,1180,171525,938297,ok
+csv,0,encaps,15,warm,1180,171525,938297,ok
+csv,0,encaps,16,warm,1180,171525,938297,ok
+csv,0,encaps,17,warm,1180,171525,938297,ok
+csv,0,encaps,18,warm,1180,171525,938297,ok
+csv,0,encaps,19,warm,1180,171525,938297,ok
+csv,0,encaps,20,warm,1180,171525,938297,ok
+csv,0,encaps,21,warm,1180,171525,938297,ok
+csv,0,encaps,22,warm,1180,171525,938297,ok
+sum,0,encaps,warm_runs=20,fails=0,min=938297,med=938297,max=938297,med_us=14660
+csv,0,decaps,0,cold,1185,184430,1218587,ok
+csv,0,decaps,1,cold,1180,184287,1218582,ok
+csv,0,decaps,2,cold,1180,184287,1218582,ok
+csv,0,decaps,3,warm,1180,184287,1218582,ok
+csv,0,decaps,4,warm,1180,184289,1218582,ok
+csv,0,decaps,5,warm,1180,184289,1218582,ok
+csv,0,decaps,6,warm,1180,184289,1218582,ok
+csv,0,decaps,7,warm,1180,184289,1218582,ok
+csv,0,decaps,8,warm,1180,184289,1218582,ok
+csv,0,decaps,9,warm,1180,184289,1218582,ok
+csv,0,decaps,10,warm,1180,184289,1218582,ok
+csv,0,decaps,11,warm,1180,184289,1218582,ok
+csv,0,decaps,12,warm,1180,184289,1218582,ok
+csv,0,decaps,13,warm,1180,184289,1218582,ok
+csv,0,decaps,14,warm,1180,184289,1218582,ok
+csv,0,decaps,15,warm,1180,184289,1218582,ok
+csv,0,decaps,16,warm,1180,184289,1218582,ok
+csv,0,decaps,17,warm,1180,184289,1218582,ok
+csv,0,decaps,18,warm,1180,184289,1218582,ok
+csv,0,decaps,19,warm,1180,184289,1218582,ok
+csv,0,decaps,20,warm,1180,184289,1218582,ok
+csv,0,decaps,21,warm,1180,184289,1218582,ok
+csv,0,decaps,22,warm,1180,184289,1218582,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1218582,med=1218582,max=1218582,med_us=19040
+csv,0,decaps_rej,0,cold,1197,184292,1218587,ok
+csv,0,decaps_rej,1,cold,1180,184281,1218591,ok
+csv,0,decaps_rej,2,cold,1180,184281,1218591,ok
+csv,0,decaps_rej,3,warm,1180,184281,1218591,ok
+csv,0,decaps_rej,4,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,5,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,6,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,7,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,8,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,9,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,10,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,11,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,12,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,13,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,14,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,15,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,16,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,17,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,18,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,19,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,20,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,21,warm,1180,184283,1218591,ok
+csv,0,decaps_rej,22,warm,1180,184283,1218591,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1218591,med=1218591,max=1218591,med_us=19040
+round 0 fails=0
+
+--- ML-KEM-768 Characterization Summary (clock=64 MHz, warm n=20) ---
+  keygen     med=832452 cyc (13.00 ms) | range=7 | cold0_delta=91 | init=1182 | prep=0 (0%)
+  encaps     med=938297 cyc (14.66 ms) | range=0 | cold0_delta=17 | init=1180 | prep=171525 (18%)
+  decaps     med=1218582 cyc (19.04 ms) | range=0 | cold0_delta=5 | init=1180 | prep=184289 (15%)
+  decaps_rej med=1218591 cyc (19.04 ms) | range=0 | cold0_delta=-4 | init=1180 | prep=184283 (15%)
+  decaps/keygen ratio: 1.46x
+  decaps_rej - decaps median delta: 9 cycles
+
+[ML-KEM-1024] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1209,0,1375157,ok
+csv,0,keygen,1,cold,1183,0,1375194,ok
+csv,0,keygen,2,cold,1183,0,1375194,ok
+csv,0,keygen,3,warm,1183,0,1375194,ok
+csv,0,keygen,4,warm,1183,0,1375187,ok
+csv,0,keygen,5,warm,1183,0,1375187,ok
+csv,0,keygen,6,warm,1183,0,1375187,ok
+csv,0,keygen,7,warm,1183,0,1375187,ok
+csv,0,keygen,8,warm,1183,0,1375187,ok
+csv,0,keygen,9,warm,1183,0,1375187,ok
+csv,0,keygen,10,warm,1183,0,1375187,ok
+csv,0,keygen,11,warm,1183,0,1375187,ok
+csv,0,keygen,12,warm,1183,0,1375187,ok
+csv,0,keygen,13,warm,1183,0,1375187,ok
+csv,0,keygen,14,warm,1183,0,1375187,ok
+csv,0,keygen,15,warm,1183,0,1375187,ok
+csv,0,keygen,16,warm,1183,0,1375187,ok
+csv,0,keygen,17,warm,1183,0,1375187,ok
+csv,0,keygen,18,warm,1183,0,1375187,ok
+csv,0,keygen,19,warm,1183,0,1375187,ok
+csv,0,keygen,20,warm,1183,0,1375187,ok
+csv,0,keygen,21,warm,1183,0,1375187,ok
+csv,0,keygen,22,warm,1183,0,1375187,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1375187,med=1375187,max=1375194,med_us=21487
+csv,0,encaps,0,cold,1186,227472,1505199,ok
+csv,0,encaps,1,cold,1181,227508,1505179,ok
+csv,0,encaps,2,cold,1181,227508,1505179,ok
+csv,0,encaps,3,warm,1181,227508,1505179,ok
+csv,0,encaps,4,warm,1181,227508,1505179,ok
+csv,0,encaps,5,warm,1181,227508,1505179,ok
+csv,0,encaps,6,warm,1181,227508,1505179,ok
+csv,0,encaps,7,warm,1181,227508,1505179,ok
+csv,0,encaps,8,warm,1181,227508,1505179,ok
+csv,0,encaps,9,warm,1181,227508,1505179,ok
+csv,0,encaps,10,warm,1181,227508,1505179,ok
+csv,0,encaps,11,warm,1181,227508,1505179,ok
+csv,0,encaps,12,warm,1181,227508,1505179,ok
+csv,0,encaps,13,warm,1181,227508,1505179,ok
+csv,0,encaps,14,warm,1181,227508,1505179,ok
+csv,0,encaps,15,warm,1181,227508,1505179,ok
+csv,0,encaps,16,warm,1181,227508,1505179,ok
+csv,0,encaps,17,warm,1181,227508,1505179,ok
+csv,0,encaps,18,warm,1181,227508,1505179,ok
+csv,0,encaps,19,warm,1181,227508,1505179,ok
+csv,0,encaps,20,warm,1181,227508,1505179,ok
+csv,0,encaps,21,warm,1181,227508,1505179,ok
+csv,0,encaps,22,warm,1181,227508,1505179,ok
+sum,0,encaps,warm_runs=20,fails=0,min=1505179,med=1505179,max=1505179,med_us=23518
+csv,0,decaps,0,cold,1186,245361,1865724,ok
+csv,0,decaps,1,cold,1181,245270,1865724,ok
+csv,0,decaps,2,cold,1181,245270,1865724,ok
+csv,0,decaps,3,warm,1181,245270,1865724,ok
+csv,0,decaps,4,warm,1181,245272,1865724,ok
+csv,0,decaps,5,warm,1181,245272,1865724,ok
+csv,0,decaps,6,warm,1181,245272,1865724,ok
+csv,0,decaps,7,warm,1181,245272,1865724,ok
+csv,0,decaps,8,warm,1181,245272,1865724,ok
+csv,0,decaps,9,warm,1181,245272,1865724,ok
+csv,0,decaps,10,warm,1181,245272,1865724,ok
+csv,0,decaps,11,warm,1181,245272,1865724,ok
+csv,0,decaps,12,warm,1181,245272,1865724,ok
+csv,0,decaps,13,warm,1181,245272,1865724,ok
+csv,0,decaps,14,warm,1181,245272,1865724,ok
+csv,0,decaps,15,warm,1181,245272,1865724,ok
+csv,0,decaps,16,warm,1181,245272,1865724,ok
+csv,0,decaps,17,warm,1181,245272,1865724,ok
+csv,0,decaps,18,warm,1181,245272,1865724,ok
+csv,0,decaps,19,warm,1181,245272,1865724,ok
+csv,0,decaps,20,warm,1181,245272,1865724,ok
+csv,0,decaps,21,warm,1181,245272,1865724,ok
+csv,0,decaps,22,warm,1181,245272,1865724,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1865724,med=1865724,max=1865724,med_us=29151
+csv,0,decaps_rej,0,cold,1198,245300,1865723,ok
+csv,0,decaps_rej,1,cold,1181,245277,1865724,ok
+csv,0,decaps_rej,2,cold,1181,245277,1865724,ok
+csv,0,decaps_rej,3,warm,1181,245277,1865724,ok
+csv,0,decaps_rej,4,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,5,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,6,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,7,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,8,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,9,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,10,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,11,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,12,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,13,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,14,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,15,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,16,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,17,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,18,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,19,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,20,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,21,warm,1181,245279,1865724,ok
+csv,0,decaps_rej,22,warm,1181,245279,1865724,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1865724,med=1865724,max=1865724,med_us=29151
+round 0 fails=0
+
+--- ML-KEM-1024 Characterization Summary (clock=64 MHz, warm n=20) ---
+  keygen     med=1375187 cyc (21.48 ms) | range=7 | cold0_delta=-30 | init=1183 | prep=0 (0%)
+  encaps     med=1505179 cyc (23.51 ms) | range=0 | cold0_delta=20 | init=1181 | prep=227508 (15%)
+  decaps     med=1865724 cyc (29.15 ms) | range=0 | cold0_delta=0 | init=1181 | prep=245272 (13%)
+  decaps_rej med=1865724 cyc (29.15 ms) | range=0 | cold0_delta=-1 | init=1181 | prep=245279 (13%)
+  decaps/keygen ratio: 1.35x
+  decaps_rej - decaps median delta: 0 cycles
+
+=== [nRF7002-DK 2/4] OpenSSL 3.5 ML-KEM-512/768/1024 Tests ===
+  [PASS] OpenSSL ML-KEM-512 param_sizes (ek=800, dk=1632, ct=768, ss=32)
+  [PASS] OpenSSL ML-KEM-512 full FIPS 203 KAT (keyGen + encaps + decaps)
+  [PASS] OpenSSL ML-KEM-512 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] OpenSSL ML-KEM-512 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] OpenSSL ML-KEM-512 random_roundtrip (HW TRNG keygen/encaps/decaps)
+OpenSSL 3.5 ML-KEM-512 test summary: ALL PASSED (0 failures)
+  [PASS] OpenSSL ML-KEM-768 param_sizes (ek=1184, dk=2400, ct=1088, ss=32)
+  [PASS] OpenSSL ML-KEM-768 ACVP keyGen KATs (25/25 vectors, tc_id 26..50)
+  [PASS] OpenSSL ML-KEM-768 kat_encaps_decaps (tc_id=26, fixed m=0x00..0x1F)
+  [PASS] OpenSSL ML-KEM-768 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] OpenSSL ML-KEM-768 random_roundtrip (HW TRNG keygen/encaps/decaps)
+OpenSSL 3.5 ML-KEM-768 test summary: ALL PASSED (0 failures)
+  [PASS] OpenSSL ML-KEM-1024 param_sizes (ek=1568, dk=3168, ct=1568, ss=32)
+  [PASS] OpenSSL ML-KEM-1024 full FIPS 203 KAT (keyGen + encaps + decaps)
+  [PASS] OpenSSL ML-KEM-1024 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] OpenSSL ML-KEM-1024 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] OpenSSL ML-KEM-1024 overflow_vector round-trip
+  [PASS] OpenSSL ML-KEM-1024 random_roundtrip (HW TRNG keygen/encaps/decaps)
+OpenSSL 3.5 ML-KEM-1024 test summary: ALL PASSED (0 failures)
+
+=== [nRF7002-DK 2/4] OpenSSL 3.5 ML-KEM-512/768/1024 Cycle Benchmarks ===
+
+[OpenSSL 3.5 ML-KEM-512] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1848,145,687769,ok
+csv,0,keygen,1,cold,1847,145,687651,ok
+csv,0,keygen,2,cold,1824,145,687582,ok
+csv,0,keygen,3,warm,1846,145,687644,ok
+csv,0,keygen,4,warm,1841,145,687570,ok
+csv,0,keygen,5,warm,1846,145,687656,ok
+csv,0,keygen,6,warm,1841,145,687569,ok
+csv,0,keygen,7,warm,1846,145,687656,ok
+csv,0,keygen,8,warm,1841,145,687569,ok
+csv,0,keygen,9,warm,1846,145,687656,ok
+csv,0,keygen,10,warm,1841,145,687569,ok
+csv,0,keygen,11,warm,1846,145,687656,ok
+csv,0,keygen,12,warm,1841,145,687580,ok
+csv,0,keygen,13,warm,1846,145,687656,ok
+csv,0,keygen,14,warm,1841,145,687569,ok
+csv,0,keygen,15,warm,1846,145,687656,ok
+csv,0,keygen,16,warm,1841,145,687569,ok
+csv,0,keygen,17,warm,1846,145,687656,ok
+csv,0,keygen,18,warm,1841,145,687569,ok
+csv,0,keygen,19,warm,1846,145,687656,ok
+csv,0,keygen,20,warm,1841,145,687569,ok
+csv,0,keygen,21,warm,1846,145,687656,ok
+csv,0,keygen,22,warm,1841,145,687580,ok
+sum,0,keygen,warm_runs=20,fails=0,min=687569,med=687644,max=687656,med_us=10744
+csv,0,encaps,0,cold,1876,322126,476711,ok
+csv,0,encaps,1,cold,1845,322175,476691,ok
+csv,0,encaps,2,cold,1830,322023,477017,ok
+csv,0,encaps,3,warm,1845,322061,476651,ok
+csv,0,encaps,4,warm,1845,322177,476677,ok
+csv,0,encaps,5,warm,1837,322022,476996,ok
+csv,0,encaps,6,warm,1845,322061,476630,ok
+csv,0,encaps,7,warm,1845,322176,476673,ok
+csv,0,encaps,8,warm,1852,322202,476673,ok
+csv,0,encaps,9,warm,1837,322023,476994,ok
+csv,0,encaps,10,warm,1845,322061,476630,ok
+csv,0,encaps,11,warm,1845,322176,476673,ok
+csv,0,encaps,12,warm,1837,322022,476996,ok
+csv,0,encaps,13,warm,1845,322061,476630,ok
+csv,0,encaps,14,warm,1845,322176,476673,ok
+csv,0,encaps,15,warm,1837,322022,476996,ok
+csv,0,encaps,16,warm,1845,322061,476630,ok
+csv,0,encaps,17,warm,1845,322176,476673,ok
+csv,0,encaps,18,warm,1837,322022,476996,ok
+csv,0,encaps,19,warm,1845,322061,476630,ok
+csv,0,encaps,20,warm,1845,322176,476673,ok
+csv,0,encaps,21,warm,1837,322022,476996,ok
+csv,0,encaps,22,warm,1845,322061,476630,ok
+sum,0,encaps,warm_runs=20,fails=0,min=476630,med=476673,max=476996,med_us=7448
+csv,0,decaps,0,cold,1872,328981,763931,ok
+csv,0,decaps,1,cold,1850,328989,763888,ok
+csv,0,decaps,2,cold,1851,328990,763888,ok
+csv,0,decaps,3,warm,1851,328990,763888,ok
+csv,0,decaps,4,warm,1850,328987,763888,ok
+csv,0,decaps,5,warm,1850,328988,763888,ok
+csv,0,decaps,6,warm,1850,328988,763888,ok
+csv,0,decaps,7,warm,1850,328988,763888,ok
+csv,0,decaps,8,warm,1850,328988,763888,ok
+csv,0,decaps,9,warm,1850,328988,763888,ok
+csv,0,decaps,10,warm,1850,328988,763888,ok
+csv,0,decaps,11,warm,1850,328988,763888,ok
+csv,0,decaps,12,warm,1850,328988,763888,ok
+csv,0,decaps,13,warm,1850,328988,763888,ok
+csv,0,decaps,14,warm,1850,328988,763888,ok
+csv,0,decaps,15,warm,1850,328988,763888,ok
+csv,0,decaps,16,warm,1850,328988,763888,ok
+csv,0,decaps,17,warm,1850,328988,763888,ok
+csv,0,decaps,18,warm,1850,328988,763888,ok
+csv,0,decaps,19,warm,1850,328988,763888,ok
+csv,0,decaps,20,warm,1850,328988,763888,ok
+csv,0,decaps,21,warm,1850,328988,763888,ok
+csv,0,decaps,22,warm,1850,328988,763888,ok
+sum,0,decaps,warm_runs=20,fails=0,min=763888,med=763888,max=763888,med_us=11935
+csv,0,decaps_rej,0,cold,1876,328984,763904,ok
+csv,0,decaps_rej,1,cold,1851,328991,763867,ok
+csv,0,decaps_rej,2,cold,1851,328991,763867,ok
+csv,0,decaps_rej,3,warm,1851,328991,763867,ok
+csv,0,decaps_rej,4,warm,1850,328988,763867,ok
+csv,0,decaps_rej,5,warm,1850,328989,763867,ok
+csv,0,decaps_rej,6,warm,1850,328989,763867,ok
+csv,0,decaps_rej,7,warm,1850,328989,763867,ok
+csv,0,decaps_rej,8,warm,1850,328989,763867,ok
+csv,0,decaps_rej,9,warm,1850,328989,763867,ok
+csv,0,decaps_rej,10,warm,1850,328989,763867,ok
+csv,0,decaps_rej,11,warm,1850,328989,763867,ok
+csv,0,decaps_rej,12,warm,1850,328989,763867,ok
+csv,0,decaps_rej,13,warm,1850,328989,763867,ok
+csv,0,decaps_rej,14,warm,1850,328989,763867,ok
+csv,0,decaps_rej,15,warm,1850,328989,763867,ok
+csv,0,decaps_rej,16,warm,1850,328989,763867,ok
+csv,0,decaps_rej,17,warm,1850,328989,763867,ok
+csv,0,decaps_rej,18,warm,1850,328989,763867,ok
+csv,0,decaps_rej,19,warm,1850,328989,763867,ok
+csv,0,decaps_rej,20,warm,1850,328989,763867,ok
+csv,0,decaps_rej,21,warm,1850,328989,763867,ok
+csv,0,decaps_rej,22,warm,1850,328989,763867,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=763867,med=763867,max=763867,med_us=11935
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-KEM-512 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=687644 (10.74 ms) | prep=145 | prep+op=687789 | range=87 | cold0=125 | init=1846
+  encaps     op=476673 (7.44 ms) | prep=322061 | prep+op=798734 | range=366 | cold0=38 | init=1845
+  decaps     op=763888 (11.93 ms) | prep=328988 | prep+op=1092876 | range=0 | cold0=43 | init=1850
+  decaps_rej op=763867 (11.93 ms) | prep=328989 | prep+op=1092856 | range=0 | cold0=37 | init=1850
+  decaps/keygen ratio (op): 1.11x
+  decaps_rej - decaps median delta: -21 cycles
+
+[OpenSSL 3.5 ML-KEM-768] round 0, KAT tc_id=26, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1914,157,1105562,ok
+csv,0,keygen,1,cold,1856,145,1105571,ok
+csv,0,keygen,2,cold,1857,145,1105581,ok
+csv,0,keygen,3,warm,1857,145,1105581,ok
+csv,0,keygen,4,warm,1856,145,1105564,ok
+csv,0,keygen,5,warm,1856,145,1105564,ok
+csv,0,keygen,6,warm,1856,145,1105564,ok
+csv,0,keygen,7,warm,1856,145,1105564,ok
+csv,0,keygen,8,warm,1856,145,1105564,ok
+csv,0,keygen,9,warm,1856,145,1105564,ok
+csv,0,keygen,10,warm,1856,145,1105564,ok
+csv,0,keygen,11,warm,1856,145,1105564,ok
+csv,0,keygen,12,warm,1856,145,1105564,ok
+csv,0,keygen,13,warm,1856,145,1105564,ok
+csv,0,keygen,14,warm,1856,145,1105564,ok
+csv,0,keygen,15,warm,1856,145,1105564,ok
+csv,0,keygen,16,warm,1856,145,1105564,ok
+csv,0,keygen,17,warm,1856,145,1105564,ok
+csv,0,keygen,18,warm,1856,145,1105564,ok
+csv,0,keygen,19,warm,1856,145,1105564,ok
+csv,0,keygen,20,warm,1856,145,1105564,ok
+csv,0,keygen,21,warm,1856,145,1105564,ok
+csv,0,keygen,22,warm,1856,145,1105564,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1105564,med=1105564,max=1105581,med_us=17274
+csv,0,encaps,0,cold,1877,640938,636771,ok
+csv,0,encaps,1,cold,1852,640848,636751,ok
+csv,0,encaps,2,cold,1859,640854,636751,ok
+csv,0,encaps,3,warm,1859,640854,636751,ok
+csv,0,encaps,4,warm,1859,640854,636751,ok
+csv,0,encaps,5,warm,1859,640854,636751,ok
+csv,0,encaps,6,warm,1859,640854,636751,ok
+csv,0,encaps,7,warm,1859,640854,636751,ok
+csv,0,encaps,8,warm,1859,640854,636751,ok
+csv,0,encaps,9,warm,1859,640854,636751,ok
+csv,0,encaps,10,warm,1859,640854,636751,ok
+csv,0,encaps,11,warm,1859,640854,636751,ok
+csv,0,encaps,12,warm,1859,640854,636751,ok
+csv,0,encaps,13,warm,1859,640854,636751,ok
+csv,0,encaps,14,warm,1859,640854,636751,ok
+csv,0,encaps,15,warm,1859,640854,636751,ok
+csv,0,encaps,16,warm,1859,640854,636751,ok
+csv,0,encaps,17,warm,1859,640854,636751,ok
+csv,0,encaps,18,warm,1859,640854,636751,ok
+csv,0,encaps,19,warm,1859,640854,636751,ok
+csv,0,encaps,20,warm,1859,640854,636751,ok
+csv,0,encaps,21,warm,1859,640854,636751,ok
+csv,0,encaps,22,warm,1859,640854,636751,ok
+sum,0,encaps,warm_runs=20,fails=0,min=636751,med=636751,max=636751,med_us=9949
+csv,0,decaps,0,cold,1881,651404,1032246,ok
+csv,0,decaps,1,cold,1853,651364,1032219,ok
+csv,0,decaps,2,cold,1853,651364,1032219,ok
+csv,0,decaps,3,warm,1853,651364,1032219,ok
+csv,0,decaps,4,warm,1852,651359,1032219,ok
+csv,0,decaps,5,warm,1852,651360,1032219,ok
+csv,0,decaps,6,warm,1852,651360,1032219,ok
+csv,0,decaps,7,warm,1852,651360,1032219,ok
+csv,0,decaps,8,warm,1852,651360,1032219,ok
+csv,0,decaps,9,warm,1852,651360,1032219,ok
+csv,0,decaps,10,warm,1852,651360,1032219,ok
+csv,0,decaps,11,warm,1852,651360,1032219,ok
+csv,0,decaps,12,warm,1852,651360,1032219,ok
+csv,0,decaps,13,warm,1852,651360,1032219,ok
+csv,0,decaps,14,warm,1852,651360,1032219,ok
+csv,0,decaps,15,warm,1852,651360,1032219,ok
+csv,0,decaps,16,warm,1852,651360,1032219,ok
+csv,0,decaps,17,warm,1852,651360,1032219,ok
+csv,0,decaps,18,warm,1852,651360,1032219,ok
+csv,0,decaps,19,warm,1852,651360,1032219,ok
+csv,0,decaps,20,warm,1852,651360,1032219,ok
+csv,0,decaps,21,warm,1852,651360,1032219,ok
+csv,0,decaps,22,warm,1852,651360,1032219,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1032219,med=1032219,max=1032219,med_us=16128
+csv,0,decaps_rej,0,cold,1879,651363,1032528,ok
+csv,0,decaps_rej,1,cold,1864,651378,1032197,ok
+csv,0,decaps_rej,2,cold,1852,651366,1032197,ok
+csv,0,decaps_rej,3,warm,1853,651366,1032197,ok
+csv,0,decaps_rej,4,warm,1852,651361,1032197,ok
+csv,0,decaps_rej,5,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,6,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,7,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,8,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,9,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,10,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,11,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,12,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,13,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,14,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,15,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,16,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,17,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,18,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,19,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,20,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,21,warm,1852,651362,1032197,ok
+csv,0,decaps_rej,22,warm,1852,651362,1032197,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1032197,med=1032197,max=1032197,med_us=16128
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-KEM-768 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=1105564 (17.27 ms) | prep=145 | prep+op=1105709 | range=17 | cold0=-2 | init=1856
+  encaps     op=636751 (9.94 ms) | prep=640854 | prep+op=1277605 | range=0 | cold0=20 | init=1859
+  decaps     op=1032219 (16.12 ms) | prep=651360 | prep+op=1683579 | range=0 | cold0=27 | init=1852
+  decaps_rej op=1032197 (16.12 ms) | prep=651362 | prep+op=1683559 | range=0 | cold0=331 | init=1852
+  decaps/keygen ratio (op): 0.93x
+  decaps_rej - decaps median delta: -22 cycles
+
+[OpenSSL 3.5 ML-KEM-1024] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1906,157,1731848,ok
+csv,0,keygen,1,cold,1855,145,1731893,ok
+csv,0,keygen,2,cold,1856,145,1731891,ok
+csv,0,keygen,3,warm,1856,145,1731891,ok
+csv,0,keygen,4,warm,1855,145,1731874,ok
+csv,0,keygen,5,warm,1855,145,1731874,ok
+csv,0,keygen,6,warm,1855,145,1731874,ok
+csv,0,keygen,7,warm,1855,145,1731874,ok
+csv,0,keygen,8,warm,1855,145,1731874,ok
+csv,0,keygen,9,warm,1855,145,1731874,ok
+csv,0,keygen,10,warm,1855,145,1731874,ok
+csv,0,keygen,11,warm,1855,145,1731874,ok
+csv,0,keygen,12,warm,1855,145,1731874,ok
+csv,0,keygen,13,warm,1855,145,1731874,ok
+csv,0,keygen,14,warm,1855,145,1731874,ok
+csv,0,keygen,15,warm,1855,145,1731874,ok
+csv,0,keygen,16,warm,1855,145,1731874,ok
+csv,0,keygen,17,warm,1855,145,1731874,ok
+csv,0,keygen,18,warm,1855,145,1731874,ok
+csv,0,keygen,19,warm,1855,145,1731874,ok
+csv,0,keygen,20,warm,1855,145,1731874,ok
+csv,0,keygen,21,warm,1855,145,1731874,ok
+csv,0,keygen,22,warm,1855,145,1731874,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1731874,med=1731874,max=1731891,med_us=27060
+csv,0,encaps,0,cold,1876,1084364,847378,ok
+csv,0,encaps,1,cold,1852,1084198,847314,ok
+csv,0,encaps,2,cold,1852,1084205,847318,ok
+csv,0,encaps,3,warm,1852,1084205,847318,ok
+csv,0,encaps,4,warm,1852,1084206,847285,ok
+csv,0,encaps,5,warm,1852,1084205,847281,ok
+csv,0,encaps,6,warm,1852,1084205,847281,ok
+csv,0,encaps,7,warm,1852,1084205,847281,ok
+csv,0,encaps,8,warm,1852,1084205,847281,ok
+csv,0,encaps,9,warm,1852,1084205,847281,ok
+csv,0,encaps,10,warm,1852,1084205,847281,ok
+csv,0,encaps,11,warm,1852,1084205,847281,ok
+csv,0,encaps,12,warm,1852,1084205,847281,ok
+csv,0,encaps,13,warm,1852,1084205,847281,ok
+csv,0,encaps,14,warm,1852,1084205,847281,ok
+csv,0,encaps,15,warm,1852,1084205,847281,ok
+csv,0,encaps,16,warm,1852,1084205,847281,ok
+csv,0,encaps,17,warm,1852,1084205,847281,ok
+csv,0,encaps,18,warm,1852,1084205,847281,ok
+csv,0,encaps,19,warm,1852,1084205,847281,ok
+csv,0,encaps,20,warm,1852,1084205,847281,ok
+csv,0,encaps,21,warm,1852,1084205,847281,ok
+csv,0,encaps,22,warm,1852,1084205,847281,ok
+sum,0,encaps,warm_runs=20,fails=0,min=847281,med=847281,max=847318,med_us=13238
+csv,0,decaps,0,cold,1891,1097792,1355037,ok
+csv,0,decaps,1,cold,1842,1097767,1355033,ok
+csv,0,decaps,2,cold,1841,1097767,1355033,ok
+csv,0,decaps,3,warm,1841,1097767,1355033,ok
+csv,0,decaps,4,warm,1840,1097767,1355033,ok
+csv,0,decaps,5,warm,1840,1097767,1355033,ok
+csv,0,decaps,6,warm,1840,1097767,1355033,ok
+csv,0,decaps,7,warm,1840,1097767,1355033,ok
+csv,0,decaps,8,warm,1840,1097767,1355033,ok
+csv,0,decaps,9,warm,1840,1097767,1355033,ok
+csv,0,decaps,10,warm,1840,1097767,1355033,ok
+csv,0,decaps,11,warm,1840,1097767,1355033,ok
+csv,0,decaps,12,warm,1840,1097767,1355033,ok
+csv,0,decaps,13,warm,1840,1097767,1355033,ok
+csv,0,decaps,14,warm,1840,1097767,1355033,ok
+csv,0,decaps,15,warm,1840,1097767,1355033,ok
+csv,0,decaps,16,warm,1840,1097767,1355033,ok
+csv,0,decaps,17,warm,1840,1097767,1355033,ok
+csv,0,decaps,18,warm,1840,1097767,1355033,ok
+csv,0,decaps,19,warm,1840,1097767,1355033,ok
+csv,0,decaps,20,warm,1840,1097767,1355033,ok
+csv,0,decaps,21,warm,1840,1097767,1355033,ok
+csv,0,decaps,22,warm,1840,1097767,1355033,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1355033,med=1355033,max=1355033,med_us=21172
+csv,0,decaps_rej,0,cold,1867,1097781,1355018,ok
+csv,0,decaps_rej,1,cold,1842,1097778,1355004,ok
+csv,0,decaps_rej,2,cold,1841,1097778,1355004,ok
+csv,0,decaps_rej,3,warm,1841,1097778,1355004,ok
+csv,0,decaps_rej,4,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,5,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,6,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,7,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,8,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,9,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,10,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,11,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,12,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,13,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,14,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,15,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,16,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,17,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,18,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,19,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,20,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,21,warm,1840,1097778,1355004,ok
+csv,0,decaps_rej,22,warm,1840,1097778,1355004,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1355004,med=1355004,max=1355004,med_us=21171
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-KEM-1024 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=1731874 (27.06 ms) | prep=145 | prep+op=1732019 | range=17 | cold0=-26 | init=1855
+  encaps     op=847281 (13.23 ms) | prep=1084205 | prep+op=1931486 | range=37 | cold0=97 | init=1852
+  decaps     op=1355033 (21.17 ms) | prep=1097767 | prep+op=2452800 | range=0 | cold0=4 | init=1840
+  decaps_rej op=1355004 (21.17 ms) | prep=1097778 | prep+op=2452782 | range=0 | cold0=14 | init=1840
+  decaps/keygen ratio (op): 0.78x
+  decaps_rej - decaps median delta: -29 cycles
+
+=== [nRF7002-DK 3/4] mlkem-native v2.1.0 ML-KEM-512/768/1024 Tests ===
+  [PASS] mlkem-native ML-KEM-512 param_sizes (ek=800, dk=1632, ct=768, ss=32)
+  [PASS] mlkem-native ML-KEM-512 kat_keygen (tc_id=1)
+  [PASS] mlkem-native ML-KEM-512 kat_encaps_decaps_exact (ct & ss match)
+  [PASS] mlkem-native ML-KEM-512 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] mlkem-native ML-KEM-512 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] mlkem-native ML-KEM-512 random_roundtrip (PSA RNG)
+  [PASS] mlkem-native ML-KEM-768 param_sizes (ek=1184, dk=2400, ct=1088, ss=32)
+  [PASS] mlkem-native ML-KEM-768 kat_keygen (25/25 NIST ACVP vectors)
+  [PASS] mlkem-native ML-KEM-768 kat_encaps_decaps (tc_id=26, fixed m=0x00..0x1F)
+  [PASS] mlkem-native ML-KEM-768 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] mlkem-native ML-KEM-768 random_roundtrip (PSA RNG)
+  [PASS] mlkem-native ML-KEM-1024 param_sizes (ek=1568, dk=3168, ct=1568, ss=32)
+  [PASS] mlkem-native ML-KEM-1024 kat_keygen (tc_id=1)
+  [PASS] mlkem-native ML-KEM-1024 kat_encaps_decaps_exact (ct & ss match)
+  [PASS] mlkem-native ML-KEM-1024 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] mlkem-native ML-KEM-1024 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] mlkem-native ML-KEM-1024 random_roundtrip (PSA RNG)
+
+=== [nRF7002-DK 3/4] mlkem-native v2.1.0 ML-KEM-512/768/1024 Cycle Benchmarks ===
+
+--- pq-code-package/mlkem-native v2.1.0 ML-KEM-512 Cycle Benchmark ---
+sys_clock_hw_cycles_per_sec = 32768 Hz | tc_id = 1 | cold=3 warm=20
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,650429,ok
+csv,0,keygen,1,cold,0,0,650244,ok
+csv,0,keygen,2,cold,0,0,649872,ok
+csv,0,keygen,3,warm,0,0,650238,ok
+csv,0,keygen,4,warm,0,0,649853,ok
+csv,0,keygen,5,warm,0,0,650241,ok
+csv,0,keygen,6,warm,0,0,649853,ok
+csv,0,keygen,7,warm,0,0,650241,ok
+csv,0,keygen,8,warm,0,0,649853,ok
+csv,0,keygen,9,warm,0,0,650241,ok
+csv,0,keygen,10,warm,0,0,649853,ok
+csv,0,keygen,11,warm,0,0,650241,ok
+csv,0,keygen,12,warm,0,0,649853,ok
+csv,0,keygen,13,warm,0,0,650241,ok
+csv,0,keygen,14,warm,0,0,649853,ok
+csv,0,keygen,15,warm,0,0,650241,ok
+csv,0,keygen,16,warm,0,0,649853,ok
+csv,0,keygen,17,warm,0,0,650241,ok
+csv,0,keygen,18,warm,0,0,649853,ok
+csv,0,keygen,19,warm,0,0,650241,ok
+csv,0,keygen,20,warm,0,0,649853,ok
+csv,0,keygen,21,warm,0,0,650241,ok
+csv,0,keygen,22,warm,0,0,649853,ok
+sum,0,keygen,warm_runs=20,fails=0,min=649853,med=650238,max=650241,med_us=10159
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,0,763518,ok
+csv,0,encaps,1,cold,0,0,763533,ok
+csv,0,encaps,2,cold,0,0,763328,ok
+csv,0,encaps,3,warm,0,0,763523,ok
+csv,0,encaps,4,warm,0,0,763329,ok
+csv,0,encaps,5,warm,0,0,763532,ok
+csv,0,encaps,6,warm,0,0,763329,ok
+csv,0,encaps,7,warm,0,0,763532,ok
+csv,0,encaps,8,warm,0,0,763329,ok
+csv,0,encaps,9,warm,0,0,763532,ok
+csv,0,encaps,10,warm,0,0,763329,ok
+csv,0,encaps,11,warm,0,0,763535,ok
+csv,0,encaps,12,warm,0,0,763356,ok
+csv,0,encaps,13,warm,0,0,763532,ok
+csv,0,encaps,14,warm,0,0,763329,ok
+csv,0,encaps,15,warm,0,0,763532,ok
+csv,0,encaps,16,warm,0,0,763329,ok
+csv,0,encaps,17,warm,0,0,763532,ok
+csv,0,encaps,18,warm,0,0,763329,ok
+csv,0,encaps,19,warm,0,0,763532,ok
+csv,0,encaps,20,warm,0,0,763329,ok
+csv,0,encaps,21,warm,0,0,763535,ok
+csv,0,encaps,22,warm,0,0,763356,ok
+sum,0,encaps,warm_runs=20,fails=0,min=763329,med=763523,max=763535,med_us=11930
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,961560,ok
+csv,0,decaps,1,cold,0,0,961372,ok
+csv,0,decaps,2,cold,0,0,961377,ok
+csv,0,decaps,3,warm,0,0,961111,ok
+csv,0,decaps,4,warm,0,0,961380,ok
+csv,0,decaps,5,warm,0,0,961367,ok
+csv,0,decaps,6,warm,0,0,961105,ok
+csv,0,decaps,7,warm,0,0,961380,ok
+csv,0,decaps,8,warm,0,0,961360,ok
+csv,0,decaps,9,warm,0,0,961105,ok
+csv,0,decaps,10,warm,0,0,961380,ok
+csv,0,decaps,11,warm,0,0,961360,ok
+csv,0,decaps,12,warm,0,0,961105,ok
+csv,0,decaps,13,warm,0,0,961380,ok
+csv,0,decaps,14,warm,0,0,961367,ok
+csv,0,decaps,15,warm,0,0,961105,ok
+csv,0,decaps,16,warm,0,0,961380,ok
+csv,0,decaps,17,warm,0,0,961360,ok
+csv,0,decaps,18,warm,0,0,961105,ok
+csv,0,decaps,19,warm,0,0,961380,ok
+csv,0,decaps,20,warm,0,0,961367,ok
+csv,0,decaps,21,warm,0,0,961105,ok
+csv,0,decaps,22,warm,0,0,961380,ok
+sum,0,decaps,warm_runs=20,fails=0,min=961105,med=961367,max=961380,med_us=15021
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,961443,ok
+csv,0,decaps_rej,1,cold,0,0,961378,ok
+csv,0,decaps_rej,2,cold,0,0,961383,ok
+csv,0,decaps_rej,3,warm,0,0,961386,ok
+csv,0,decaps_rej,4,warm,0,0,961117,ok
+csv,0,decaps_rej,5,warm,0,0,961386,ok
+csv,0,decaps_rej,6,warm,0,0,961366,ok
+csv,0,decaps_rej,7,warm,0,0,961366,ok
+csv,0,decaps_rej,8,warm,0,0,961117,ok
+csv,0,decaps_rej,9,warm,0,0,961386,ok
+csv,0,decaps_rej,10,warm,0,0,961366,ok
+csv,0,decaps_rej,11,warm,0,0,961366,ok
+csv,0,decaps_rej,12,warm,0,0,961117,ok
+csv,0,decaps_rej,13,warm,0,0,961386,ok
+csv,0,decaps_rej,14,warm,0,0,961375,ok
+csv,0,decaps_rej,15,warm,0,0,961373,ok
+csv,0,decaps_rej,16,warm,0,0,961117,ok
+csv,0,decaps_rej,17,warm,0,0,961386,ok
+csv,0,decaps_rej,18,warm,0,0,961366,ok
+csv,0,decaps_rej,19,warm,0,0,961366,ok
+csv,0,decaps_rej,20,warm,0,0,961117,ok
+csv,0,decaps_rej,21,warm,0,0,961386,ok
+csv,0,decaps_rej,22,warm,0,0,961375,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=961117,med=961366,max=961386,med_us=15021
+
+--- mlkem-native ML-KEM-512 Summary (warm medians) ---
+  keygen     op=650238 (10.15 ms) | prep=0 | range=388 | cold0=191
+  encaps     op=763523 (11.93 ms) | prep=0 | range=206 | cold0=-5
+  decaps     op=961367 (15.02 ms) | prep=0 | range=275 | cold0=193
+  decaps_rej op=961366 (15.02 ms) | prep=0 | range=269 | cold0=77
+  decaps_rej - decaps median delta: -1 cycles
+
+--- pq-code-package/mlkem-native v2.1.0 ML-KEM-768 Cycle Benchmark ---
+sys_clock_hw_cycles_per_sec = 32768 Hz | tc_id = 26 | cold=3 warm=20
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,1073894,ok
+csv,0,keygen,1,cold,0,0,1073715,ok
+csv,0,keygen,2,cold,0,0,1073711,ok
+csv,0,keygen,3,warm,0,0,1073709,ok
+csv,0,keygen,4,warm,0,0,1073697,ok
+csv,0,keygen,5,warm,0,0,1073706,ok
+csv,0,keygen,6,warm,0,0,1073697,ok
+csv,0,keygen,7,warm,0,0,1073697,ok
+csv,0,keygen,8,warm,0,0,1073706,ok
+csv,0,keygen,9,warm,0,0,1073697,ok
+csv,0,keygen,10,warm,0,0,1073697,ok
+csv,0,keygen,11,warm,0,0,1073702,ok
+csv,0,keygen,12,warm,0,0,1073706,ok
+csv,0,keygen,13,warm,0,0,1073697,ok
+csv,0,keygen,14,warm,0,0,1073706,ok
+csv,0,keygen,15,warm,0,0,1073697,ok
+csv,0,keygen,16,warm,0,0,1073706,ok
+csv,0,keygen,17,warm,0,0,1073697,ok
+csv,0,keygen,18,warm,0,0,1073697,ok
+csv,0,keygen,19,warm,0,0,1073706,ok
+csv,0,keygen,20,warm,0,0,1073697,ok
+csv,0,keygen,21,warm,0,0,1073697,ok
+csv,0,keygen,22,warm,0,0,1073706,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1073697,med=1073697,max=1073709,med_us=16776
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,0,1194128,ok
+csv,0,encaps,1,cold,0,0,1194177,ok
+csv,0,encaps,2,cold,0,0,1194177,ok
+csv,0,encaps,3,warm,0,0,1194170,ok
+csv,0,encaps,4,warm,0,0,1194164,ok
+csv,0,encaps,5,warm,0,0,1194164,ok
+csv,0,encaps,6,warm,0,0,1194164,ok
+csv,0,encaps,7,warm,0,0,1194164,ok
+csv,0,encaps,8,warm,0,0,1194164,ok
+csv,0,encaps,9,warm,0,0,1194164,ok
+csv,0,encaps,10,warm,0,0,1194164,ok
+csv,0,encaps,11,warm,0,0,1194164,ok
+csv,0,encaps,12,warm,0,0,1194164,ok
+csv,0,encaps,13,warm,0,0,1194164,ok
+csv,0,encaps,14,warm,0,0,1194164,ok
+csv,0,encaps,15,warm,0,0,1194164,ok
+csv,0,encaps,16,warm,0,0,1194164,ok
+csv,0,encaps,17,warm,0,0,1194164,ok
+csv,0,encaps,18,warm,0,0,1194164,ok
+csv,0,encaps,19,warm,0,0,1194164,ok
+csv,0,encaps,20,warm,0,0,1194164,ok
+csv,0,encaps,21,warm,0,0,1194164,ok
+csv,0,encaps,22,warm,0,0,1194164,ok
+sum,0,encaps,warm_runs=20,fails=0,min=1194164,med=1194164,max=1194170,med_us=18658
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,1466456,ok
+csv,0,decaps,1,cold,0,0,1466287,ok
+csv,0,decaps,2,cold,0,0,1466292,ok
+csv,0,decaps,3,warm,0,0,1466285,ok
+csv,0,decaps,4,warm,0,0,1466287,ok
+csv,0,decaps,5,warm,0,0,1466287,ok
+csv,0,decaps,6,warm,0,0,1466287,ok
+csv,0,decaps,7,warm,0,0,1466287,ok
+csv,0,decaps,8,warm,0,0,1466287,ok
+csv,0,decaps,9,warm,0,0,1466287,ok
+csv,0,decaps,10,warm,0,0,1466287,ok
+csv,0,decaps,11,warm,0,0,1466293,ok
+csv,0,decaps,12,warm,0,0,1466293,ok
+csv,0,decaps,13,warm,0,0,1466287,ok
+csv,0,decaps,14,warm,0,0,1466287,ok
+csv,0,decaps,15,warm,0,0,1466287,ok
+csv,0,decaps,16,warm,0,0,1466287,ok
+csv,0,decaps,17,warm,0,0,1466287,ok
+csv,0,decaps,18,warm,0,0,1466287,ok
+csv,0,decaps,19,warm,0,0,1466287,ok
+csv,0,decaps,20,warm,0,0,1466287,ok
+csv,0,decaps,21,warm,0,0,1466293,ok
+csv,0,decaps,22,warm,0,0,1466293,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1466285,med=1466287,max=1466293,med_us=22910
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,1466358,ok
+csv,0,decaps_rej,1,cold,0,0,1466293,ok
+csv,0,decaps_rej,2,cold,0,0,1466298,ok
+csv,0,decaps_rej,3,warm,0,0,1466291,ok
+csv,0,decaps_rej,4,warm,0,0,1466299,ok
+csv,0,decaps_rej,5,warm,0,0,1466293,ok
+csv,0,decaps_rej,6,warm,0,0,1466293,ok
+csv,0,decaps_rej,7,warm,0,0,1466293,ok
+csv,0,decaps_rej,8,warm,0,0,1466293,ok
+csv,0,decaps_rej,9,warm,0,0,1466293,ok
+csv,0,decaps_rej,10,warm,0,0,1466293,ok
+csv,0,decaps_rej,11,warm,0,0,1466299,ok
+csv,0,decaps_rej,12,warm,0,0,1466299,ok
+csv,0,decaps_rej,13,warm,0,0,1466293,ok
+csv,0,decaps_rej,14,warm,0,0,1466293,ok
+csv,0,decaps_rej,15,warm,0,0,1466293,ok
+csv,0,decaps_rej,16,warm,0,0,1466293,ok
+csv,0,decaps_rej,17,warm,0,0,1466293,ok
+csv,0,decaps_rej,18,warm,0,0,1466293,ok
+csv,0,decaps_rej,19,warm,0,0,1466293,ok
+csv,0,decaps_rej,20,warm,0,0,1466293,ok
+csv,0,decaps_rej,21,warm,0,0,1466299,ok
+csv,0,decaps_rej,22,warm,0,0,1466299,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1466291,med=1466293,max=1466299,med_us=22910
+
+--- mlkem-native ML-KEM-768 Summary (warm medians) ---
+  keygen     op=1073697 (16.77 ms) | prep=0 | range=12 | cold0=197
+  encaps     op=1194164 (18.65 ms) | prep=0 | range=6 | cold0=-36
+  decaps     op=1466287 (22.91 ms) | prep=0 | range=8 | cold0=169
+  decaps_rej op=1466293 (22.91 ms) | prep=0 | range=8 | cold0=65
+  decaps_rej - decaps median delta: 6 cycles
+
+--- pq-code-package/mlkem-native v2.1.0 ML-KEM-1024 Cycle Benchmark ---
+sys_clock_hw_cycles_per_sec = 32768 Hz | tc_id = 1 | cold=3 warm=20
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,1685125,ok
+csv,0,keygen,1,cold,0,0,1684980,ok
+csv,0,keygen,2,cold,0,0,1684981,ok
+csv,0,keygen,3,warm,0,0,1684974,ok
+csv,0,keygen,4,warm,0,0,1684970,ok
+csv,0,keygen,5,warm,0,0,1684976,ok
+csv,0,keygen,6,warm,0,0,1684970,ok
+csv,0,keygen,7,warm,0,0,1684976,ok
+csv,0,keygen,8,warm,0,0,1684970,ok
+csv,0,keygen,9,warm,0,0,1684976,ok
+csv,0,keygen,10,warm,0,0,1684970,ok
+csv,0,keygen,11,warm,0,0,1684976,ok
+csv,0,keygen,12,warm,0,0,1684976,ok
+csv,0,keygen,13,warm,0,0,1684970,ok
+csv,0,keygen,14,warm,0,0,1684976,ok
+csv,0,keygen,15,warm,0,0,1684970,ok
+csv,0,keygen,16,warm,0,0,1684976,ok
+csv,0,keygen,17,warm,0,0,1684970,ok
+csv,0,keygen,18,warm,0,0,1684976,ok
+csv,0,keygen,19,warm,0,0,1684970,ok
+csv,0,keygen,20,warm,0,0,1684976,ok
+csv,0,keygen,21,warm,0,0,1684976,ok
+csv,0,keygen,22,warm,0,0,1684976,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1684970,med=1684976,max=1684976,med_us=26327
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,0,1845083,ok
+csv,0,encaps,1,cold,0,0,1845124,ok
+csv,0,encaps,2,cold,0,0,1845124,ok
+csv,0,encaps,3,warm,0,0,1845124,ok
+csv,0,encaps,4,warm,0,0,1845132,ok
+csv,0,encaps,5,warm,0,0,1845132,ok
+csv,0,encaps,6,warm,0,0,1845132,ok
+csv,0,encaps,7,warm,0,0,1845132,ok
+csv,0,encaps,8,warm,0,0,1845132,ok
+csv,0,encaps,9,warm,0,0,1845132,ok
+csv,0,encaps,10,warm,0,0,1845132,ok
+csv,0,encaps,11,warm,0,0,1845132,ok
+csv,0,encaps,12,warm,0,0,1845132,ok
+csv,0,encaps,13,warm,0,0,1845132,ok
+csv,0,encaps,14,warm,0,0,1845132,ok
+csv,0,encaps,15,warm,0,0,1845132,ok
+csv,0,encaps,16,warm,0,0,1845132,ok
+csv,0,encaps,17,warm,0,0,1845132,ok
+csv,0,encaps,18,warm,0,0,1845132,ok
+csv,0,encaps,19,warm,0,0,1845132,ok
+csv,0,encaps,20,warm,0,0,1845132,ok
+csv,0,encaps,21,warm,0,0,1845132,ok
+csv,0,encaps,22,warm,0,0,1845132,ok
+sum,0,encaps,warm_runs=20,fails=0,min=1845124,med=1845132,max=1845132,med_us=28830
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,2196291,ok
+csv,0,decaps,1,cold,0,0,2196067,ok
+csv,0,decaps,2,cold,0,0,2196072,ok
+csv,0,decaps,3,warm,0,0,2196065,ok
+csv,0,decaps,4,warm,0,0,2196072,ok
+csv,0,decaps,5,warm,0,0,2196072,ok
+csv,0,decaps,6,warm,0,0,2196072,ok
+csv,0,decaps,7,warm,0,0,2196072,ok
+csv,0,decaps,8,warm,0,0,2196072,ok
+csv,0,decaps,9,warm,0,0,2196072,ok
+csv,0,decaps,10,warm,0,0,2196072,ok
+csv,0,decaps,11,warm,0,0,2196072,ok
+csv,0,decaps,12,warm,0,0,2196072,ok
+csv,0,decaps,13,warm,0,0,2196072,ok
+csv,0,decaps,14,warm,0,0,2196072,ok
+csv,0,decaps,15,warm,0,0,2196072,ok
+csv,0,decaps,16,warm,0,0,2196072,ok
+csv,0,decaps,17,warm,0,0,2196072,ok
+csv,0,decaps,18,warm,0,0,2196072,ok
+csv,0,decaps,19,warm,0,0,2196072,ok
+csv,0,decaps,20,warm,0,0,2196072,ok
+csv,0,decaps,21,warm,0,0,2196072,ok
+csv,0,decaps,22,warm,0,0,2196072,ok
+sum,0,decaps,warm_runs=20,fails=0,min=2196065,med=2196072,max=2196072,med_us=34313
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,2196135,ok
+csv,0,decaps_rej,1,cold,0,0,2196072,ok
+csv,0,decaps_rej,2,cold,0,0,2196077,ok
+csv,0,decaps_rej,3,warm,0,0,2196070,ok
+csv,0,decaps_rej,4,warm,0,0,2196077,ok
+csv,0,decaps_rej,5,warm,0,0,2196077,ok
+csv,0,decaps_rej,6,warm,0,0,2196077,ok
+csv,0,decaps_rej,7,warm,0,0,2196077,ok
+csv,0,decaps_rej,8,warm,0,0,2196077,ok
+csv,0,decaps_rej,9,warm,0,0,2196077,ok
+csv,0,decaps_rej,10,warm,0,0,2196077,ok
+csv,0,decaps_rej,11,warm,0,0,2196077,ok
+csv,0,decaps_rej,12,warm,0,0,2196077,ok
+csv,0,decaps_rej,13,warm,0,0,2196077,ok
+csv,0,decaps_rej,14,warm,0,0,2196077,ok
+csv,0,decaps_rej,15,warm,0,0,2196077,ok
+csv,0,decaps_rej,16,warm,0,0,2196077,ok
+csv,0,decaps_rej,17,warm,0,0,2196077,ok
+csv,0,decaps_rej,18,warm,0,0,2196077,ok
+csv,0,decaps_rej,19,warm,0,0,2196077,ok
+csv,0,decaps_rej,20,warm,0,0,2196077,ok
+csv,0,decaps_rej,21,warm,0,0,2196077,ok
+csv,0,decaps_rej,22,warm,0,0,2196077,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=2196070,med=2196077,max=2196077,med_us=34313
+
+--- mlkem-native ML-KEM-1024 Summary (warm medians) ---
+  keygen     op=1684976 (26.32 ms) | prep=0 | range=6 | cold0=149
+  encaps     op=1845132 (28.83 ms) | prep=0 | range=8 | cold0=-49
+  decaps     op=2196072 (34.31 ms) | prep=0 | range=7 | cold0=219
+  decaps_rej op=2196077 (34.31 ms) | prep=0 | range=7 | cold0=58
+  decaps_rej - decaps median delta: 5 cycles
+
+=== [nRF7002-DK 4/4] Nordic/Oberon PSA Crypto ML-KEM-512/768/1024 Tests ===
+  [PASS] Oberon ML-KEM-512 param_sizes (ek=800, dk=1632, ct=768, ss=32)
+  [PASS] Oberon ML-KEM-512 kat_keygen (tc_id=1)
+  [PASS] Oberon ML-KEM-512 kat_encaps_decaps_exact (ct & ss match)
+  [PASS] Oberon ML-KEM-512 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] Oberon ML-KEM-512 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-KEM-512 (import seed -> export pk == KAT -> encaps/decaps/rej)
+  [PASS] Oberon ML-KEM-768 param_sizes (ek=1184, dk=2400, ct=1088, ss=32)
+  [PASS] Oberon ML-KEM-768 kat_keygen (25/25 NIST ACVP vectors)
+  [PASS] Oberon ML-KEM-768 kat_encaps_decaps (tc_id=26, fixed m=0x00..0x1F)
+  [PASS] Oberon ML-KEM-768 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-KEM-768 (import seed -> export pk == KAT -> encaps/decaps/rej)
+  [PASS] Oberon ML-KEM-1024 param_sizes (ek=1568, dk=3168, ct=1568, ss=32)
+  [PASS] Oberon ML-KEM-1024 kat_keygen (tc_id=1)
+  [PASS] Oberon ML-KEM-1024 kat_encaps_decaps_exact (ct & ss match)
+  [PASS] Oberon ML-KEM-1024 kat_encaps_decaps (tc_id=1, fixed m=0x00..0x1F)
+  [PASS] Oberon ML-KEM-1024 implicit_rejection (ct[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-KEM-1024 (import seed -> export pk == KAT -> encaps/decaps/rej)
+
+=== [nRF7002-DK 4/4] Nordic/Oberon PSA Crypto ML-KEM-512/768/1024 Cycle Benchmarks ===
+
+--- Nordic/Oberon ocrypto ML-KEM-512 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,371552,ok
+csv,0,keygen,1,cold,0,0,371196,ok
+csv,0,keygen,2,cold,0,0,371457,ok
+csv,0,keygen,3,warm,0,0,371195,ok
+csv,0,keygen,4,warm,0,0,371209,ok
+csv,0,keygen,5,warm,0,0,371469,ok
+csv,0,keygen,6,warm,0,0,371214,ok
+csv,0,keygen,7,warm,0,0,371457,ok
+csv,0,keygen,8,warm,0,0,371214,ok
+csv,0,keygen,9,warm,0,0,371214,ok
+csv,0,keygen,10,warm,0,0,371469,ok
+csv,0,keygen,11,warm,0,0,371214,ok
+csv,0,keygen,12,warm,0,0,371457,ok
+csv,0,keygen,13,warm,0,0,371214,ok
+csv,0,keygen,14,warm,0,0,371214,ok
+csv,0,keygen,15,warm,0,0,371469,ok
+csv,0,keygen,16,warm,0,0,371214,ok
+csv,0,keygen,17,warm,0,0,371457,ok
+csv,0,keygen,18,warm,0,0,371214,ok
+csv,0,keygen,19,warm,0,0,371214,ok
+csv,0,keygen,20,warm,0,0,371469,ok
+csv,0,keygen,21,warm,0,0,371214,ok
+csv,0,keygen,22,warm,0,0,371457,ok
+sum,0,keygen,warm_runs=20,fails=0,min=371195,med=371214,max=371469,med_us=5800
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,3168,374256,ok
+csv,0,encaps,1,cold,0,3169,373917,ok
+csv,0,encaps,2,cold,0,3168,374171,ok
+csv,0,encaps,3,warm,0,3169,373936,ok
+csv,0,encaps,4,warm,0,3169,373922,ok
+csv,0,encaps,5,warm,0,3168,374159,ok
+csv,0,encaps,6,warm,0,3169,373930,ok
+csv,0,encaps,7,warm,0,3168,374156,ok
+csv,0,encaps,8,warm,0,3169,373930,ok
+csv,0,encaps,9,warm,0,3168,374156,ok
+csv,0,encaps,10,warm,0,3169,373930,ok
+csv,0,encaps,11,warm,0,3169,373922,ok
+csv,0,encaps,12,warm,0,3168,374159,ok
+csv,0,encaps,13,warm,0,3169,373930,ok
+csv,0,encaps,14,warm,0,3168,374156,ok
+csv,0,encaps,15,warm,0,3169,373930,ok
+csv,0,encaps,16,warm,0,3168,374169,ok
+csv,0,encaps,17,warm,0,3169,373930,ok
+csv,0,encaps,18,warm,0,3169,373922,ok
+csv,0,encaps,19,warm,0,3168,374159,ok
+csv,0,encaps,20,warm,0,3169,373930,ok
+csv,0,encaps,21,warm,0,3168,374156,ok
+csv,0,encaps,22,warm,0,3169,373930,ok
+sum,0,encaps,warm_runs=20,fails=0,min=373922,med=373930,max=374169,med_us=5842
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,412869,ok
+csv,0,decaps,1,cold,0,0,412776,ok
+csv,0,decaps,2,cold,0,0,412520,ok
+csv,0,decaps,3,warm,0,0,412793,ok
+csv,0,decaps,4,warm,0,0,412507,ok
+csv,0,decaps,5,warm,0,0,412777,ok
+csv,0,decaps,6,warm,0,0,412507,ok
+csv,0,decaps,7,warm,0,0,412507,ok
+csv,0,decaps,8,warm,0,0,412778,ok
+csv,0,decaps,9,warm,0,0,412507,ok
+csv,0,decaps,10,warm,0,0,412777,ok
+csv,0,decaps,11,warm,0,0,412507,ok
+csv,0,decaps,12,warm,0,0,412778,ok
+csv,0,decaps,13,warm,0,0,412507,ok
+csv,0,decaps,14,warm,0,0,412777,ok
+csv,0,decaps,15,warm,0,0,412507,ok
+csv,0,decaps,16,warm,0,0,412777,ok
+csv,0,decaps,17,warm,0,0,412507,ok
+csv,0,decaps,18,warm,0,0,412507,ok
+csv,0,decaps,19,warm,0,0,412778,ok
+csv,0,decaps,20,warm,0,0,412507,ok
+csv,0,decaps,21,warm,0,0,412777,ok
+csv,0,decaps,22,warm,0,0,412507,ok
+sum,0,decaps,warm_runs=20,fails=0,min=412507,med=412507,max=412793,med_us=6445
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,412846,ok
+csv,0,decaps_rej,1,cold,0,0,412761,ok
+csv,0,decaps_rej,2,cold,0,0,412516,ok
+csv,0,decaps_rej,3,warm,0,0,412777,ok
+csv,0,decaps_rej,4,warm,0,0,412502,ok
+csv,0,decaps_rej,5,warm,0,0,412762,ok
+csv,0,decaps_rej,6,warm,0,0,412502,ok
+csv,0,decaps_rej,7,warm,0,0,412762,ok
+csv,0,decaps_rej,8,warm,0,0,412502,ok
+csv,0,decaps_rej,9,warm,0,0,412762,ok
+csv,0,decaps_rej,10,warm,0,0,412502,ok
+csv,0,decaps_rej,11,warm,0,0,412762,ok
+csv,0,decaps_rej,12,warm,0,0,412502,ok
+csv,0,decaps_rej,13,warm,0,0,412762,ok
+csv,0,decaps_rej,14,warm,0,0,412502,ok
+csv,0,decaps_rej,15,warm,0,0,412762,ok
+csv,0,decaps_rej,16,warm,0,0,412502,ok
+csv,0,decaps_rej,17,warm,0,0,412762,ok
+csv,0,decaps_rej,18,warm,0,0,412502,ok
+csv,0,decaps_rej,19,warm,0,0,412762,ok
+csv,0,decaps_rej,20,warm,0,0,412502,ok
+csv,0,decaps_rej,21,warm,0,0,412762,ok
+csv,0,decaps_rej,22,warm,0,0,412502,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=412502,med=412762,max=412777,med_us=6449
+
+--- Nordic/Oberon ocrypto ML-KEM-512 Summary (warm medians) ---
+  keygen     op=371214 (5.80 ms) | prep=0 | range=274 | cold0=338
+  encaps     op=373930 (5.84 ms) | prep=3169 | range=247 | cold0=326
+  decaps     op=412507 (6.44 ms) | prep=0 | range=286 | cold0=362
+  decaps_rej op=412762 (6.44 ms) | prep=0 | range=275 | cold0=84
+  decaps_rej - decaps median delta: 255 cycles
+
+--- Nordic/Oberon ocrypto ML-KEM-768 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,599071,ok
+csv,0,keygen,1,cold,0,0,598884,ok
+csv,0,keygen,2,cold,0,0,598618,ok
+csv,0,keygen,3,warm,0,0,598903,ok
+csv,0,keygen,4,warm,0,0,598641,ok
+csv,0,keygen,5,warm,0,0,598915,ok
+csv,0,keygen,6,warm,0,0,598641,ok
+csv,0,keygen,7,warm,0,0,598915,ok
+csv,0,keygen,8,warm,0,0,598641,ok
+csv,0,keygen,9,warm,0,0,598915,ok
+csv,0,keygen,10,warm,0,0,598641,ok
+csv,0,keygen,11,warm,0,0,598915,ok
+csv,0,keygen,12,warm,0,0,598641,ok
+csv,0,keygen,13,warm,0,0,598915,ok
+csv,0,keygen,14,warm,0,0,598641,ok
+csv,0,keygen,15,warm,0,0,598915,ok
+csv,0,keygen,16,warm,0,0,598641,ok
+csv,0,keygen,17,warm,0,0,598915,ok
+csv,0,keygen,18,warm,0,0,598641,ok
+csv,0,keygen,19,warm,0,0,598915,ok
+csv,0,keygen,20,warm,0,0,598641,ok
+csv,0,keygen,21,warm,0,0,598915,ok
+csv,0,keygen,22,warm,0,0,598641,ok
+sum,0,keygen,warm_runs=20,fails=0,min=598641,med=598903,max=598915,med_us=9357
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,4714,625091,ok
+csv,0,encaps,1,cold,0,4685,625034,ok
+csv,0,encaps,2,cold,0,4681,624789,ok
+csv,0,encaps,3,warm,0,4690,625035,ok
+csv,0,encaps,4,warm,0,4681,624798,ok
+csv,0,encaps,5,warm,0,4690,625048,ok
+csv,0,encaps,6,warm,0,4681,624798,ok
+csv,0,encaps,7,warm,0,4690,625048,ok
+csv,0,encaps,8,warm,0,4681,624798,ok
+csv,0,encaps,9,warm,0,4690,625048,ok
+csv,0,encaps,10,warm,0,4681,624798,ok
+csv,0,encaps,11,warm,0,4690,625048,ok
+csv,0,encaps,12,warm,0,4681,624798,ok
+csv,0,encaps,13,warm,0,4690,625048,ok
+csv,0,encaps,14,warm,0,4681,624798,ok
+csv,0,encaps,15,warm,0,4690,625048,ok
+csv,0,encaps,16,warm,0,4681,624798,ok
+csv,0,encaps,17,warm,0,4690,625048,ok
+csv,0,encaps,18,warm,0,4681,624798,ok
+csv,0,encaps,19,warm,0,4690,625048,ok
+csv,0,encaps,20,warm,0,4681,624798,ok
+csv,0,encaps,21,warm,0,4690,625048,ok
+csv,0,encaps,22,warm,0,4681,624798,ok
+sum,0,encaps,warm_runs=20,fails=0,min=624798,med=625035,max=625048,med_us=9766
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,675852,ok
+csv,0,decaps,1,cold,0,0,675760,ok
+csv,0,decaps,2,cold,0,0,675570,ok
+csv,0,decaps,3,warm,0,0,675774,ok
+csv,0,decaps,4,warm,0,0,675559,ok
+csv,0,decaps,5,warm,0,0,675773,ok
+csv,0,decaps,6,warm,0,0,675559,ok
+csv,0,decaps,7,warm,0,0,675773,ok
+csv,0,decaps,8,warm,0,0,675559,ok
+csv,0,decaps,9,warm,0,0,675773,ok
+csv,0,decaps,10,warm,0,0,675559,ok
+csv,0,decaps,11,warm,0,0,675774,ok
+csv,0,decaps,12,warm,0,0,675562,ok
+csv,0,decaps,13,warm,0,0,675774,ok
+csv,0,decaps,14,warm,0,0,675559,ok
+csv,0,decaps,15,warm,0,0,675773,ok
+csv,0,decaps,16,warm,0,0,675559,ok
+csv,0,decaps,17,warm,0,0,675773,ok
+csv,0,decaps,18,warm,0,0,675559,ok
+csv,0,decaps,19,warm,0,0,675773,ok
+csv,0,decaps,20,warm,0,0,675559,ok
+csv,0,decaps,21,warm,0,0,675774,ok
+csv,0,decaps,22,warm,0,0,675562,ok
+sum,0,decaps,warm_runs=20,fails=0,min=675559,med=675773,max=675774,med_us=10558
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,675838,ok
+csv,0,decaps_rej,1,cold,0,0,675763,ok
+csv,0,decaps_rej,2,cold,0,0,675582,ok
+csv,0,decaps_rej,3,warm,0,0,675776,ok
+csv,0,decaps_rej,4,warm,0,0,675575,ok
+csv,0,decaps_rej,5,warm,0,0,675775,ok
+csv,0,decaps_rej,6,warm,0,0,675575,ok
+csv,0,decaps_rej,7,warm,0,0,675775,ok
+csv,0,decaps_rej,8,warm,0,0,675575,ok
+csv,0,decaps_rej,9,warm,0,0,675775,ok
+csv,0,decaps_rej,10,warm,0,0,675575,ok
+csv,0,decaps_rej,11,warm,0,0,675776,ok
+csv,0,decaps_rej,12,warm,0,0,675578,ok
+csv,0,decaps_rej,13,warm,0,0,675775,ok
+csv,0,decaps_rej,14,warm,0,0,675575,ok
+csv,0,decaps_rej,15,warm,0,0,675775,ok
+csv,0,decaps_rej,16,warm,0,0,675575,ok
+csv,0,decaps_rej,17,warm,0,0,675775,ok
+csv,0,decaps_rej,18,warm,0,0,675575,ok
+csv,0,decaps_rej,19,warm,0,0,675775,ok
+csv,0,decaps_rej,20,warm,0,0,675575,ok
+csv,0,decaps_rej,21,warm,0,0,675776,ok
+csv,0,decaps_rej,22,warm,0,0,675578,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=675575,med=675775,max=675776,med_us=10558
+
+--- Nordic/Oberon ocrypto ML-KEM-768 Summary (warm medians) ---
+  keygen     op=598903 (9.35 ms) | prep=0 | range=274 | cold0=168
+  encaps     op=625035 (9.76 ms) | prep=4690 | range=250 | cold0=56
+  decaps     op=675773 (10.55 ms) | prep=0 | range=215 | cold0=79
+  decaps_rej op=675775 (10.55 ms) | prep=0 | range=201 | cold0=63
+  decaps_rej - decaps median delta: 2 cycles
+
+--- Nordic/Oberon ocrypto ML-KEM-1024 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,963043,ok
+csv,0,keygen,1,cold,0,0,963015,ok
+csv,0,keygen,2,cold,0,0,963017,ok
+csv,0,keygen,3,warm,0,0,962777,ok
+csv,0,keygen,4,warm,0,0,963016,ok
+csv,0,keygen,5,warm,0,0,963016,ok
+csv,0,keygen,6,warm,0,0,962784,ok
+csv,0,keygen,7,warm,0,0,963016,ok
+csv,0,keygen,8,warm,0,0,963016,ok
+csv,0,keygen,9,warm,0,0,962784,ok
+csv,0,keygen,10,warm,0,0,963016,ok
+csv,0,keygen,11,warm,0,0,963016,ok
+csv,0,keygen,12,warm,0,0,962784,ok
+csv,0,keygen,13,warm,0,0,963016,ok
+csv,0,keygen,14,warm,0,0,963016,ok
+csv,0,keygen,15,warm,0,0,962784,ok
+csv,0,keygen,16,warm,0,0,963016,ok
+csv,0,keygen,17,warm,0,0,963016,ok
+csv,0,keygen,18,warm,0,0,962784,ok
+csv,0,keygen,19,warm,0,0,963016,ok
+csv,0,keygen,20,warm,0,0,963016,ok
+csv,0,keygen,21,warm,0,0,962784,ok
+csv,0,keygen,22,warm,0,0,963022,ok
+sum,0,keygen,warm_runs=20,fails=0,min=962777,med=963016,max=963022,med_us=15047
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,encaps,0,cold,0,6217,989371,ok
+csv,0,encaps,1,cold,0,6190,989330,ok
+csv,0,encaps,2,cold,0,6190,989362,ok
+csv,0,encaps,3,warm,0,6190,989361,ok
+csv,0,encaps,4,warm,0,6190,989361,ok
+csv,0,encaps,5,warm,0,6156,989029,ok
+csv,0,encaps,6,warm,0,6190,989357,ok
+csv,0,encaps,7,warm,0,6190,989362,ok
+csv,0,encaps,8,warm,0,6190,989362,ok
+csv,0,encaps,9,warm,0,6190,989361,ok
+csv,0,encaps,10,warm,0,6156,989022,ok
+csv,0,encaps,11,warm,0,6190,989357,ok
+csv,0,encaps,12,warm,0,6190,989362,ok
+csv,0,encaps,13,warm,0,6190,989362,ok
+csv,0,encaps,14,warm,0,6190,989361,ok
+csv,0,encaps,15,warm,0,6190,989361,ok
+csv,0,encaps,16,warm,0,6156,989031,ok
+csv,0,encaps,17,warm,0,6190,989357,ok
+csv,0,encaps,18,warm,0,6190,989362,ok
+csv,0,encaps,19,warm,0,6190,989362,ok
+csv,0,encaps,20,warm,0,6190,989361,ok
+csv,0,encaps,21,warm,0,6156,989473,ok
+csv,0,encaps,22,warm,0,6155,989036,ok
+sum,0,encaps,warm_runs=20,fails=0,min=989022,med=989361,max=989473,med_us=15458
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps,0,cold,0,0,1054580,ok
+csv,0,decaps,1,cold,0,0,1054536,ok
+csv,0,decaps,2,cold,0,0,1054537,ok
+csv,0,decaps,3,warm,0,0,1054537,ok
+csv,0,decaps,4,warm,0,0,1054537,ok
+csv,0,decaps,5,warm,0,0,1054537,ok
+csv,0,decaps,6,warm,0,0,1054537,ok
+csv,0,decaps,7,warm,0,0,1054537,ok
+csv,0,decaps,8,warm,0,0,1054537,ok
+csv,0,decaps,9,warm,0,0,1054537,ok
+csv,0,decaps,10,warm,0,0,1054537,ok
+csv,0,decaps,11,warm,0,0,1054537,ok
+csv,0,decaps,12,warm,0,0,1054537,ok
+csv,0,decaps,13,warm,0,0,1054537,ok
+csv,0,decaps,14,warm,0,0,1054537,ok
+csv,0,decaps,15,warm,0,0,1054537,ok
+csv,0,decaps,16,warm,0,0,1054536,ok
+csv,0,decaps,17,warm,0,0,1054536,ok
+csv,0,decaps,18,warm,0,0,1054536,ok
+csv,0,decaps,19,warm,0,0,1054536,ok
+csv,0,decaps,20,warm,0,0,1054536,ok
+csv,0,decaps,21,warm,0,0,1054537,ok
+csv,0,decaps,22,warm,0,0,1054537,ok
+sum,0,decaps,warm_runs=20,fails=0,min=1054536,med=1054537,max=1054537,med_us=16477
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,decaps_rej,0,cold,0,0,1054559,ok
+csv,0,decaps_rej,1,cold,0,0,1054525,ok
+csv,0,decaps_rej,2,cold,0,0,1054525,ok
+csv,0,decaps_rej,3,warm,0,0,1054525,ok
+csv,0,decaps_rej,4,warm,0,0,1054525,ok
+csv,0,decaps_rej,5,warm,0,0,1054525,ok
+csv,0,decaps_rej,6,warm,0,0,1054525,ok
+csv,0,decaps_rej,7,warm,0,0,1054524,ok
+csv,0,decaps_rej,8,warm,0,0,1054525,ok
+csv,0,decaps_rej,9,warm,0,0,1054525,ok
+csv,0,decaps_rej,10,warm,0,0,1054524,ok
+csv,0,decaps_rej,11,warm,0,0,1054525,ok
+csv,0,decaps_rej,12,warm,0,0,1054525,ok
+csv,0,decaps_rej,13,warm,0,0,1054525,ok
+csv,0,decaps_rej,14,warm,0,0,1054525,ok
+csv,0,decaps_rej,15,warm,0,0,1054525,ok
+csv,0,decaps_rej,16,warm,0,0,1054525,ok
+csv,0,decaps_rej,17,warm,0,0,1054525,ok
+csv,0,decaps_rej,18,warm,0,0,1054525,ok
+csv,0,decaps_rej,19,warm,0,0,1054524,ok
+csv,0,decaps_rej,20,warm,0,0,1054525,ok
+csv,0,decaps_rej,21,warm,0,0,1054525,ok
+csv,0,decaps_rej,22,warm,0,0,1054525,ok
+sum,0,decaps_rej,warm_runs=20,fails=0,min=1054524,med=1054525,max=1054525,med_us=16476
+
+--- Nordic/Oberon ocrypto ML-KEM-1024 Summary (warm medians) ---
+  keygen     op=963016 (15.04 ms) | prep=0 | range=245 | cold0=27
+  encaps     op=989361 (15.45 ms) | prep=6190 | range=451 | cold0=10
+  decaps     op=1054537 (16.47 ms) | prep=0 | range=1 | cold0=43
+  decaps_rej op=1054525 (16.47 ms) | prep=0 | range=1 | cold0=34
+  decaps_rej - decaps median delta: -12 cycles
+
+--- Oberon PSA Crypto 1.4 API Summary (64-byte seed keypair, warm n=20) ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+  PSA ML-KEM-512  | export_pk=298293 (4.66 ms) | encaps=382301 (5.97 ms) | decaps=786752 (12.29 ms) | rej_delta=5
+  PSA ML-KEM-768  | export_pk=489312 (7.64 ms) | encaps=634847 (9.91 ms) | decaps=1276763 (19.94 ms) | rej_delta=90
+  PSA ML-KEM-1024 | export_pk=819354 (12.80 ms) | encaps=999233 (15.61 ms) | decaps=2021069 (31.57 ms) | rej_delta=73
+
+================================================================
+  FIPS 204 ML-DSA-44 / ML-DSA-65 / ML-DSA-87 Benchmarks
+================================================================
+
+=== [nRF7002-DK ML-DSA 1/4] wolfSSL 5.9.4 ML-DSA-44/65/87 Tests ===
+  [PASS] wolfSSL ML-DSA-44 param_sizes (pk=1312, sk=2560, sig=2420)
+  [PASS] wolfSSL ML-DSA-44 kat_keygen (tc_id=1)
+  [PASS] wolfSSL ML-DSA-44 sign_verify (tc_id=1, fixed msg=0x00..0x1F)
+  [PASS] wolfSSL ML-DSA-44 verify_bad rejection (sig[0] ^= 0x01)
+wolfSSL 5.9.4 ML-DSA-44 test summary: ALL PASSED (0 failures)
+  [PASS] wolfSSL ML-DSA-65 param_sizes (pk=1952, sk=4032, sig=3309)
+  [PASS] wolfSSL ML-DSA-65 kat_keygen (tc_id=26)
+  [PASS] wolfSSL ML-DSA-65 sign_verify (tc_id=26, fixed msg=0x00..0x1F)
+  [PASS] wolfSSL ML-DSA-65 verify_bad rejection (sig[0] ^= 0x01)
+wolfSSL 5.9.4 ML-DSA-65 test summary: ALL PASSED (0 failures)
+  [PASS] wolfSSL ML-DSA-87 param_sizes (pk=2592, sk=4896, sig=4627)
+  [PASS] wolfSSL ML-DSA-87 kat_keygen (tc_id=51)
+  [PASS] wolfSSL ML-DSA-87 sign_verify (tc_id=51, fixed msg=0x00..0x1F)
+  [PASS] wolfSSL ML-DSA-87 verify_bad rejection (sig[0] ^= 0x01)
+wolfSSL 5.9.4 ML-DSA-87 test summary: ALL PASSED (0 failures)
+
+=== [nRF7002-DK ML-DSA 1/4] wolfSSL 5.9.4 ML-DSA-44/65/87 Cycle Benchmarks ===
+
+[wolfSSL 5.9.4 ML-DSA-44] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,8649,0,2167186,ok
+csv,0,keygen,1,cold,8646,0,2167288,ok
+csv,0,keygen,2,cold,8645,0,2167288,ok
+csv,0,keygen,3,warm,8645,0,2167288,ok
+csv,0,keygen,4,warm,8646,0,2167292,ok
+csv,0,keygen,5,warm,8646,0,2167292,ok
+csv,0,keygen,6,warm,8646,0,2167292,ok
+csv,0,keygen,7,warm,8646,0,2167292,ok
+csv,0,keygen,8,warm,8646,0,2167292,ok
+csv,0,keygen,9,warm,8646,0,2167292,ok
+csv,0,keygen,10,warm,8646,0,2167292,ok
+csv,0,keygen,11,warm,8646,0,2167292,ok
+csv,0,keygen,12,warm,8646,0,2167292,ok
+csv,0,keygen,13,warm,8646,0,2167292,ok
+csv,0,keygen,14,warm,8646,0,2167292,ok
+csv,0,keygen,15,warm,8646,0,2167292,ok
+csv,0,keygen,16,warm,8646,0,2167292,ok
+csv,0,keygen,17,warm,8646,0,2167292,ok
+csv,0,keygen,18,warm,8646,0,2167292,ok
+csv,0,keygen,19,warm,8646,0,2167292,ok
+csv,0,keygen,20,warm,8646,0,2167292,ok
+csv,0,keygen,21,warm,8646,0,2167292,ok
+csv,0,keygen,22,warm,8646,0,2167292,ok
+sum,0,keygen,warm_runs=20,fails=0,min=2167288,med=2167292,max=2167292,med_us=33863
+csv,0,sign,0,cold,8645,26792,2790449,ok
+csv,0,sign,1,cold,8645,27033,2790456,ok
+csv,0,sign,2,cold,8644,27033,2790460,ok
+csv,0,sign,3,warm,8644,27033,2790460,ok
+csv,0,sign,4,warm,8646,27033,2790460,ok
+csv,0,sign,5,warm,8646,27033,2790460,ok
+csv,0,sign,6,warm,8646,27033,2790460,ok
+csv,0,sign,7,warm,8646,27033,2790460,ok
+csv,0,sign,8,warm,8646,27033,2790460,ok
+csv,0,sign,9,warm,8646,27033,2790460,ok
+csv,0,sign,10,warm,8646,27033,2790460,ok
+csv,0,sign,11,warm,8646,27033,2790460,ok
+csv,0,sign,12,warm,8646,27033,2790460,ok
+csv,0,sign,13,warm,8646,27033,2790460,ok
+csv,0,sign,14,warm,8646,27033,2790460,ok
+csv,0,sign,15,warm,8646,27033,2790460,ok
+csv,0,sign,16,warm,8646,27033,2790460,ok
+csv,0,sign,17,warm,8646,27033,2790460,ok
+csv,0,sign,18,warm,8646,27033,2790460,ok
+csv,0,sign,19,warm,8646,27033,2790460,ok
+csv,0,sign,20,warm,8646,27033,2790460,ok
+csv,0,sign,21,warm,8646,27033,2790460,ok
+csv,0,sign,22,warm,8646,27033,2790460,ok
+sum,0,sign,warm_runs=20,fails=0,min=2790460,med=2790460,max=2790460,med_us=43600
+csv,0,verify,0,cold,8645,1866,2138847,ok
+csv,0,verify,1,cold,8645,1862,2138680,ok
+csv,0,verify,2,cold,8644,1862,2138682,ok
+csv,0,verify,3,warm,8644,1862,2138682,ok
+csv,0,verify,4,warm,8646,1862,2138683,ok
+csv,0,verify,5,warm,8646,1862,2138683,ok
+csv,0,verify,6,warm,8646,1862,2138683,ok
+csv,0,verify,7,warm,8646,1862,2138683,ok
+csv,0,verify,8,warm,8646,1862,2138683,ok
+csv,0,verify,9,warm,8646,1862,2138683,ok
+csv,0,verify,10,warm,8646,1862,2138683,ok
+csv,0,verify,11,warm,8646,1862,2138683,ok
+csv,0,verify,12,warm,8646,1862,2138683,ok
+csv,0,verify,13,warm,8646,1862,2138683,ok
+csv,0,verify,14,warm,8646,1862,2138683,ok
+csv,0,verify,15,warm,8646,1862,2138683,ok
+csv,0,verify,16,warm,8646,1862,2138683,ok
+csv,0,verify,17,warm,8646,1862,2138683,ok
+csv,0,verify,18,warm,8646,1862,2138683,ok
+csv,0,verify,19,warm,8646,1862,2138683,ok
+csv,0,verify,20,warm,8646,1862,2138683,ok
+csv,0,verify,21,warm,8646,1862,2138683,ok
+csv,0,verify,22,warm,8646,1862,2138683,ok
+sum,0,verify,warm_runs=20,fails=0,min=2138682,med=2138683,max=2138683,med_us=33416
+csv,0,verify_bad,0,cold,8647,1812,2138716,ok
+csv,0,verify_bad,1,cold,8645,1862,2138636,ok
+csv,0,verify_bad,2,cold,8644,1862,2138640,ok
+csv,0,verify_bad,3,warm,8644,1862,2138640,ok
+csv,0,verify_bad,4,warm,8646,1862,2138641,ok
+csv,0,verify_bad,5,warm,8646,1862,2138641,ok
+csv,0,verify_bad,6,warm,8646,1862,2138641,ok
+csv,0,verify_bad,7,warm,8646,1862,2138641,ok
+csv,0,verify_bad,8,warm,8646,1862,2138641,ok
+csv,0,verify_bad,9,warm,8646,1862,2138641,ok
+csv,0,verify_bad,10,warm,8646,1862,2138641,ok
+csv,0,verify_bad,11,warm,8646,1862,2138641,ok
+csv,0,verify_bad,12,warm,8646,1862,2138641,ok
+csv,0,verify_bad,13,warm,8646,1862,2138641,ok
+csv,0,verify_bad,14,warm,8646,1862,2138641,ok
+csv,0,verify_bad,15,warm,8646,1862,2138641,ok
+csv,0,verify_bad,16,warm,8646,1862,2138641,ok
+csv,0,verify_bad,17,warm,8646,1862,2138641,ok
+csv,0,verify_bad,18,warm,8646,1862,2138641,ok
+csv,0,verify_bad,19,warm,8646,1862,2138641,ok
+csv,0,verify_bad,20,warm,8646,1862,2138641,ok
+csv,0,verify_bad,21,warm,8646,1862,2138641,ok
+csv,0,verify_bad,22,warm,8646,1862,2138641,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=2138640,med=2138641,max=2138641,med_us=33416
+round 0 fails=0
+
+--- wolfSSL 5.9.4 ML-DSA-44 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=2167292 (33.86 ms) | prep=0 | prep+op=2167292 | range=4 | cold0=-106 | init=8646
+  sign       op=2790460 (43.60 ms) | prep=27033 | prep+op=2817493 | range=0 | cold0=-11 | init=8646
+  verify     op=2138683 (33.41 ms) | prep=1862 | prep+op=2140545 | range=1 | cold0=164 | init=8646
+  verify_bad op=2138641 (33.41 ms) | prep=1862 | prep+op=2140503 | range=1 | cold0=75 | init=8646
+  sign/keygen ratio: 1.28x
+  verify_bad - verify median delta: -42 cycles
+
+[wolfSSL 5.9.4 ML-DSA-65] round 0, KAT tc_id=26, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,8643,0,3749539,ok
+csv,0,keygen,1,cold,8645,0,3749647,ok
+csv,0,keygen,2,cold,8644,0,3749646,ok
+csv,0,keygen,3,warm,8644,0,3749646,ok
+csv,0,keygen,4,warm,8645,0,3749650,ok
+csv,0,keygen,5,warm,8645,0,3749650,ok
+csv,0,keygen,6,warm,8645,0,3749650,ok
+csv,0,keygen,7,warm,8645,0,3749650,ok
+csv,0,keygen,8,warm,8645,0,3749650,ok
+csv,0,keygen,9,warm,8645,0,3749650,ok
+csv,0,keygen,10,warm,8645,0,3749650,ok
+csv,0,keygen,11,warm,8645,0,3749650,ok
+csv,0,keygen,12,warm,8645,0,3749650,ok
+csv,0,keygen,13,warm,8645,0,3749650,ok
+csv,0,keygen,14,warm,8645,0,3749650,ok
+csv,0,keygen,15,warm,8645,0,3749650,ok
+csv,0,keygen,16,warm,8645,0,3749650,ok
+csv,0,keygen,17,warm,8645,0,3749650,ok
+csv,0,keygen,18,warm,8645,0,3749650,ok
+csv,0,keygen,19,warm,8645,0,3749650,ok
+csv,0,keygen,20,warm,8645,0,3749650,ok
+csv,0,keygen,21,warm,8645,0,3749650,ok
+csv,0,keygen,22,warm,8645,0,3749650,ok
+sum,0,keygen,warm_runs=20,fails=0,min=3749646,med=3749650,max=3749650,med_us=58588
+csv,0,sign,0,cold,8644,20375,9519438,ok
+csv,0,sign,1,cold,8644,20809,9519443,ok
+csv,0,sign,2,cold,8643,20809,9519442,ok
+csv,0,sign,3,warm,8643,20809,9519442,ok
+csv,0,sign,4,warm,8645,20809,9519442,ok
+csv,0,sign,5,warm,8645,20809,9519442,ok
+csv,0,sign,6,warm,8645,20809,9519442,ok
+csv,0,sign,7,warm,8645,20809,9519442,ok
+csv,0,sign,8,warm,8645,20809,9519442,ok
+csv,0,sign,9,warm,8645,20809,9519442,ok
+csv,0,sign,10,warm,8645,20809,9519442,ok
+csv,0,sign,11,warm,8645,20809,9519442,ok
+csv,0,sign,12,warm,8645,20809,9519442,ok
+csv,0,sign,13,warm,8645,20809,9519442,ok
+csv,0,sign,14,warm,8645,20809,9519442,ok
+csv,0,sign,15,warm,8645,20809,9519442,ok
+csv,0,sign,16,warm,8645,20809,9519442,ok
+csv,0,sign,17,warm,8645,20809,9519442,ok
+csv,0,sign,18,warm,8645,20809,9519442,ok
+csv,0,sign,19,warm,8645,20809,9519442,ok
+csv,0,sign,20,warm,8645,20809,9519442,ok
+csv,0,sign,21,warm,8645,20809,9519442,ok
+csv,0,sign,22,warm,8645,20809,9519442,ok
+sum,0,sign,warm_runs=20,fails=0,min=9519442,med=9519442,max=9519442,med_us=148741
+csv,0,verify,0,cold,8644,2684,3639313,ok
+csv,0,verify,1,cold,8644,2681,3639187,ok
+csv,0,verify,2,cold,8643,2681,3639191,ok
+csv,0,verify,3,warm,8643,2681,3639191,ok
+csv,0,verify,4,warm,8645,2681,3639192,ok
+csv,0,verify,5,warm,8645,2681,3639192,ok
+csv,0,verify,6,warm,8645,2681,3639192,ok
+csv,0,verify,7,warm,8645,2681,3639192,ok
+csv,0,verify,8,warm,8645,2681,3639192,ok
+csv,0,verify,9,warm,8645,2681,3639192,ok
+csv,0,verify,10,warm,8645,2681,3639192,ok
+csv,0,verify,11,warm,8645,2681,3639192,ok
+csv,0,verify,12,warm,8645,2681,3639192,ok
+csv,0,verify,13,warm,8645,2681,3639192,ok
+csv,0,verify,14,warm,8645,2681,3639192,ok
+csv,0,verify,15,warm,8645,2681,3639192,ok
+csv,0,verify,16,warm,8645,2681,3639192,ok
+csv,0,verify,17,warm,8645,2681,3639192,ok
+csv,0,verify,18,warm,8645,2681,3639192,ok
+csv,0,verify,19,warm,8645,2681,3639192,ok
+csv,0,verify,20,warm,8645,2681,3639192,ok
+csv,0,verify,21,warm,8645,2681,3639192,ok
+csv,0,verify,22,warm,8645,2681,3639192,ok
+sum,0,verify,warm_runs=20,fails=0,min=3639191,med=3639192,max=3639192,med_us=56862
+csv,0,verify_bad,0,cold,8646,2631,3639201,ok
+csv,0,verify_bad,1,cold,8644,2681,3639115,ok
+csv,0,verify_bad,2,cold,8643,2681,3639119,ok
+csv,0,verify_bad,3,warm,8643,2681,3639119,ok
+csv,0,verify_bad,4,warm,8645,2681,3639120,ok
+csv,0,verify_bad,5,warm,8645,2681,3639120,ok
+csv,0,verify_bad,6,warm,8645,2681,3639120,ok
+csv,0,verify_bad,7,warm,8645,2681,3639120,ok
+csv,0,verify_bad,8,warm,8645,2681,3639120,ok
+csv,0,verify_bad,9,warm,8645,2681,3639120,ok
+csv,0,verify_bad,10,warm,8645,2681,3639120,ok
+csv,0,verify_bad,11,warm,8645,2681,3639120,ok
+csv,0,verify_bad,12,warm,8645,2681,3639120,ok
+csv,0,verify_bad,13,warm,8645,2681,3639120,ok
+csv,0,verify_bad,14,warm,8645,2681,3639120,ok
+csv,0,verify_bad,15,warm,8645,2681,3639120,ok
+csv,0,verify_bad,16,warm,8645,2681,3639120,ok
+csv,0,verify_bad,17,warm,8645,2681,3639120,ok
+csv,0,verify_bad,18,warm,8645,2681,3639120,ok
+csv,0,verify_bad,19,warm,8645,2681,3639120,ok
+csv,0,verify_bad,20,warm,8645,2681,3639120,ok
+csv,0,verify_bad,21,warm,8645,2681,3639120,ok
+csv,0,verify_bad,22,warm,8645,2681,3639120,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=3639119,med=3639120,max=3639120,med_us=56861
+round 0 fails=0
+
+--- wolfSSL 5.9.4 ML-DSA-65 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=3749650 (58.58 ms) | prep=0 | prep+op=3749650 | range=4 | cold0=-111 | init=8645
+  sign       op=9519442 (148.74 ms) | prep=20809 | prep+op=9540251 | range=0 | cold0=-4 | init=8645
+  verify     op=3639192 (56.86 ms) | prep=2681 | prep+op=3641873 | range=1 | cold0=121 | init=8645
+  verify_bad op=3639120 (56.86 ms) | prep=2681 | prep+op=3641801 | range=1 | cold0=81 | init=8645
+  sign/keygen ratio: 2.53x
+  verify_bad - verify median delta: -72 cycles
+
+[wolfSSL 5.9.4 ML-DSA-87] round 0, KAT tc_id=51, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,8651,0,6586919,ok
+csv,0,keygen,1,cold,8642,0,6587079,ok
+csv,0,keygen,2,cold,8641,0,6587079,ok
+csv,0,keygen,3,warm,8641,0,6587079,ok
+csv,0,keygen,4,warm,8643,0,6587079,ok
+csv,0,keygen,5,warm,8643,0,6587079,ok
+csv,0,keygen,6,warm,8643,0,6587079,ok
+csv,0,keygen,7,warm,8643,0,6587079,ok
+csv,0,keygen,8,warm,8643,0,6587079,ok
+csv,0,keygen,9,warm,8643,0,6587079,ok
+csv,0,keygen,10,warm,8643,0,6587079,ok
+csv,0,keygen,11,warm,8643,0,6587079,ok
+csv,0,keygen,12,warm,8643,0,6587079,ok
+csv,0,keygen,13,warm,8643,0,6587079,ok
+csv,0,keygen,14,warm,8643,0,6587079,ok
+csv,0,keygen,15,warm,8643,0,6587079,ok
+csv,0,keygen,16,warm,8643,0,6587079,ok
+csv,0,keygen,17,warm,8643,0,6587079,ok
+csv,0,keygen,18,warm,8643,0,6587079,ok
+csv,0,keygen,19,warm,8643,0,6587079,ok
+csv,0,keygen,20,warm,8643,0,6587079,ok
+csv,0,keygen,21,warm,8643,0,6587079,ok
+csv,0,keygen,22,warm,8643,0,6587079,ok
+sum,0,keygen,warm_runs=20,fails=0,min=6587079,med=6587079,max=6587079,med_us=102923
+csv,0,sign,0,cold,8642,50232,11952875,ok
+csv,0,sign,1,cold,8642,50655,11952886,ok
+csv,0,sign,2,cold,8641,50655,11952885,ok
+csv,0,sign,3,warm,8641,50655,11952885,ok
+csv,0,sign,4,warm,8643,50655,11952885,ok
+csv,0,sign,5,warm,8643,50655,11952885,ok
+csv,0,sign,6,warm,8643,50655,11952885,ok
+csv,0,sign,7,warm,8643,50655,11952885,ok
+csv,0,sign,8,warm,8643,50655,11952885,ok
+csv,0,sign,9,warm,8643,50655,11952885,ok
+csv,0,sign,10,warm,8643,50655,11952885,ok
+csv,0,sign,11,warm,8643,50655,11952885,ok
+csv,0,sign,12,warm,8643,50655,11952885,ok
+csv,0,sign,13,warm,8643,50655,11952885,ok
+csv,0,sign,14,warm,8643,50655,11952885,ok
+csv,0,sign,15,warm,8643,50655,11952885,ok
+csv,0,sign,16,warm,8643,50655,11952885,ok
+csv,0,sign,17,warm,8643,50655,11952885,ok
+csv,0,sign,18,warm,8643,50655,11952885,ok
+csv,0,sign,19,warm,8643,50655,11952885,ok
+csv,0,sign,20,warm,8643,50655,11952885,ok
+csv,0,sign,21,warm,8643,50655,11952885,ok
+csv,0,sign,22,warm,8643,50655,11952885,ok
+sum,0,sign,warm_runs=20,fails=0,min=11952885,med=11952885,max=11952885,med_us=186763
+csv,0,verify,0,cold,8642,3496,6444425,ok
+csv,0,verify,1,cold,8642,3498,6444267,ok
+csv,0,verify,2,cold,8641,3498,6444268,ok
+csv,0,verify,3,warm,8641,3498,6444268,ok
+csv,0,verify,4,warm,8643,3498,6444271,ok
+csv,0,verify,5,warm,8643,3498,6444271,ok
+csv,0,verify,6,warm,8643,3498,6444271,ok
+csv,0,verify,7,warm,8643,3498,6444271,ok
+csv,0,verify,8,warm,8643,3498,6444271,ok
+csv,0,verify,9,warm,8643,3498,6444271,ok
+csv,0,verify,10,warm,8643,3498,6444271,ok
+csv,0,verify,11,warm,8643,3498,6444271,ok
+csv,0,verify,12,warm,8643,3498,6444271,ok
+csv,0,verify,13,warm,8643,3498,6444271,ok
+csv,0,verify,14,warm,8643,3498,6444271,ok
+csv,0,verify,15,warm,8643,3498,6444271,ok
+csv,0,verify,16,warm,8643,3498,6444271,ok
+csv,0,verify,17,warm,8643,3498,6444271,ok
+csv,0,verify,18,warm,8643,3498,6444271,ok
+csv,0,verify,19,warm,8643,3498,6444271,ok
+csv,0,verify,20,warm,8643,3498,6444271,ok
+csv,0,verify,21,warm,8643,3498,6444271,ok
+csv,0,verify,22,warm,8643,3498,6444271,ok
+sum,0,verify,warm_runs=20,fails=0,min=6444268,med=6444271,max=6444271,med_us=100691
+csv,0,verify_bad,0,cold,8644,3449,6444203,ok
+csv,0,verify_bad,1,cold,8642,3498,6444167,ok
+csv,0,verify_bad,2,cold,8641,3498,6444168,ok
+csv,0,verify_bad,3,warm,8641,3498,6444168,ok
+csv,0,verify_bad,4,warm,8643,3498,6444171,ok
+csv,0,verify_bad,5,warm,8643,3498,6444171,ok
+csv,0,verify_bad,6,warm,8643,3498,6444171,ok
+csv,0,verify_bad,7,warm,8643,3498,6444171,ok
+csv,0,verify_bad,8,warm,8643,3498,6444171,ok
+csv,0,verify_bad,9,warm,8643,3498,6444171,ok
+csv,0,verify_bad,10,warm,8643,3498,6444171,ok
+csv,0,verify_bad,11,warm,8643,3498,6444171,ok
+csv,0,verify_bad,12,warm,8643,3498,6444171,ok
+csv,0,verify_bad,13,warm,8643,3498,6444171,ok
+csv,0,verify_bad,14,warm,8643,3498,6444171,ok
+csv,0,verify_bad,15,warm,8643,3498,6444171,ok
+csv,0,verify_bad,16,warm,8643,3498,6444171,ok
+csv,0,verify_bad,17,warm,8643,3498,6444171,ok
+csv,0,verify_bad,18,warm,8643,3498,6444171,ok
+csv,0,verify_bad,19,warm,8643,3498,6444171,ok
+csv,0,verify_bad,20,warm,8643,3498,6444171,ok
+csv,0,verify_bad,21,warm,8643,3498,6444171,ok
+csv,0,verify_bad,22,warm,8643,3498,6444171,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=6444168,med=6444171,max=6444171,med_us=100690
+round 0 fails=0
+
+--- wolfSSL 5.9.4 ML-DSA-87 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=6587079 (102.92 ms) | prep=0 | prep+op=6587079 | range=0 | cold0=-160 | init=8643
+  sign       op=11952885 (186.76 ms) | prep=50655 | prep+op=12003540 | range=0 | cold0=-10 | init=8643
+  verify     op=6444271 (100.69 ms) | prep=3498 | prep+op=6447769 | range=3 | cold0=154 | init=8643
+  verify_bad op=6444171 (100.69 ms) | prep=3498 | prep+op=6447669 | range=3 | cold0=32 | init=8643
+  sign/keygen ratio: 1.81x
+  verify_bad - verify median delta: -100 cycles
+
+=== [nRF7002-DK ML-DSA 2/4] OpenSSL 3.5 ML-DSA-44/65/87 Tests ===
+  [PASS] OpenSSL ML-DSA-44 param_sizes (pk=1312, sk=2560, sig=2420)
+  [PASS] OpenSSL ML-DSA-44 kat_keygen (tc_id=1)
+  [PASS] OpenSSL ML-DSA-44 sign_verify (tc_id=1, fixed msg=0x00..0x1F)
+  [PASS] OpenSSL ML-DSA-44 verify_bad rejection (sig[0] ^= 0x01)
+OpenSSL 3.5 ML-DSA-44 test summary: ALL PASSED (0 failures)
+  [PASS] OpenSSL ML-DSA-65 param_sizes (pk=1952, sk=4032, sig=3309)
+  [PASS] OpenSSL ML-DSA-65 kat_keygen (tc_id=26)
+  [PASS] OpenSSL ML-DSA-65 sign_verify (tc_id=26, fixed msg=0x00..0x1F)
+  [PASS] OpenSSL ML-DSA-65 verify_bad rejection (sig[0] ^= 0x01)
+OpenSSL 3.5 ML-DSA-65 test summary: ALL PASSED (0 failures)
+  [PASS] OpenSSL ML-DSA-87 param_sizes (pk=2592, sk=4896, sig=4627)
+  [PASS] OpenSSL ML-DSA-87 kat_keygen (tc_id=51)
+  [PASS] OpenSSL ML-DSA-87 sign_verify (tc_id=51, fixed msg=0x00..0x1F)
+  [PASS] OpenSSL ML-DSA-87 verify_bad rejection (sig[0] ^= 0x01)
+OpenSSL 3.5 ML-DSA-87 test summary: ALL PASSED (0 failures)
+
+=== [nRF7002-DK ML-DSA 2/4] OpenSSL 3.5 ML-DSA-44/65/87 Cycle Benchmarks ===
+
+[OpenSSL 3.5 ML-DSA-44] round 0, KAT tc_id=1, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1511,691,2895986,ok
+csv,0,keygen,1,cold,1482,713,2896066,ok
+csv,0,keygen,2,cold,1488,712,2896068,ok
+csv,0,keygen,3,warm,1488,712,2896068,ok
+csv,0,keygen,4,warm,1482,712,2896052,ok
+csv,0,keygen,5,warm,1482,712,2896052,ok
+csv,0,keygen,6,warm,1482,712,2896052,ok
+csv,0,keygen,7,warm,1482,712,2896052,ok
+csv,0,keygen,8,warm,1482,712,2896052,ok
+csv,0,keygen,9,warm,1482,712,2896052,ok
+csv,0,keygen,10,warm,1482,712,2896052,ok
+csv,0,keygen,11,warm,1482,712,2896052,ok
+csv,0,keygen,12,warm,1482,712,2896052,ok
+csv,0,keygen,13,warm,1482,712,2896052,ok
+csv,0,keygen,14,warm,1482,712,2896052,ok
+csv,0,keygen,15,warm,1482,712,2896052,ok
+csv,0,keygen,16,warm,1482,712,2896052,ok
+csv,0,keygen,17,warm,1482,712,2896052,ok
+csv,0,keygen,18,warm,1482,712,2896052,ok
+csv,0,keygen,19,warm,1482,712,2896052,ok
+csv,0,keygen,20,warm,1482,712,2896052,ok
+csv,0,keygen,21,warm,1482,712,2896052,ok
+csv,0,keygen,22,warm,1482,712,2896052,ok
+sum,0,keygen,warm_runs=20,fails=0,min=2896052,med=2896052,max=2896068,med_us=45250
+csv,0,sign,0,cold,1505,2575363,5280420,ok
+csv,0,sign,1,cold,1515,2575402,5280407,ok
+csv,0,sign,2,cold,1515,2575402,5280408,ok
+csv,0,sign,3,warm,1515,2575402,5280408,ok
+csv,0,sign,4,warm,1509,2575385,5280408,ok
+csv,0,sign,5,warm,1509,2575385,5280408,ok
+csv,0,sign,6,warm,1509,2575385,5280408,ok
+csv,0,sign,7,warm,1509,2575385,5280408,ok
+csv,0,sign,8,warm,1509,2575385,5280408,ok
+csv,0,sign,9,warm,1509,2575385,5280408,ok
+csv,0,sign,10,warm,1509,2575385,5280408,ok
+csv,0,sign,11,warm,1509,2575385,5280406,ok
+csv,0,sign,12,warm,1509,2575385,5280406,ok
+csv,0,sign,13,warm,1509,2575385,5280406,ok
+csv,0,sign,14,warm,1509,2575385,5280406,ok
+csv,0,sign,15,warm,1509,2575385,5280406,ok
+csv,0,sign,16,warm,1509,2575385,5280406,ok
+csv,0,sign,17,warm,1509,2575385,5280406,ok
+csv,0,sign,18,warm,1509,2575385,5280406,ok
+csv,0,sign,19,warm,1509,2575385,5280406,ok
+csv,0,sign,20,warm,1509,2575385,5280406,ok
+csv,0,sign,21,warm,1509,2575385,5280406,ok
+csv,0,sign,22,warm,1509,2575385,5280406,ok
+sum,0,sign,warm_runs=20,fails=0,min=5280406,med=5280406,max=5280408,med_us=82506
+csv,0,verify,0,cold,1521,170873,2808582,ok
+csv,0,verify,1,cold,1506,170727,2808566,ok
+csv,0,verify,2,cold,1507,170731,2808571,ok
+csv,0,verify,3,warm,1507,170731,2808571,ok
+csv,0,verify,4,warm,1507,170729,2808548,ok
+csv,0,verify,5,warm,1507,170729,2808548,ok
+csv,0,verify,6,warm,1507,170729,2808548,ok
+csv,0,verify,7,warm,1507,170729,2808548,ok
+csv,0,verify,8,warm,1507,170729,2808548,ok
+csv,0,verify,9,warm,1507,170729,2808548,ok
+csv,0,verify,10,warm,1507,170729,2808548,ok
+csv,0,verify,11,warm,1507,170729,2808548,ok
+csv,0,verify,12,warm,1507,170729,2808548,ok
+csv,0,verify,13,warm,1507,170729,2808548,ok
+csv,0,verify,14,warm,1507,170729,2808548,ok
+csv,0,verify,15,warm,1507,170729,2808548,ok
+csv,0,verify,16,warm,1507,170729,2808548,ok
+csv,0,verify,17,warm,1507,170729,2808548,ok
+csv,0,verify,18,warm,1507,170729,2808548,ok
+csv,0,verify,19,warm,1507,170729,2808548,ok
+csv,0,verify,20,warm,1507,170729,2808548,ok
+csv,0,verify,21,warm,1507,170729,2808548,ok
+csv,0,verify,22,warm,1507,170729,2808548,ok
+sum,0,verify,warm_runs=20,fails=0,min=2808548,med=2808548,max=2808571,med_us=43883
+csv,0,verify_bad,0,cold,1516,170778,2808547,ok
+csv,0,verify_bad,1,cold,1506,170727,2808531,ok
+csv,0,verify_bad,2,cold,1507,170731,2808536,ok
+csv,0,verify_bad,3,warm,1507,170731,2808536,ok
+csv,0,verify_bad,4,warm,1507,170729,2808513,ok
+csv,0,verify_bad,5,warm,1507,170729,2808513,ok
+csv,0,verify_bad,6,warm,1507,170729,2808513,ok
+csv,0,verify_bad,7,warm,1507,170729,2808513,ok
+csv,0,verify_bad,8,warm,1507,170729,2808513,ok
+csv,0,verify_bad,9,warm,1507,170729,2808513,ok
+csv,0,verify_bad,10,warm,1507,170729,2808513,ok
+csv,0,verify_bad,11,warm,1507,170729,2808513,ok
+csv,0,verify_bad,12,warm,1507,170729,2808513,ok
+csv,0,verify_bad,13,warm,1507,170729,2808513,ok
+csv,0,verify_bad,14,warm,1507,170729,2808513,ok
+csv,0,verify_bad,15,warm,1507,170729,2808513,ok
+csv,0,verify_bad,16,warm,1507,170729,2808513,ok
+csv,0,verify_bad,17,warm,1507,170729,2808513,ok
+csv,0,verify_bad,18,warm,1507,170729,2808513,ok
+csv,0,verify_bad,19,warm,1507,170729,2808513,ok
+csv,0,verify_bad,20,warm,1507,170729,2808513,ok
+csv,0,verify_bad,21,warm,1507,170729,2808513,ok
+csv,0,verify_bad,22,warm,1507,170729,2808513,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=2808513,med=2808513,max=2808536,med_us=43883
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-DSA-44 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=2896052 (45.25 ms) | prep=712 | prep+op=2896764 | range=16 | cold0=-66 | init=1482
+  sign       op=5280406 (82.50 ms) | prep=2575385 | prep+op=7855791 | range=2 | cold0=14 | init=1509
+  verify     op=2808548 (43.88 ms) | prep=170729 | prep+op=2979277 | range=23 | cold0=34 | init=1507
+  verify_bad op=2808513 (43.88 ms) | prep=170729 | prep+op=2979242 | range=23 | cold0=34 | init=1507
+  sign/keygen ratio (op): 1.82x
+  verify_bad - verify median delta: -35 cycles
+
+[OpenSSL 3.5 ML-DSA-65] round 0, KAT tc_id=26, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1580,691,4883989,ok
+csv,0,keygen,1,cold,1532,721,4884023,ok
+csv,0,keygen,2,cold,1537,721,4884023,ok
+csv,0,keygen,3,warm,1537,721,4884023,ok
+csv,0,keygen,4,warm,1537,721,4884001,ok
+csv,0,keygen,5,warm,1537,721,4884001,ok
+csv,0,keygen,6,warm,1537,721,4884001,ok
+csv,0,keygen,7,warm,1537,721,4884001,ok
+csv,0,keygen,8,warm,1537,721,4884001,ok
+csv,0,keygen,9,warm,1537,721,4884001,ok
+csv,0,keygen,10,warm,1537,721,4884001,ok
+csv,0,keygen,11,warm,1537,721,4884001,ok
+csv,0,keygen,12,warm,1537,721,4884001,ok
+csv,0,keygen,13,warm,1537,721,4884001,ok
+csv,0,keygen,14,warm,1537,721,4884001,ok
+csv,0,keygen,15,warm,1537,721,4884001,ok
+csv,0,keygen,16,warm,1537,721,4884001,ok
+csv,0,keygen,17,warm,1537,721,4884001,ok
+csv,0,keygen,18,warm,1537,721,4884001,ok
+csv,0,keygen,19,warm,1537,721,4884001,ok
+csv,0,keygen,20,warm,1537,721,4884001,ok
+csv,0,keygen,21,warm,1537,721,4884001,ok
+csv,0,keygen,22,warm,1537,721,4884001,ok
+sum,0,keygen,warm_runs=20,fails=0,min=4884001,med=4884001,max=4884023,med_us=76312
+csv,0,sign,0,cold,1537,4377483,23976684,ok
+csv,0,sign,1,cold,1532,4377628,23976680,ok
+csv,0,sign,2,cold,1532,4377628,23976679,ok
+csv,0,sign,3,warm,1532,4377628,23976679,ok
+csv,0,sign,4,warm,1532,4377627,23976679,ok
+csv,0,sign,5,warm,1532,4377627,23976679,ok
+csv,0,sign,6,warm,1532,4377627,23976679,ok
+csv,0,sign,7,warm,1532,4377627,23976679,ok
+csv,0,sign,8,warm,1532,4377627,23976679,ok
+csv,0,sign,9,warm,1532,4377627,23976679,ok
+csv,0,sign,10,warm,1532,4377627,23976679,ok
+csv,0,sign,11,warm,1532,4377627,23976679,ok
+csv,0,sign,12,warm,1532,4377627,23976679,ok
+csv,0,sign,13,warm,1532,4377627,23976679,ok
+csv,0,sign,14,warm,1532,4377627,23976679,ok
+csv,0,sign,15,warm,1532,4377627,23976679,ok
+csv,0,sign,16,warm,1532,4377627,23976679,ok
+csv,0,sign,17,warm,1532,4377627,23976679,ok
+csv,0,sign,18,warm,1532,4377627,23976679,ok
+csv,0,sign,19,warm,1532,4377627,23976679,ok
+csv,0,sign,20,warm,1532,4377627,23976679,ok
+csv,0,sign,21,warm,1532,4377627,23976679,ok
+csv,0,sign,22,warm,1532,4377627,23976679,ok
+sum,0,sign,warm_runs=20,fails=0,min=23976679,med=23976679,max=23976679,med_us=374635
+csv,0,verify,0,cold,1543,252597,4588185,ok
+csv,0,verify,1,cold,1516,252498,4588193,ok
+csv,0,verify,2,cold,1517,252501,4588198,ok
+csv,0,verify,3,warm,1517,252501,4588198,ok
+csv,0,verify,4,warm,1517,252493,4588175,ok
+csv,0,verify,5,warm,1517,252493,4588175,ok
+csv,0,verify,6,warm,1517,252493,4588175,ok
+csv,0,verify,7,warm,1517,252493,4588175,ok
+csv,0,verify,8,warm,1517,252493,4588175,ok
+csv,0,verify,9,warm,1517,252493,4588175,ok
+csv,0,verify,10,warm,1517,252493,4588175,ok
+csv,0,verify,11,warm,1517,252493,4588175,ok
+csv,0,verify,12,warm,1517,252493,4588175,ok
+csv,0,verify,13,warm,1517,252493,4588175,ok
+csv,0,verify,14,warm,1517,252493,4588175,ok
+csv,0,verify,15,warm,1517,252493,4588175,ok
+csv,0,verify,16,warm,1517,252493,4588175,ok
+csv,0,verify,17,warm,1517,252493,4588175,ok
+csv,0,verify,18,warm,1517,252493,4588175,ok
+csv,0,verify,19,warm,1517,252493,4588175,ok
+csv,0,verify,20,warm,1517,252493,4588175,ok
+csv,0,verify,21,warm,1517,252493,4588175,ok
+csv,0,verify,22,warm,1517,252493,4588175,ok
+sum,0,verify,warm_runs=20,fails=0,min=4588175,med=4588175,max=4588198,med_us=71690
+csv,0,verify_bad,0,cold,1533,252528,4588117,ok
+csv,0,verify_bad,1,cold,1516,252497,4588134,ok
+csv,0,verify_bad,2,cold,1517,252501,4588139,ok
+csv,0,verify_bad,3,warm,1517,252501,4588139,ok
+csv,0,verify_bad,4,warm,1517,252493,4588116,ok
+csv,0,verify_bad,5,warm,1517,252493,4588116,ok
+csv,0,verify_bad,6,warm,1517,252493,4588116,ok
+csv,0,verify_bad,7,warm,1517,252493,4588116,ok
+csv,0,verify_bad,8,warm,1517,252493,4588116,ok
+csv,0,verify_bad,9,warm,1517,252493,4588116,ok
+csv,0,verify_bad,10,warm,1517,252493,4588116,ok
+csv,0,verify_bad,11,warm,1517,252493,4588116,ok
+csv,0,verify_bad,12,warm,1517,252493,4588116,ok
+csv,0,verify_bad,13,warm,1517,252493,4588116,ok
+csv,0,verify_bad,14,warm,1517,252493,4588116,ok
+csv,0,verify_bad,15,warm,1517,252493,4588116,ok
+csv,0,verify_bad,16,warm,1517,252493,4588116,ok
+csv,0,verify_bad,17,warm,1517,252493,4588116,ok
+csv,0,verify_bad,18,warm,1517,252493,4588116,ok
+csv,0,verify_bad,19,warm,1517,252493,4588116,ok
+csv,0,verify_bad,20,warm,1517,252493,4588116,ok
+csv,0,verify_bad,21,warm,1517,252493,4588116,ok
+csv,0,verify_bad,22,warm,1517,252493,4588116,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=4588116,med=4588116,max=4588139,med_us=71689
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-DSA-65 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=4884001 (76.31 ms) | prep=721 | prep+op=4884722 | range=22 | cold0=-12 | init=1537
+  sign       op=23976679 (374.63 ms) | prep=4377627 | prep+op=28354306 | range=0 | cold0=5 | init=1532
+  verify     op=4588175 (71.69 ms) | prep=252493 | prep+op=4840668 | range=23 | cold0=10 | init=1517
+  verify_bad op=4588116 (71.68 ms) | prep=252493 | prep+op=4840609 | range=23 | cold0=1 | init=1517
+  sign/keygen ratio (op): 4.90x
+  verify_bad - verify median delta: -59 cycles
+
+[OpenSSL 3.5 ML-DSA-87] round 0, KAT tc_id=51, counter 64 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,1577,701,8035109,ok
+csv,0,keygen,1,cold,1556,721,8035148,ok
+csv,0,keygen,2,cold,1556,721,8035149,ok
+csv,0,keygen,3,warm,1556,721,8035149,ok
+csv,0,keygen,4,warm,1556,721,8035149,ok
+csv,0,keygen,5,warm,1556,721,8035149,ok
+csv,0,keygen,6,warm,1556,721,8035149,ok
+csv,0,keygen,7,warm,1556,721,8035149,ok
+csv,0,keygen,8,warm,1556,721,8035149,ok
+csv,0,keygen,9,warm,1556,721,8035149,ok
+csv,0,keygen,10,warm,1556,721,8035149,ok
+csv,0,keygen,11,warm,1556,721,8035149,ok
+csv,0,keygen,12,warm,1556,721,8035149,ok
+csv,0,keygen,13,warm,1556,721,8035149,ok
+csv,0,keygen,14,warm,1556,721,8035149,ok
+csv,0,keygen,15,warm,1556,721,8035149,ok
+csv,0,keygen,16,warm,1556,721,8035149,ok
+csv,0,keygen,17,warm,1556,721,8035149,ok
+csv,0,keygen,18,warm,1556,721,8035149,ok
+csv,0,keygen,19,warm,1556,721,8035149,ok
+csv,0,keygen,20,warm,1556,721,8035149,ok
+csv,0,keygen,21,warm,1556,721,8035149,ok
+csv,0,keygen,22,warm,1556,721,8035149,ok
+sum,0,keygen,warm_runs=20,fails=0,min=8035149,med=8035149,max=8035149,med_us=125549
+csv,0,sign,0,cold,1566,7487472,26496770,ok
+csv,0,sign,1,cold,1542,7487609,26496766,ok
+csv,0,sign,2,cold,1542,7487608,26496767,ok
+csv,0,sign,3,warm,1542,7487608,26496767,ok
+csv,0,sign,4,warm,1541,7487608,26496767,ok
+csv,0,sign,5,warm,1541,7487608,26496767,ok
+csv,0,sign,6,warm,1541,7487608,26496767,ok
+csv,0,sign,7,warm,1541,7487608,26496767,ok
+csv,0,sign,8,warm,1541,7487608,26496767,ok
+csv,0,sign,9,warm,1541,7487608,26496767,ok
+csv,0,sign,10,warm,1541,7487608,26496767,ok
+csv,0,sign,11,warm,1541,7487608,26496767,ok
+csv,0,sign,12,warm,1541,7487608,26496767,ok
+csv,0,sign,13,warm,1541,7487608,26496767,ok
+csv,0,sign,14,warm,1541,7487608,26496767,ok
+csv,0,sign,15,warm,1541,7487608,26496767,ok
+csv,0,sign,16,warm,1541,7487608,26496767,ok
+csv,0,sign,17,warm,1541,7487608,26496767,ok
+csv,0,sign,18,warm,1541,7487608,26496767,ok
+csv,0,sign,19,warm,1541,7487608,26496767,ok
+csv,0,sign,20,warm,1541,7487608,26496767,ok
+csv,0,sign,21,warm,1541,7487608,26496767,ok
+csv,0,sign,22,warm,1541,7487608,26496767,ok
+sum,0,sign,warm_runs=20,fails=0,min=26496767,med=26496767,max=26496767,med_us=414011
+csv,0,verify,0,cold,1552,334748,8023015,ok
+csv,0,verify,1,cold,1528,334718,8022987,ok
+csv,0,verify,2,cold,1528,334712,8022985,ok
+csv,0,verify,3,warm,1528,334712,8022985,ok
+csv,0,verify,4,warm,1528,334712,8022986,ok
+csv,0,verify,5,warm,1528,334712,8022986,ok
+csv,0,verify,6,warm,1528,334712,8022986,ok
+csv,0,verify,7,warm,1528,334712,8022986,ok
+csv,0,verify,8,warm,1528,334712,8022986,ok
+csv,0,verify,9,warm,1528,334712,8022986,ok
+csv,0,verify,10,warm,1528,334712,8022986,ok
+csv,0,verify,11,warm,1528,334712,8022986,ok
+csv,0,verify,12,warm,1528,334712,8022986,ok
+csv,0,verify,13,warm,1528,334712,8022986,ok
+csv,0,verify,14,warm,1528,334712,8022986,ok
+csv,0,verify,15,warm,1528,334712,8022986,ok
+csv,0,verify,16,warm,1528,334712,8022986,ok
+csv,0,verify,17,warm,1528,334712,8022986,ok
+csv,0,verify,18,warm,1528,334712,8022986,ok
+csv,0,verify,19,warm,1528,334712,8022986,ok
+csv,0,verify,20,warm,1528,334712,8022986,ok
+csv,0,verify,21,warm,1528,334712,8022986,ok
+csv,0,verify,22,warm,1528,334712,8022986,ok
+sum,0,verify,warm_runs=20,fails=0,min=8022985,med=8022986,max=8022986,med_us=125359
+csv,0,verify_bad,0,cold,1539,334731,8022899,ok
+csv,0,verify_bad,1,cold,1528,334711,8022880,ok
+csv,0,verify_bad,2,cold,1528,334712,8022879,ok
+csv,0,verify_bad,3,warm,1528,334712,8022879,ok
+csv,0,verify_bad,4,warm,1528,334712,8022880,ok
+csv,0,verify_bad,5,warm,1528,334712,8022880,ok
+csv,0,verify_bad,6,warm,1528,334712,8022880,ok
+csv,0,verify_bad,7,warm,1528,334712,8022880,ok
+csv,0,verify_bad,8,warm,1528,334712,8022880,ok
+csv,0,verify_bad,9,warm,1528,334712,8022880,ok
+csv,0,verify_bad,10,warm,1528,334712,8022880,ok
+csv,0,verify_bad,11,warm,1528,334712,8022880,ok
+csv,0,verify_bad,12,warm,1528,334712,8022880,ok
+csv,0,verify_bad,13,warm,1528,334712,8022880,ok
+csv,0,verify_bad,14,warm,1528,334712,8022880,ok
+csv,0,verify_bad,15,warm,1528,334712,8022880,ok
+csv,0,verify_bad,16,warm,1528,334712,8022880,ok
+csv,0,verify_bad,17,warm,1528,334712,8022880,ok
+csv,0,verify_bad,18,warm,1528,334712,8022880,ok
+csv,0,verify_bad,19,warm,1528,334712,8022880,ok
+csv,0,verify_bad,20,warm,1528,334712,8022880,ok
+csv,0,verify_bad,21,warm,1528,334712,8022880,ok
+csv,0,verify_bad,22,warm,1528,334712,8022880,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=8022879,med=8022880,max=8022880,med_us=125357
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-DSA-87 Summary (clock=64 MHz, warm n=20) ---
+  keygen     op=8035149 (125.54 ms) | prep=721 | prep+op=8035870 | range=0 | cold0=-40 | init=1556
+  sign       op=26496767 (414.01 ms) | prep=7487608 | prep+op=33984375 | range=0 | cold0=3 | init=1541
+  verify     op=8022986 (125.35 ms) | prep=334712 | prep+op=8357698 | range=1 | cold0=29 | init=1528
+  verify_bad op=8022880 (125.35 ms) | prep=334712 | prep+op=8357592 | range=1 | cold0=19 | init=1528
+  sign/keygen ratio (op): 3.29x
+  verify_bad - verify median delta: -106 cycles
+
+=== [nRF7002-DK ML-DSA 3/4] mldsa-native ML-DSA-44/65/87 Tests ===
+  [PASS] mldsa-native ML-DSA-44 param_sizes (pk=1312, sk=2560, sig=2420)
+  [PASS] mldsa-native ML-DSA-44 kat_keygen (tc_id=1)
+  [PASS] mldsa-native ML-DSA-44 sign_verify (tc_id=1, fixed msg=0x00..0x1F)
+  [PASS] mldsa-native ML-DSA-44 verify_bad rejection (sig[0] ^= 0x01)
+mldsa-native ML-DSA-44 test summary: ALL PASSED (0 failures)
+  [PASS] mldsa-native ML-DSA-65 param_sizes (pk=1952, sk=4032, sig=3309)
+  [PASS] mldsa-native ML-DSA-65 kat_keygen (tc_id=26)
+  [PASS] mldsa-native ML-DSA-65 sign_verify (tc_id=26, fixed msg=0x00..0x1F)
+  [PASS] mldsa-native ML-DSA-65 verify_bad rejection (sig[0] ^= 0x01)
+mldsa-native ML-DSA-65 test summary: ALL PASSED (0 failures)
+  [PASS] mldsa-native ML-DSA-87 param_sizes (pk=2592, sk=4896, sig=4627)
+  [PASS] mldsa-native ML-DSA-87 kat_keygen (tc_id=51)
+  [PASS] mldsa-native ML-DSA-87 sign_verify (tc_id=51, fixed msg=0x00..0x1F)
+  [PASS] mldsa-native ML-DSA-87 verify_bad rejection (sig[0] ^= 0x01)
+mldsa-native ML-DSA-87 test summary: ALL PASSED (0 failures)
+
+=== [nRF7002-DK ML-DSA 3/4] mldsa-native ML-DSA-44/65/87 Cycle Benchmarks ===
+
+--- pq-code-package/mldsa-native ML-DSA-44 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,2383092,ok
+csv,0,keygen,1,cold,0,0,2383241,ok
+csv,0,keygen,2,cold,0,0,2383241,ok
+csv,0,keygen,3,warm,0,0,2383241,ok
+csv,0,keygen,4,warm,0,0,2383240,ok
+csv,0,keygen,5,warm,0,0,2383240,ok
+csv,0,keygen,6,warm,0,0,2383240,ok
+csv,0,keygen,7,warm,0,0,2383240,ok
+csv,0,keygen,8,warm,0,0,2383240,ok
+csv,0,keygen,9,warm,0,0,2383240,ok
+csv,0,keygen,10,warm,0,0,2383240,ok
+csv,0,keygen,11,warm,0,0,2383240,ok
+csv,0,keygen,12,warm,0,0,2383240,ok
+csv,0,keygen,13,warm,0,0,2383240,ok
+csv,0,keygen,14,warm,0,0,2383240,ok
+csv,0,keygen,15,warm,0,0,2383240,ok
+csv,0,keygen,16,warm,0,0,2383240,ok
+csv,0,keygen,17,warm,0,0,2383240,ok
+csv,0,keygen,18,warm,0,0,2383240,ok
+csv,0,keygen,19,warm,0,0,2383240,ok
+csv,0,keygen,20,warm,0,0,2383240,ok
+csv,0,keygen,21,warm,0,0,2383240,ok
+csv,0,keygen,22,warm,0,0,2383240,ok
+sum,0,keygen,warm_runs=20,fails=0,min=2383240,med=2383240,max=2383241,med_us=37238
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,3432996,ok
+csv,0,sign,1,cold,0,0,3433038,ok
+csv,0,sign,2,cold,0,0,3433038,ok
+csv,0,sign,3,warm,0,0,3433038,ok
+csv,0,sign,4,warm,0,0,3433037,ok
+csv,0,sign,5,warm,0,0,3433037,ok
+csv,0,sign,6,warm,0,0,3433037,ok
+csv,0,sign,7,warm,0,0,3433037,ok
+csv,0,sign,8,warm,0,0,3433037,ok
+csv,0,sign,9,warm,0,0,3433037,ok
+csv,0,sign,10,warm,0,0,3433037,ok
+csv,0,sign,11,warm,0,0,3433037,ok
+csv,0,sign,12,warm,0,0,3433037,ok
+csv,0,sign,13,warm,0,0,3433037,ok
+csv,0,sign,14,warm,0,0,3433037,ok
+csv,0,sign,15,warm,0,0,3433037,ok
+csv,0,sign,16,warm,0,0,3433037,ok
+csv,0,sign,17,warm,0,0,3433037,ok
+csv,0,sign,18,warm,0,0,3433037,ok
+csv,0,sign,19,warm,0,0,3433037,ok
+csv,0,sign,20,warm,0,0,3433037,ok
+csv,0,sign,21,warm,0,0,3433037,ok
+csv,0,sign,22,warm,0,0,3433037,ok
+sum,0,sign,warm_runs=20,fails=0,min=3433037,med=3433037,max=3433038,med_us=53641
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,2438520,ok
+csv,0,verify,1,cold,0,0,2438270,ok
+csv,0,verify,2,cold,0,0,2438270,ok
+csv,0,verify,3,warm,0,0,2438270,ok
+csv,0,verify,4,warm,0,0,2438269,ok
+csv,0,verify,5,warm,0,0,2438269,ok
+csv,0,verify,6,warm,0,0,2438269,ok
+csv,0,verify,7,warm,0,0,2438269,ok
+csv,0,verify,8,warm,0,0,2438269,ok
+csv,0,verify,9,warm,0,0,2438269,ok
+csv,0,verify,10,warm,0,0,2438269,ok
+csv,0,verify,11,warm,0,0,2438269,ok
+csv,0,verify,12,warm,0,0,2438269,ok
+csv,0,verify,13,warm,0,0,2438269,ok
+csv,0,verify,14,warm,0,0,2438269,ok
+csv,0,verify,15,warm,0,0,2438269,ok
+csv,0,verify,16,warm,0,0,2438269,ok
+csv,0,verify,17,warm,0,0,2438269,ok
+csv,0,verify,18,warm,0,0,2438269,ok
+csv,0,verify,19,warm,0,0,2438269,ok
+csv,0,verify,20,warm,0,0,2438269,ok
+csv,0,verify,21,warm,0,0,2438269,ok
+csv,0,verify,22,warm,0,0,2438269,ok
+sum,0,verify,warm_runs=20,fails=0,min=2438269,med=2438269,max=2438270,med_us=38097
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,2438270,ok
+csv,0,verify_bad,1,cold,0,0,2438253,ok
+csv,0,verify_bad,2,cold,0,0,2438253,ok
+csv,0,verify_bad,3,warm,0,0,2438253,ok
+csv,0,verify_bad,4,warm,0,0,2438252,ok
+csv,0,verify_bad,5,warm,0,0,2438252,ok
+csv,0,verify_bad,6,warm,0,0,2438252,ok
+csv,0,verify_bad,7,warm,0,0,2438252,ok
+csv,0,verify_bad,8,warm,0,0,2438252,ok
+csv,0,verify_bad,9,warm,0,0,2438252,ok
+csv,0,verify_bad,10,warm,0,0,2438252,ok
+csv,0,verify_bad,11,warm,0,0,2438252,ok
+csv,0,verify_bad,12,warm,0,0,2438252,ok
+csv,0,verify_bad,13,warm,0,0,2438252,ok
+csv,0,verify_bad,14,warm,0,0,2438252,ok
+csv,0,verify_bad,15,warm,0,0,2438252,ok
+csv,0,verify_bad,16,warm,0,0,2438252,ok
+csv,0,verify_bad,17,warm,0,0,2438252,ok
+csv,0,verify_bad,18,warm,0,0,2438252,ok
+csv,0,verify_bad,19,warm,0,0,2438252,ok
+csv,0,verify_bad,20,warm,0,0,2438252,ok
+csv,0,verify_bad,21,warm,0,0,2438252,ok
+csv,0,verify_bad,22,warm,0,0,2438252,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=2438252,med=2438252,max=2438253,med_us=38097
+
+--- mldsa-native ML-DSA-44 Summary (warm medians) ---
+  keygen     op=2383240 (37.23 ms) | prep=0 | range=1 | cold0=-148
+  sign       op=3433037 (53.64 ms) | prep=0 | range=1 | cold0=-41
+  verify     op=2438269 (38.09 ms) | prep=0 | range=1 | cold0=251
+  verify_bad op=2438252 (38.09 ms) | prep=0 | range=1 | cold0=18
+  verify_bad - verify median delta: -17 cycles
+
+--- pq-code-package/mldsa-native ML-DSA-65 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,4085697,ok
+csv,0,keygen,1,cold,0,0,4085877,ok
+csv,0,keygen,2,cold,0,0,4085877,ok
+csv,0,keygen,3,warm,0,0,4085877,ok
+csv,0,keygen,4,warm,0,0,4085878,ok
+csv,0,keygen,5,warm,0,0,4085878,ok
+csv,0,keygen,6,warm,0,0,4085878,ok
+csv,0,keygen,7,warm,0,0,4085878,ok
+csv,0,keygen,8,warm,0,0,4085878,ok
+csv,0,keygen,9,warm,0,0,4085878,ok
+csv,0,keygen,10,warm,0,0,4085878,ok
+csv,0,keygen,11,warm,0,0,4085878,ok
+csv,0,keygen,12,warm,0,0,4085878,ok
+csv,0,keygen,13,warm,0,0,4085878,ok
+csv,0,keygen,14,warm,0,0,4085878,ok
+csv,0,keygen,15,warm,0,0,4085878,ok
+csv,0,keygen,16,warm,0,0,4085878,ok
+csv,0,keygen,17,warm,0,0,4085878,ok
+csv,0,keygen,18,warm,0,0,4085878,ok
+csv,0,keygen,19,warm,0,0,4085878,ok
+csv,0,keygen,20,warm,0,0,4085878,ok
+csv,0,keygen,21,warm,0,0,4085878,ok
+csv,0,keygen,22,warm,0,0,4085878,ok
+sum,0,keygen,warm_runs=20,fails=0,min=4085877,med=4085878,max=4085878,med_us=63841
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,13723207,ok
+csv,0,sign,1,cold,0,0,13723105,ok
+csv,0,sign,2,cold,0,0,13723105,ok
+csv,0,sign,3,warm,0,0,13723105,ok
+csv,0,sign,4,warm,0,0,13723104,ok
+csv,0,sign,5,warm,0,0,13723104,ok
+csv,0,sign,6,warm,0,0,13723104,ok
+csv,0,sign,7,warm,0,0,13723104,ok
+csv,0,sign,8,warm,0,0,13723104,ok
+csv,0,sign,9,warm,0,0,13723104,ok
+csv,0,sign,10,warm,0,0,13723104,ok
+csv,0,sign,11,warm,0,0,13723104,ok
+csv,0,sign,12,warm,0,0,13723104,ok
+csv,0,sign,13,warm,0,0,13723104,ok
+csv,0,sign,14,warm,0,0,13723104,ok
+csv,0,sign,15,warm,0,0,13723104,ok
+csv,0,sign,16,warm,0,0,13723104,ok
+csv,0,sign,17,warm,0,0,13723104,ok
+csv,0,sign,18,warm,0,0,13723104,ok
+csv,0,sign,19,warm,0,0,13723104,ok
+csv,0,sign,20,warm,0,0,13723104,ok
+csv,0,sign,21,warm,0,0,13723104,ok
+csv,0,sign,22,warm,0,0,13723104,ok
+sum,0,sign,warm_runs=20,fails=0,min=13723104,med=13723104,max=13723105,med_us=214423
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,4035096,ok
+csv,0,verify,1,cold,0,0,4034921,ok
+csv,0,verify,2,cold,0,0,4034921,ok
+csv,0,verify,3,warm,0,0,4034921,ok
+csv,0,verify,4,warm,0,0,4034920,ok
+csv,0,verify,5,warm,0,0,4034920,ok
+csv,0,verify,6,warm,0,0,4034920,ok
+csv,0,verify,7,warm,0,0,4034920,ok
+csv,0,verify,8,warm,0,0,4034920,ok
+csv,0,verify,9,warm,0,0,4034920,ok
+csv,0,verify,10,warm,0,0,4034920,ok
+csv,0,verify,11,warm,0,0,4034920,ok
+csv,0,verify,12,warm,0,0,4034920,ok
+csv,0,verify,13,warm,0,0,4034920,ok
+csv,0,verify,14,warm,0,0,4034920,ok
+csv,0,verify,15,warm,0,0,4034920,ok
+csv,0,verify,16,warm,0,0,4034920,ok
+csv,0,verify,17,warm,0,0,4034920,ok
+csv,0,verify,18,warm,0,0,4034920,ok
+csv,0,verify,19,warm,0,0,4034920,ok
+csv,0,verify,20,warm,0,0,4034920,ok
+csv,0,verify,21,warm,0,0,4034920,ok
+csv,0,verify,22,warm,0,0,4034920,ok
+sum,0,verify,warm_runs=20,fails=0,min=4034920,med=4034920,max=4034921,med_us=63045
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,4034976,ok
+csv,0,verify_bad,1,cold,0,0,4034952,ok
+csv,0,verify_bad,2,cold,0,0,4034952,ok
+csv,0,verify_bad,3,warm,0,0,4034952,ok
+csv,0,verify_bad,4,warm,0,0,4034951,ok
+csv,0,verify_bad,5,warm,0,0,4034951,ok
+csv,0,verify_bad,6,warm,0,0,4034951,ok
+csv,0,verify_bad,7,warm,0,0,4034951,ok
+csv,0,verify_bad,8,warm,0,0,4034951,ok
+csv,0,verify_bad,9,warm,0,0,4034951,ok
+csv,0,verify_bad,10,warm,0,0,4034951,ok
+csv,0,verify_bad,11,warm,0,0,4034951,ok
+csv,0,verify_bad,12,warm,0,0,4034951,ok
+csv,0,verify_bad,13,warm,0,0,4034951,ok
+csv,0,verify_bad,14,warm,0,0,4034951,ok
+csv,0,verify_bad,15,warm,0,0,4034951,ok
+csv,0,verify_bad,16,warm,0,0,4034951,ok
+csv,0,verify_bad,17,warm,0,0,4034951,ok
+csv,0,verify_bad,18,warm,0,0,4034951,ok
+csv,0,verify_bad,19,warm,0,0,4034951,ok
+csv,0,verify_bad,20,warm,0,0,4034951,ok
+csv,0,verify_bad,21,warm,0,0,4034951,ok
+csv,0,verify_bad,22,warm,0,0,4034951,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=4034951,med=4034951,max=4034952,med_us=63046
+
+--- mldsa-native ML-DSA-65 Summary (warm medians) ---
+  keygen     op=4085878 (63.84 ms) | prep=0 | range=1 | cold0=-181
+  sign       op=13723104 (214.42 ms) | prep=0 | range=1 | cold0=103
+  verify     op=4034920 (63.04 ms) | prep=0 | range=1 | cold0=176
+  verify_bad op=4034951 (63.04 ms) | prep=0 | range=1 | cold0=25
+  verify_bad - verify median delta: 31 cycles
+
+--- pq-code-package/mldsa-native ML-DSA-87 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,7061350,ok
+csv,0,keygen,1,cold,0,0,7061591,ok
+csv,0,keygen,2,cold,0,0,7061592,ok
+csv,0,keygen,3,warm,0,0,7061592,ok
+csv,0,keygen,4,warm,0,0,7061593,ok
+csv,0,keygen,5,warm,0,0,7061593,ok
+csv,0,keygen,6,warm,0,0,7061593,ok
+csv,0,keygen,7,warm,0,0,7061593,ok
+csv,0,keygen,8,warm,0,0,7061593,ok
+csv,0,keygen,9,warm,0,0,7061593,ok
+csv,0,keygen,10,warm,0,0,7061593,ok
+csv,0,keygen,11,warm,0,0,7061593,ok
+csv,0,keygen,12,warm,0,0,7061593,ok
+csv,0,keygen,13,warm,0,0,7061593,ok
+csv,0,keygen,14,warm,0,0,7061593,ok
+csv,0,keygen,15,warm,0,0,7061593,ok
+csv,0,keygen,16,warm,0,0,7061593,ok
+csv,0,keygen,17,warm,0,0,7061593,ok
+csv,0,keygen,18,warm,0,0,7061593,ok
+csv,0,keygen,19,warm,0,0,7061593,ok
+csv,0,keygen,20,warm,0,0,7061593,ok
+csv,0,keygen,21,warm,0,0,7061593,ok
+csv,0,keygen,22,warm,0,0,7061593,ok
+sum,0,keygen,warm_runs=20,fails=0,min=7061592,med=7061593,max=7061593,med_us=110337
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,17348112,ok
+csv,0,sign,1,cold,0,0,17347937,ok
+csv,0,sign,2,cold,0,0,17347937,ok
+csv,0,sign,3,warm,0,0,17347937,ok
+csv,0,sign,4,warm,0,0,17347938,ok
+csv,0,sign,5,warm,0,0,17347938,ok
+csv,0,sign,6,warm,0,0,17347938,ok
+csv,0,sign,7,warm,0,0,17347938,ok
+csv,0,sign,8,warm,0,0,17347938,ok
+csv,0,sign,9,warm,0,0,17347938,ok
+csv,0,sign,10,warm,0,0,17347938,ok
+csv,0,sign,11,warm,0,0,17347938,ok
+csv,0,sign,12,warm,0,0,17347938,ok
+csv,0,sign,13,warm,0,0,17347938,ok
+csv,0,sign,14,warm,0,0,17347938,ok
+csv,0,sign,15,warm,0,0,17347938,ok
+csv,0,sign,16,warm,0,0,17347938,ok
+csv,0,sign,17,warm,0,0,17347938,ok
+csv,0,sign,18,warm,0,0,17347938,ok
+csv,0,sign,19,warm,0,0,17347938,ok
+csv,0,sign,20,warm,0,0,17347938,ok
+csv,0,sign,21,warm,0,0,17347938,ok
+csv,0,sign,22,warm,0,0,17347938,ok
+sum,0,sign,warm_runs=20,fails=0,min=17347937,med=17347938,max=17347938,med_us=271061
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,7135367,ok
+csv,0,verify,1,cold,0,0,7135176,ok
+csv,0,verify,2,cold,0,0,7135176,ok
+csv,0,verify,3,warm,0,0,7135176,ok
+csv,0,verify,4,warm,0,0,7135177,ok
+csv,0,verify,5,warm,0,0,7135177,ok
+csv,0,verify,6,warm,0,0,7135177,ok
+csv,0,verify,7,warm,0,0,7135177,ok
+csv,0,verify,8,warm,0,0,7135177,ok
+csv,0,verify,9,warm,0,0,7135177,ok
+csv,0,verify,10,warm,0,0,7135177,ok
+csv,0,verify,11,warm,0,0,7135177,ok
+csv,0,verify,12,warm,0,0,7135177,ok
+csv,0,verify,13,warm,0,0,7135177,ok
+csv,0,verify,14,warm,0,0,7135177,ok
+csv,0,verify,15,warm,0,0,7135177,ok
+csv,0,verify,16,warm,0,0,7135177,ok
+csv,0,verify,17,warm,0,0,7135177,ok
+csv,0,verify,18,warm,0,0,7135177,ok
+csv,0,verify,19,warm,0,0,7135177,ok
+csv,0,verify,20,warm,0,0,7135177,ok
+csv,0,verify,21,warm,0,0,7135177,ok
+csv,0,verify,22,warm,0,0,7135177,ok
+sum,0,verify,warm_runs=20,fails=0,min=7135176,med=7135177,max=7135177,med_us=111487
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,7135241,ok
+csv,0,verify_bad,1,cold,0,0,7135215,ok
+csv,0,verify_bad,2,cold,0,0,7135215,ok
+csv,0,verify_bad,3,warm,0,0,7135215,ok
+csv,0,verify_bad,4,warm,0,0,7135216,ok
+csv,0,verify_bad,5,warm,0,0,7135216,ok
+csv,0,verify_bad,6,warm,0,0,7135216,ok
+csv,0,verify_bad,7,warm,0,0,7135216,ok
+csv,0,verify_bad,8,warm,0,0,7135216,ok
+csv,0,verify_bad,9,warm,0,0,7135216,ok
+csv,0,verify_bad,10,warm,0,0,7135216,ok
+csv,0,verify_bad,11,warm,0,0,7135216,ok
+csv,0,verify_bad,12,warm,0,0,7135216,ok
+csv,0,verify_bad,13,warm,0,0,7135216,ok
+csv,0,verify_bad,14,warm,0,0,7135216,ok
+csv,0,verify_bad,15,warm,0,0,7135216,ok
+csv,0,verify_bad,16,warm,0,0,7135216,ok
+csv,0,verify_bad,17,warm,0,0,7135216,ok
+csv,0,verify_bad,18,warm,0,0,7135216,ok
+csv,0,verify_bad,19,warm,0,0,7135216,ok
+csv,0,verify_bad,20,warm,0,0,7135216,ok
+csv,0,verify_bad,21,warm,0,0,7135216,ok
+csv,0,verify_bad,22,warm,0,0,7135216,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=7135215,med=7135216,max=7135216,med_us=111487
+
+--- mldsa-native ML-DSA-87 Summary (warm medians) ---
+  keygen     op=7061593 (110.33 ms) | prep=0 | range=1 | cold0=-243
+  sign       op=17347938 (271.06 ms) | prep=0 | range=1 | cold0=174
+  verify     op=7135177 (111.48 ms) | prep=0 | range=1 | cold0=190
+  verify_bad op=7135216 (111.48 ms) | prep=0 | range=1 | cold0=25
+  verify_bad - verify median delta: 39 cycles
+
+=== [nRF7002-DK ML-DSA 4/4] Nordic/Oberon PSA Crypto ML-DSA-44/65/87 Tests ===
+  [PASS] Oberon ML-DSA-44 param_sizes (pk=1312, sk=2560, sig=2420)
+  [PASS] Oberon ML-DSA-44 kat_keygen (tc_id=1)
+  [PASS] Oberon ML-DSA-44 sign_verify (tc_id=1, fixed msg=0x00..0x1F)
+  [PASS] Oberon ML-DSA-44 verify_bad rejection (sig[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-DSA-44 (import seed -> export pk == KAT -> sign/verify/verify_bad)
+  [PASS] Oberon ML-DSA-65 param_sizes (pk=1952, sk=4032, sig=3309)
+  [PASS] Oberon ML-DSA-65 kat_keygen (tc_id=26)
+  [PASS] Oberon ML-DSA-65 sign_verify (tc_id=26, fixed msg=0x00..0x1F)
+  [PASS] Oberon ML-DSA-65 verify_bad rejection (sig[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-DSA-65 (import seed -> export pk == KAT -> sign/verify/verify_bad)
+  [PASS] Oberon ML-DSA-87 param_sizes (pk=2592, sk=4896, sig=4627)
+  [PASS] Oberon ML-DSA-87 kat_keygen (tc_id=51)
+  [PASS] Oberon ML-DSA-87 sign_verify (tc_id=51, fixed msg=0x00..0x1F)
+  [PASS] Oberon ML-DSA-87 verify_bad rejection (sig[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-DSA-87 (import seed -> export pk == KAT -> sign/verify/verify_bad)
+
+=== [nRF7002-DK ML-DSA 4/4] Nordic/Oberon PSA Crypto ML-DSA-44/65/87 Cycle Benchmarks ===
+
+--- Nordic/Oberon ocrypto ML-DSA-44 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,1465554,ok
+csv,0,keygen,1,cold,0,0,1465569,ok
+csv,0,keygen,2,cold,0,0,1465564,ok
+csv,0,keygen,3,warm,0,0,1465564,ok
+csv,0,keygen,4,warm,0,0,1465564,ok
+csv,0,keygen,5,warm,0,0,1465564,ok
+csv,0,keygen,6,warm,0,0,1465564,ok
+csv,0,keygen,7,warm,0,0,1465564,ok
+csv,0,keygen,8,warm,0,0,1465564,ok
+csv,0,keygen,9,warm,0,0,1465564,ok
+csv,0,keygen,10,warm,0,0,1465564,ok
+csv,0,keygen,11,warm,0,0,1465564,ok
+csv,0,keygen,12,warm,0,0,1465564,ok
+csv,0,keygen,13,warm,0,0,1465564,ok
+csv,0,keygen,14,warm,0,0,1465564,ok
+csv,0,keygen,15,warm,0,0,1465564,ok
+csv,0,keygen,16,warm,0,0,1465564,ok
+csv,0,keygen,17,warm,0,0,1465564,ok
+csv,0,keygen,18,warm,0,0,1465564,ok
+csv,0,keygen,19,warm,0,0,1465564,ok
+csv,0,keygen,20,warm,0,0,1465564,ok
+csv,0,keygen,21,warm,0,0,1465564,ok
+csv,0,keygen,22,warm,0,0,1465564,ok
+sum,0,keygen,warm_runs=20,fails=0,min=1465564,med=1465564,max=1465564,med_us=22899
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,2209091,ok
+csv,0,sign,1,cold,0,0,2209068,ok
+csv,0,sign,2,cold,0,0,2209080,ok
+csv,0,sign,3,warm,0,0,2209080,ok
+csv,0,sign,4,warm,0,0,2209080,ok
+csv,0,sign,5,warm,0,0,2209080,ok
+csv,0,sign,6,warm,0,0,2209080,ok
+csv,0,sign,7,warm,0,0,2209080,ok
+csv,0,sign,8,warm,0,0,2209080,ok
+csv,0,sign,9,warm,0,0,2209080,ok
+csv,0,sign,10,warm,0,0,2209080,ok
+csv,0,sign,11,warm,0,0,2209080,ok
+csv,0,sign,12,warm,0,0,2209080,ok
+csv,0,sign,13,warm,0,0,2209080,ok
+csv,0,sign,14,warm,0,0,2209080,ok
+csv,0,sign,15,warm,0,0,2209080,ok
+csv,0,sign,16,warm,0,0,2209080,ok
+csv,0,sign,17,warm,0,0,2209080,ok
+csv,0,sign,18,warm,0,0,2209080,ok
+csv,0,sign,19,warm,0,0,2209080,ok
+csv,0,sign,20,warm,0,0,2209080,ok
+csv,0,sign,21,warm,0,0,2209080,ok
+csv,0,sign,22,warm,0,0,2209080,ok
+sum,0,sign,warm_runs=20,fails=0,min=2209080,med=2209080,max=2209080,med_us=34516
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,1457451,ok
+csv,0,verify,1,cold,0,0,1457131,ok
+csv,0,verify,2,cold,0,0,1457134,ok
+csv,0,verify,3,warm,0,0,1457134,ok
+csv,0,verify,4,warm,0,0,1457136,ok
+csv,0,verify,5,warm,0,0,1457136,ok
+csv,0,verify,6,warm,0,0,1457136,ok
+csv,0,verify,7,warm,0,0,1457136,ok
+csv,0,verify,8,warm,0,0,1457136,ok
+csv,0,verify,9,warm,0,0,1457136,ok
+csv,0,verify,10,warm,0,0,1457136,ok
+csv,0,verify,11,warm,0,0,1457136,ok
+csv,0,verify,12,warm,0,0,1457136,ok
+csv,0,verify,13,warm,0,0,1457136,ok
+csv,0,verify,14,warm,0,0,1457136,ok
+csv,0,verify,15,warm,0,0,1457136,ok
+csv,0,verify,16,warm,0,0,1457136,ok
+csv,0,verify,17,warm,0,0,1457136,ok
+csv,0,verify,18,warm,0,0,1457136,ok
+csv,0,verify,19,warm,0,0,1457136,ok
+csv,0,verify,20,warm,0,0,1457136,ok
+csv,0,verify,21,warm,0,0,1457136,ok
+csv,0,verify,22,warm,0,0,1457136,ok
+sum,0,verify,warm_runs=20,fails=0,min=1457134,med=1457136,max=1457136,med_us=22767
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,1457190,ok
+csv,0,verify_bad,1,cold,0,0,1457117,ok
+csv,0,verify_bad,2,cold,0,0,1457121,ok
+csv,0,verify_bad,3,warm,0,0,1457121,ok
+csv,0,verify_bad,4,warm,0,0,1457123,ok
+csv,0,verify_bad,5,warm,0,0,1457123,ok
+csv,0,verify_bad,6,warm,0,0,1457123,ok
+csv,0,verify_bad,7,warm,0,0,1457123,ok
+csv,0,verify_bad,8,warm,0,0,1457123,ok
+csv,0,verify_bad,9,warm,0,0,1457123,ok
+csv,0,verify_bad,10,warm,0,0,1457123,ok
+csv,0,verify_bad,11,warm,0,0,1457123,ok
+csv,0,verify_bad,12,warm,0,0,1457123,ok
+csv,0,verify_bad,13,warm,0,0,1457123,ok
+csv,0,verify_bad,14,warm,0,0,1457123,ok
+csv,0,verify_bad,15,warm,0,0,1457123,ok
+csv,0,verify_bad,16,warm,0,0,1457123,ok
+csv,0,verify_bad,17,warm,0,0,1457123,ok
+csv,0,verify_bad,18,warm,0,0,1457123,ok
+csv,0,verify_bad,19,warm,0,0,1457123,ok
+csv,0,verify_bad,20,warm,0,0,1457123,ok
+csv,0,verify_bad,21,warm,0,0,1457123,ok
+csv,0,verify_bad,22,warm,0,0,1457123,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=1457121,med=1457123,max=1457123,med_us=22767
+
+--- Nordic/Oberon ocrypto ML-DSA-44 Summary (warm medians) ---
+  keygen     op=1465564 (22.89 ms) | prep=0 | range=0 | cold0=-10
+  sign       op=2209080 (34.51 ms) | prep=0 | range=0 | cold0=11
+  verify     op=1457136 (22.76 ms) | prep=0 | range=2 | cold0=315
+  verify_bad op=1457123 (22.76 ms) | prep=0 | range=2 | cold0=67
+  verify_bad - verify median delta: -13 cycles
+
+--- Nordic/Oberon ocrypto ML-DSA-65 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,2572900,ok
+csv,0,keygen,1,cold,0,0,2573161,ok
+csv,0,keygen,2,cold,0,0,2573148,ok
+csv,0,keygen,3,warm,0,0,2573148,ok
+csv,0,keygen,4,warm,0,0,2573148,ok
+csv,0,keygen,5,warm,0,0,2573148,ok
+csv,0,keygen,6,warm,0,0,2573148,ok
+csv,0,keygen,7,warm,0,0,2573148,ok
+csv,0,keygen,8,warm,0,0,2573148,ok
+csv,0,keygen,9,warm,0,0,2573148,ok
+csv,0,keygen,10,warm,0,0,2573148,ok
+csv,0,keygen,11,warm,0,0,2573148,ok
+csv,0,keygen,12,warm,0,0,2573148,ok
+csv,0,keygen,13,warm,0,0,2573148,ok
+csv,0,keygen,14,warm,0,0,2573148,ok
+csv,0,keygen,15,warm,0,0,2573148,ok
+csv,0,keygen,16,warm,0,0,2573148,ok
+csv,0,keygen,17,warm,0,0,2573148,ok
+csv,0,keygen,18,warm,0,0,2573148,ok
+csv,0,keygen,19,warm,0,0,2573148,ok
+csv,0,keygen,20,warm,0,0,2573148,ok
+csv,0,keygen,21,warm,0,0,2573148,ok
+csv,0,keygen,22,warm,0,0,2573148,ok
+sum,0,keygen,warm_runs=20,fails=0,min=2573148,med=2573148,max=2573148,med_us=40205
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,18564854,ok
+csv,0,sign,1,cold,0,0,18564807,ok
+csv,0,sign,2,cold,0,0,18564815,ok
+csv,0,sign,3,warm,0,0,18564815,ok
+csv,0,sign,4,warm,0,0,18564815,ok
+csv,0,sign,5,warm,0,0,18564815,ok
+csv,0,sign,6,warm,0,0,18564815,ok
+csv,0,sign,7,warm,0,0,18564815,ok
+csv,0,sign,8,warm,0,0,18564815,ok
+csv,0,sign,9,warm,0,0,18564815,ok
+csv,0,sign,10,warm,0,0,18564815,ok
+csv,0,sign,11,warm,0,0,18564815,ok
+csv,0,sign,12,warm,0,0,18564815,ok
+csv,0,sign,13,warm,0,0,18564815,ok
+csv,0,sign,14,warm,0,0,18564815,ok
+csv,0,sign,15,warm,0,0,18564815,ok
+csv,0,sign,16,warm,0,0,18564815,ok
+csv,0,sign,17,warm,0,0,18564815,ok
+csv,0,sign,18,warm,0,0,18564815,ok
+csv,0,sign,19,warm,0,0,18564815,ok
+csv,0,sign,20,warm,0,0,18564815,ok
+csv,0,sign,21,warm,0,0,18564815,ok
+csv,0,sign,22,warm,0,0,18564815,ok
+sum,0,sign,warm_runs=20,fails=0,min=18564815,med=18564815,max=18564815,med_us=290075
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,2477178,ok
+csv,0,verify,1,cold,0,0,2476794,ok
+csv,0,verify,2,cold,0,0,2476794,ok
+csv,0,verify,3,warm,0,0,2476794,ok
+csv,0,verify,4,warm,0,0,2476796,ok
+csv,0,verify,5,warm,0,0,2476796,ok
+csv,0,verify,6,warm,0,0,2476796,ok
+csv,0,verify,7,warm,0,0,2476796,ok
+csv,0,verify,8,warm,0,0,2476796,ok
+csv,0,verify,9,warm,0,0,2476796,ok
+csv,0,verify,10,warm,0,0,2476796,ok
+csv,0,verify,11,warm,0,0,2476802,ok
+csv,0,verify,12,warm,0,0,2476802,ok
+csv,0,verify,13,warm,0,0,2476802,ok
+csv,0,verify,14,warm,0,0,2476802,ok
+csv,0,verify,15,warm,0,0,2476802,ok
+csv,0,verify,16,warm,0,0,2476802,ok
+csv,0,verify,17,warm,0,0,2476802,ok
+csv,0,verify,18,warm,0,0,2476802,ok
+csv,0,verify,19,warm,0,0,2476802,ok
+csv,0,verify,20,warm,0,0,2476802,ok
+csv,0,verify,21,warm,0,0,2476802,ok
+csv,0,verify,22,warm,0,0,2476802,ok
+sum,0,verify,warm_runs=20,fails=0,min=2476794,med=2476802,max=2476802,med_us=38700
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,2476915,ok
+csv,0,verify_bad,1,cold,0,0,2476854,ok
+csv,0,verify_bad,2,cold,0,0,2476853,ok
+csv,0,verify_bad,3,warm,0,0,2476853,ok
+csv,0,verify_bad,4,warm,0,0,2476855,ok
+csv,0,verify_bad,5,warm,0,0,2476855,ok
+csv,0,verify_bad,6,warm,0,0,2476855,ok
+csv,0,verify_bad,7,warm,0,0,2476855,ok
+csv,0,verify_bad,8,warm,0,0,2476855,ok
+csv,0,verify_bad,9,warm,0,0,2476855,ok
+csv,0,verify_bad,10,warm,0,0,2476855,ok
+csv,0,verify_bad,11,warm,0,0,2476861,ok
+csv,0,verify_bad,12,warm,0,0,2476861,ok
+csv,0,verify_bad,13,warm,0,0,2476861,ok
+csv,0,verify_bad,14,warm,0,0,2476861,ok
+csv,0,verify_bad,15,warm,0,0,2476861,ok
+csv,0,verify_bad,16,warm,0,0,2476861,ok
+csv,0,verify_bad,17,warm,0,0,2476861,ok
+csv,0,verify_bad,18,warm,0,0,2476861,ok
+csv,0,verify_bad,19,warm,0,0,2476861,ok
+csv,0,verify_bad,20,warm,0,0,2476861,ok
+csv,0,verify_bad,21,warm,0,0,2476861,ok
+csv,0,verify_bad,22,warm,0,0,2476861,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=2476853,med=2476861,max=2476861,med_us=38700
+
+--- Nordic/Oberon ocrypto ML-DSA-65 Summary (warm medians) ---
+  keygen     op=2573148 (40.20 ms) | prep=0 | range=0 | cold0=-248
+  sign       op=18564815 (290.07 ms) | prep=0 | range=0 | cold0=39
+  verify     op=2476802 (38.70 ms) | prep=0 | range=8 | cold0=376
+  verify_bad op=2476861 (38.70 ms) | prep=0 | range=8 | cold0=54
+  verify_bad - verify median delta: 59 cycles
+
+--- Nordic/Oberon ocrypto ML-DSA-87 Cycle Benchmark ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,4353216,ok
+csv,0,keygen,1,cold,0,0,4353317,ok
+csv,0,keygen,2,cold,0,0,4353304,ok
+csv,0,keygen,3,warm,0,0,4353304,ok
+csv,0,keygen,4,warm,0,0,4353304,ok
+csv,0,keygen,5,warm,0,0,4353304,ok
+csv,0,keygen,6,warm,0,0,4353304,ok
+csv,0,keygen,7,warm,0,0,4353304,ok
+csv,0,keygen,8,warm,0,0,4353304,ok
+csv,0,keygen,9,warm,0,0,4353304,ok
+csv,0,keygen,10,warm,0,0,4353304,ok
+csv,0,keygen,11,warm,0,0,4353304,ok
+csv,0,keygen,12,warm,0,0,4353304,ok
+csv,0,keygen,13,warm,0,0,4353304,ok
+csv,0,keygen,14,warm,0,0,4353304,ok
+csv,0,keygen,15,warm,0,0,4353304,ok
+csv,0,keygen,16,warm,0,0,4353304,ok
+csv,0,keygen,17,warm,0,0,4353304,ok
+csv,0,keygen,18,warm,0,0,4353304,ok
+csv,0,keygen,19,warm,0,0,4353304,ok
+csv,0,keygen,20,warm,0,0,4353304,ok
+csv,0,keygen,21,warm,0,0,4353304,ok
+csv,0,keygen,22,warm,0,0,4353304,ok
+sum,0,keygen,warm_runs=20,fails=0,min=4353304,med=4353304,max=4353304,med_us=68020
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,20531265,ok
+csv,0,sign,1,cold,0,0,20531131,ok
+csv,0,sign,2,cold,0,0,20531131,ok
+csv,0,sign,3,warm,0,0,20531131,ok
+csv,0,sign,4,warm,0,0,20531131,ok
+csv,0,sign,5,warm,0,0,20531131,ok
+csv,0,sign,6,warm,0,0,20531131,ok
+csv,0,sign,7,warm,0,0,20531131,ok
+csv,0,sign,8,warm,0,0,20531131,ok
+csv,0,sign,9,warm,0,0,20531131,ok
+csv,0,sign,10,warm,0,0,20531131,ok
+csv,0,sign,11,warm,0,0,20531131,ok
+csv,0,sign,12,warm,0,0,20531131,ok
+csv,0,sign,13,warm,0,0,20531131,ok
+csv,0,sign,14,warm,0,0,20531131,ok
+csv,0,sign,15,warm,0,0,20531131,ok
+csv,0,sign,16,warm,0,0,20531131,ok
+csv,0,sign,17,warm,0,0,20531131,ok
+csv,0,sign,18,warm,0,0,20531131,ok
+csv,0,sign,19,warm,0,0,20531131,ok
+csv,0,sign,20,warm,0,0,20531131,ok
+csv,0,sign,21,warm,0,0,20531131,ok
+csv,0,sign,22,warm,0,0,20531131,ok
+sum,0,sign,warm_runs=20,fails=0,min=20531131,med=20531131,max=20531131,med_us=320798
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,4286952,ok
+csv,0,verify,1,cold,0,0,4286580,ok
+csv,0,verify,2,cold,0,0,4286586,ok
+csv,0,verify,3,warm,0,0,4286580,ok
+csv,0,verify,4,warm,0,0,4286591,ok
+csv,0,verify,5,warm,0,0,4286591,ok
+csv,0,verify,6,warm,0,0,4286591,ok
+csv,0,verify,7,warm,0,0,4286591,ok
+csv,0,verify,8,warm,0,0,4286591,ok
+csv,0,verify,9,warm,0,0,4286591,ok
+csv,0,verify,10,warm,0,0,4286591,ok
+csv,0,verify,11,warm,0,0,4286591,ok
+csv,0,verify,12,warm,0,0,4286591,ok
+csv,0,verify,13,warm,0,0,4286591,ok
+csv,0,verify,14,warm,0,0,4286591,ok
+csv,0,verify,15,warm,0,0,4286591,ok
+csv,0,verify,16,warm,0,0,4286591,ok
+csv,0,verify,17,warm,0,0,4286591,ok
+csv,0,verify,18,warm,0,0,4286591,ok
+csv,0,verify,19,warm,0,0,4286591,ok
+csv,0,verify,20,warm,0,0,4286591,ok
+csv,0,verify,21,warm,0,0,4286591,ok
+csv,0,verify,22,warm,0,0,4286591,ok
+sum,0,verify,warm_runs=20,fails=0,min=4286580,med=4286591,max=4286591,med_us=66977
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,4286707,ok
+csv,0,verify_bad,1,cold,0,0,4286610,ok
+csv,0,verify_bad,2,cold,0,0,4286610,ok
+csv,0,verify_bad,3,warm,0,0,4286610,ok
+csv,0,verify_bad,4,warm,0,0,4286615,ok
+csv,0,verify_bad,5,warm,0,0,4286615,ok
+csv,0,verify_bad,6,warm,0,0,4286615,ok
+csv,0,verify_bad,7,warm,0,0,4286615,ok
+csv,0,verify_bad,8,warm,0,0,4286615,ok
+csv,0,verify_bad,9,warm,0,0,4286615,ok
+csv,0,verify_bad,10,warm,0,0,4286615,ok
+csv,0,verify_bad,11,warm,0,0,4286615,ok
+csv,0,verify_bad,12,warm,0,0,4286615,ok
+csv,0,verify_bad,13,warm,0,0,4286615,ok
+csv,0,verify_bad,14,warm,0,0,4286615,ok
+csv,0,verify_bad,15,warm,0,0,4286615,ok
+csv,0,verify_bad,16,warm,0,0,4286615,ok
+csv,0,verify_bad,17,warm,0,0,4286615,ok
+csv,0,verify_bad,18,warm,0,0,4286615,ok
+csv,0,verify_bad,19,warm,0,0,4286615,ok
+csv,0,verify_bad,20,warm,0,0,4286615,ok
+csv,0,verify_bad,21,warm,0,0,4286615,ok
+csv,0,verify_bad,22,warm,0,0,4286615,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=4286610,med=4286615,max=4286615,med_us=66978
+
+--- Nordic/Oberon ocrypto ML-DSA-87 Summary (warm medians) ---
+  keygen     op=4353304 (68.02 ms) | prep=0 | range=0 | cold0=-88
+  sign       op=20531131 (320.79 ms) | prep=0 | range=0 | cold0=134
+  verify     op=4286591 (66.97 ms) | prep=0 | range=11 | cold0=361
+  verify_bad op=4286615 (66.97 ms) | prep=0 | range=5 | cold0=92
+  verify_bad - verify median delta: 24 cycles
+
+--- Oberon PSA Crypto 1.4 ML-DSA API Summary (32-byte seed keypair, warm n=20) ---
+nRF5340 DWT counter 64 MHz (HFCLK div enum=1)
+  PSA ML-DSA-44   | export_pk=1315946 (20.56 ms) | sign=3681155 (57.51 ms) | verify=1459046 (22.79 ms) | bad_delta=5
+  PSA ML-DSA-65   | export_pk=2353143 (36.76 ms) | sign=21172159 (330.81 ms) | verify=2480706 (38.76 ms) | bad_delta=55
+  PSA ML-DSA-87   | export_pk=4060364 (63.44 ms) | sign=24925953 (389.46 ms) | verify=4291726 (67.05 ms) | bad_delta=-68
+
+
+=== [nRF7002-DK ML-DSA X-CHECK] Cross-library deterministic signature check ===
+
+[X-CHECK ML-DSA-44] KAT tc_id=1 sk/pk, msg=0x00..0x1F, ctx=empty, rnd=0x00*32 (deterministic, sig=2420 B)
+  sign   wolfSSL      ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   OpenSSL      ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   mldsa-native ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   Oberon       ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   Oberon-PSA   ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  bytes  OpenSSL      == wolfSSL : identical
+  bytes  mldsa-native == wolfSSL : identical
+  bytes  Oberon       == wolfSSL : identical
+  bytes  Oberon-PSA   == wolfSSL : identical
+  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)
+                    wolfSSL      OpenSSL mldsa-native       Oberon   Oberon-PSA
+  wolfSSL                 1            1            1            1            1
+  OpenSSL                 1            1            1            1            1
+  mldsa-native            1            1            1            1            1
+  Oberon                  1            1            1            1            1
+  Oberon-PSA              1            1            1            1            1
+  bitflip(ref)            0            0            0            0            0
+  [PASS] ML-DSA-44 cross-library check (0 failures)
+
+[X-CHECK ML-DSA-65] KAT tc_id=26 sk/pk, msg=0x00..0x1F, ctx=empty, rnd=0x00*32 (deterministic, sig=3309 B)
+  sign   wolfSSL      ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   OpenSSL      ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   mldsa-native ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   Oberon       ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   Oberon-PSA   ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  bytes  OpenSSL      == wolfSSL : identical
+  bytes  mldsa-native == wolfSSL : identical
+  bytes  Oberon       == wolfSSL : identical
+  bytes  Oberon-PSA   == wolfSSL : identical
+  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)
+                    wolfSSL      OpenSSL mldsa-native       Oberon   Oberon-PSA
+  wolfSSL                 1            1            1            1            1
+  OpenSSL                 1            1            1            1            1
+  mldsa-native            1            1            1            1            1
+  Oberon                  1            1            1            1            1
+  Oberon-PSA              1            1            1            1            1
+  bitflip(ref)            0            0            0            0            0
+  [PASS] ML-DSA-65 cross-library check (0 failures)
+
+[X-CHECK ML-DSA-87] KAT tc_id=51 sk/pk, msg=0x00..0x1F, ctx=empty, rnd=0x00*32 (deterministic, sig=4627 B)
+  sign   wolfSSL      ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   OpenSSL      ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   mldsa-native ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   Oberon       ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   Oberon-PSA   ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  bytes  OpenSSL      == wolfSSL : identical
+  bytes  mldsa-native == wolfSSL : identical
+  bytes  Oberon       == wolfSSL : identical
+  bytes  Oberon-PSA   == wolfSSL : identical
+  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)
+                    wolfSSL      OpenSSL mldsa-native       Oberon   Oberon-PSA
+  wolfSSL                 1            1            1            1            1
+  OpenSSL                 1            1            1            1            1
+  mldsa-native            1            1            1            1            1
+  Oberon                  1            1            1            1            1
+  Oberon-PSA              1            1            1            1            1
+  bitflip(ref)            0            0            0            0            0
+  [PASS] ML-DSA-87 cross-library check (0 failures)
+
+ML-DSA cross-library check summary: ALL PASSED (0 failures)
+
+=== nRF7002-DK ALL BENCHMARKS DONE ===

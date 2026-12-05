@@ -23,9 +23,11 @@
 #define ECC_TIMING_RESISTANT
 #define WC_RSA_BLINDING
 
-/* Post-Quantum Cryptography (ML-KEM / FIPS 203 & SHA-3/SHAKE) */
+/* Post-Quantum Cryptography (ML-KEM / FIPS 203, ML-DSA / FIPS 204 & SHA-3/SHAKE) */
 #define WOLFSSL_HAVE_MLKEM
 #define WOLFSSL_WC_MLKEM
+#define WOLFSSL_HAVE_MLDSA
+#define WOLFSSL_MLDSA_NO_ASN1
 #define WOLFSSL_SHA3
 #define WOLFSSL_SHAKE128
 #define WOLFSSL_SHAKE256

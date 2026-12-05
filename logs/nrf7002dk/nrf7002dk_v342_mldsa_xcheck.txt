@@ -1,0 +1,63 @@
+=== [nRF7002-DK ML-DSA X-CHECK] Cross-library deterministic signature check ===
+
+[X-CHECK ML-DSA-44] KAT tc_id=1 sk/pk, msg=0x00..0x1F, ctx=empty, rnd=0x00*32 (deterministic, sig=2420 B)
+  sign   wolfSSL      ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   OpenSSL      ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   mldsa-native ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   Oberon       ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  sign   Oberon-PSA   ret=0 len=2420 sha256=d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87
+  bytes  OpenSSL      == wolfSSL : identical
+  bytes  mldsa-native == wolfSSL : identical
+  bytes  Oberon       == wolfSSL : identical
+  bytes  Oberon-PSA   == wolfSSL : identical
+  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)
+                    wolfSSL      OpenSSL mldsa-native       Oberon   Oberon-PSA
+  wolfSSL                 1            1            1            1            1
+  OpenSSL                 1            1            1            1            1
+  mldsa-native            1            1            1            1            1
+  Oberon                  1            1            1            1            1
+  Oberon-PSA              1            1            1            1            1
+  bitflip(ref)            0            0            0            0            0
+  [PASS] ML-DSA-44 cross-library check (0 failures)
+
+[X-CHECK ML-DSA-65] KAT tc_id=26 sk/pk, msg=0x00..0x1F, ctx=empty, rnd=0x00*32 (deterministic, sig=3309 B)
+  sign   wolfSSL      ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   OpenSSL      ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   mldsa-native ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   Oberon       ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  sign   Oberon-PSA   ret=0 len=3309 sha256=cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee
+  bytes  OpenSSL      == wolfSSL : identical
+  bytes  mldsa-native == wolfSSL : identical
+  bytes  Oberon       == wolfSSL : identical
+  bytes  Oberon-PSA   == wolfSSL : identical
+  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)
+                    wolfSSL      OpenSSL mldsa-native       Oberon   Oberon-PSA
+  wolfSSL                 1            1            1            1            1
+  OpenSSL                 1            1            1            1            1
+  mldsa-native            1            1            1            1            1
+  Oberon                  1            1            1            1            1
+  Oberon-PSA              1            1            1            1            1
+  bitflip(ref)            0            0            0            0            0
+  [PASS] ML-DSA-65 cross-library check (0 failures)
+
+[X-CHECK ML-DSA-87] KAT tc_id=51 sk/pk, msg=0x00..0x1F, ctx=empty, rnd=0x00*32 (deterministic, sig=4627 B)
+  sign   wolfSSL      ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   OpenSSL      ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   mldsa-native ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   Oberon       ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  sign   Oberon-PSA   ret=0 len=4627 sha256=ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55
+  bytes  OpenSSL      == wolfSSL : identical
+  bytes  mldsa-native == wolfSSL : identical
+  bytes  Oberon       == wolfSSL : identical
+  bytes  Oberon-PSA   == wolfSSL : identical
+  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)
+                    wolfSSL      OpenSSL mldsa-native       Oberon   Oberon-PSA
+  wolfSSL                 1            1            1            1            1
+  OpenSSL                 1            1            1            1            1
+  mldsa-native            1            1            1            1            1
+  Oberon                  1            1            1            1            1
+  Oberon-PSA              1            1            1            1            1
+  bitflip(ref)            0            0            0            0            0
+  [PASS] ML-DSA-87 cross-library check (0 failures)
+
+ML-DSA cross-library check summary: ALL PASSED (0 failures)

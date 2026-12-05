@@ -1,0 +1,115 @@
+  [PASS] mldsa-native ML-DSA-65 param_sizes (pk=1952, sk=4032, sig=3309)
+  [PASS] mldsa-native ML-DSA-65 kat_keygen (tc_id=26)
+  [PASS] mldsa-native ML-DSA-65 sign_verify (tc_id=26, fixed msg=0x00..0x1F)
+  [PASS] mldsa-native ML-DSA-65 verify_bad rejection (sig[0] ^= 0x01)
+mldsa-native ML-DSA-65 test summary: ALL PASSED (0 failures)
+
+--- pq-code-package/mldsa-native ML-DSA-65 Cycle Benchmark ---
+DWT counter 150 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,4124662,ok
+csv,0,keygen,1,cold,0,0,4150038,ok
+csv,0,keygen,2,cold,0,0,4147653,ok
+csv,0,keygen,3,warm,0,0,4149314,ok
+csv,0,keygen,4,warm,0,0,4142550,ok
+csv,0,keygen,5,warm,0,0,4146155,ok
+csv,0,keygen,6,warm,0,0,4141766,ok
+csv,0,keygen,7,warm,0,0,4145173,ok
+csv,0,keygen,8,warm,0,0,4140494,ok
+csv,0,keygen,9,warm,0,0,4143152,ok
+csv,0,keygen,10,warm,0,0,4140296,ok
+csv,0,keygen,11,warm,0,0,4140429,ok
+csv,0,keygen,12,warm,0,0,4140768,ok
+csv,0,keygen,13,warm,0,0,4142354,ok
+csv,0,keygen,14,warm,0,0,4142362,ok
+csv,0,keygen,15,warm,0,0,4140464,ok
+csv,0,keygen,16,warm,0,0,4142499,ok
+csv,0,keygen,17,warm,0,0,4147020,ok
+csv,0,keygen,18,warm,0,0,4143487,ok
+csv,0,keygen,19,warm,0,0,4143733,ok
+csv,0,keygen,20,warm,0,0,4144977,ok
+csv,0,keygen,21,warm,0,0,4144360,ok
+csv,0,keygen,22,warm,0,0,4144256,ok
+sum,0,keygen,warm_runs=20,fails=0,min=4140296,med=4143152,max=4149314,med_us=27621
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,13294976,ok
+csv,0,sign,1,cold,0,0,13308584,ok
+csv,0,sign,2,cold,0,0,13301319,ok
+csv,0,sign,3,warm,0,0,13298545,ok
+csv,0,sign,4,warm,0,0,13307418,ok
+csv,0,sign,5,warm,0,0,13305401,ok
+csv,0,sign,6,warm,0,0,13300710,ok
+csv,0,sign,7,warm,0,0,13295634,ok
+csv,0,sign,8,warm,0,0,13303576,ok
+csv,0,sign,9,warm,0,0,13300241,ok
+csv,0,sign,10,warm,0,0,13302659,ok
+csv,0,sign,11,warm,0,0,13301042,ok
+csv,0,sign,12,warm,0,0,13305684,ok
+csv,0,sign,13,warm,0,0,13305684,ok
+csv,0,sign,14,warm,0,0,13302163,ok
+csv,0,sign,15,warm,0,0,13298899,ok
+csv,0,sign,16,warm,0,0,13302219,ok
+csv,0,sign,17,warm,0,0,13311056,ok
+csv,0,sign,18,warm,0,0,13301453,ok
+csv,0,sign,19,warm,0,0,13302524,ok
+csv,0,sign,20,warm,0,0,13310264,ok
+csv,0,sign,21,warm,0,0,13299046,ok
+csv,0,sign,22,warm,0,0,13300511,ok
+sum,0,sign,warm_runs=20,fails=0,min=13295634,med=13302219,max=13311056,med_us=88681
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,4091178,ok
+csv,0,verify,1,cold,0,0,4085073,ok
+csv,0,verify,2,cold,0,0,4080768,ok
+csv,0,verify,3,warm,0,0,4077758,ok
+csv,0,verify,4,warm,0,0,4078634,ok
+csv,0,verify,5,warm,0,0,4079969,ok
+csv,0,verify,6,warm,0,0,4081059,ok
+csv,0,verify,7,warm,0,0,4078871,ok
+csv,0,verify,8,warm,0,0,4080194,ok
+csv,0,verify,9,warm,0,0,4078385,ok
+csv,0,verify,10,warm,0,0,4081148,ok
+csv,0,verify,11,warm,0,0,4080829,ok
+csv,0,verify,12,warm,0,0,4079934,ok
+csv,0,verify,13,warm,0,0,4081601,ok
+csv,0,verify,14,warm,0,0,4080655,ok
+csv,0,verify,15,warm,0,0,4080752,ok
+csv,0,verify,16,warm,0,0,4078541,ok
+csv,0,verify,17,warm,0,0,4080046,ok
+csv,0,verify,18,warm,0,0,4080384,ok
+csv,0,verify,19,warm,0,0,4080743,ok
+csv,0,verify,20,warm,0,0,4079125,ok
+csv,0,verify,21,warm,0,0,4078493,ok
+csv,0,verify,22,warm,0,0,4078804,ok
+sum,0,verify,warm_runs=20,fails=0,min=4077758,med=4080046,max=4081601,med_us=27200
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,4081456,ok
+csv,0,verify_bad,1,cold,0,0,4082823,ok
+csv,0,verify_bad,2,cold,0,0,4081648,ok
+csv,0,verify_bad,3,warm,0,0,4082494,ok
+csv,0,verify_bad,4,warm,0,0,4080885,ok
+csv,0,verify_bad,5,warm,0,0,4083829,ok
+csv,0,verify_bad,6,warm,0,0,4077505,ok
+csv,0,verify_bad,7,warm,0,0,4083701,ok
+csv,0,verify_bad,8,warm,0,0,4080420,ok
+csv,0,verify_bad,9,warm,0,0,4077675,ok
+csv,0,verify_bad,10,warm,0,0,4082084,ok
+csv,0,verify_bad,11,warm,0,0,4079849,ok
+csv,0,verify_bad,12,warm,0,0,4080232,ok
+csv,0,verify_bad,13,warm,0,0,4079942,ok
+csv,0,verify_bad,14,warm,0,0,4078707,ok
+csv,0,verify_bad,15,warm,0,0,4081034,ok
+csv,0,verify_bad,16,warm,0,0,4085378,ok
+csv,0,verify_bad,17,warm,0,0,4079913,ok
+csv,0,verify_bad,18,warm,0,0,4080995,ok
+csv,0,verify_bad,19,warm,0,0,4079771,ok
+csv,0,verify_bad,20,warm,0,0,4076504,ok
+csv,0,verify_bad,21,warm,0,0,4080456,ok
+csv,0,verify_bad,22,warm,0,0,4081986,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=4076504,med=4080456,max=4085378,med_us=27203
+
+--- mldsa-native ML-DSA-65 Summary (warm medians) ---
+  keygen     op=4143152 (27.62 ms) | prep=0 | range=9018 | cold0=-18490
+  sign       op=13302219 (88.68 ms) | prep=0 | range=15422 | cold0=-7243
+  verify     op=4080046 (27.20 ms) | prep=0 | range=3843 | cold0=11132
+  verify_bad op=4080456 (27.20 ms) | prep=0 | range=8874 | cold0=1000
+  verify_bad - verify median delta: 410 cycles

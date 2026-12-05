@@ -11,3 +11,6 @@
 [submodule "firmware/third_party/hal_rpi_pico"]
 	path = firmware/third_party/hal_rpi_pico
 	url = https://github.com/zephyrproject-rtos/hal_rpi_pico.git
+[submodule "firmware/third_party/mldsa-native"]
+	path = firmware/third_party/mldsa-native
+	url = https://github.com/pq-code-package/mldsa-native.git

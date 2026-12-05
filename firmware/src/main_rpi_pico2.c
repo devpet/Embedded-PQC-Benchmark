@@ -2,11 +2,12 @@
  * Standalone main entry point for Raspberry Pi Pico 2
  * (rpi_pico2/rp2350a/m33 — RP2350A Arm Cortex-M33 @ 150 MHz, 520 KB SRAM, HW TRNG).
  *
- * Runs the full FIPS 203 ML-KEM triad (512, 768, 1024) correctness tests and
- * DWT cycle benchmarks across three open-source portable C implementations:
+ * Runs the full FIPS 203 ML-KEM triad (512, 768, 1024) and FIPS 204 ML-DSA
+ * triad (44, 65, 87) correctness tests, DWT cycle benchmarks, and cross-library
+ * deterministic signature verification across three portable C implementations:
  *   1. wolfSSL 5.9.4
  *   2. OpenSSL 3.5
- *   3. pq-code-package/mlkem-native v2.1.0
+ *   3. pq-code-package/mlkem-native v2.1.0 & mldsa-native
  */
 
 #include <zephyr/kernel.h>
@@ -16,6 +17,10 @@
 #include "mlkem_native_bench.h"
 #include "mlkem_tests.h"
 #include "ossl_mlkem_bench.h"
+#include "wolfssl_mldsa_bench.h"
+#include "ossl_mldsa_bench.h"
+#include "mldsa_native_bench.h"
+#include "mldsa_xcheck.h"
 
 int main(void)
 {
@@ -24,6 +29,13 @@ int main(void)
     printk("================================================================\n");
     printk("  Board: Raspberry Pi Pico 2 (RP2350A Arm Cortex-M33 @ 150 MHz)\n");
     printk("================================================================\n");
+
+#if defined(MLDSA_XCHECK_ONLY)
+    printk("\n=== [Pico 2 ML-DSA X-CHECK] Cross-library deterministic signature check ===\n");
+    (void)mldsa_crosscheck_run_all();
+    printk("\n=== Raspberry Pi Pico 2 ALL BENCHMARKS DONE ===\n");
+    return 0;
+#endif
 
     /* 1. wolfSSL 5.9.4 */
     printk("\n=== [Pico 2 1/3] wolfSSL 5.9.4 ML-KEM-512/768/1024 Tests ===\n");
@@ -66,6 +78,61 @@ int main(void)
     mlkn_mlkem512_measure_cycles();
     mlkn_mlkem768_measure_cycles();
     mlkn_mlkem1024_measure_cycles();
+
+    printk("\n================================================================\n");
+    printk("  FIPS 204 ML-DSA-44 / ML-DSA-65 / ML-DSA-87 Benchmarks\n");
+    printk("================================================================\n");
+
+    /* 4. wolfSSL 5.9.4 ML-DSA */
+    printk("\n=== [Pico 2 ML-DSA 1/3] wolfSSL 5.9.4 ML-DSA-44/65/87 Tests ===\n");
+    fails += wolfssl_mldsa44_run_all_tests();
+    fails += wolfssl_mldsa65_run_all_tests();
+    fails += wolfssl_mldsa87_run_all_tests();
+    if (fails != 0) {
+        printk("Pico 2 wolfSSL ML-DSA tests failed (%d errors). Aborting.\n", fails);
+        return -1;
+    }
+    printk("\n=== [Pico 2 ML-DSA 1/3] wolfSSL 5.9.4 ML-DSA-44/65/87 Cycle Benchmarks ===\n");
+    wolfssl_mldsa44_measure_cycles();
+    wolfssl_mldsa65_measure_cycles();
+    wolfssl_mldsa87_measure_cycles();
+
+    /* 5. OpenSSL 3.5 ML-DSA */
+    printk("\n=== [Pico 2 ML-DSA 2/3] OpenSSL 3.5 ML-DSA-44/65/87 Tests ===\n");
+    fails += ossl_mldsa44_run_all_tests();
+    fails += ossl_mldsa65_run_all_tests();
+    fails += ossl_mldsa87_run_all_tests();
+    if (fails != 0) {
+        printk("Pico 2 OpenSSL 3.5 ML-DSA tests failed (%d errors). Aborting.\n", fails);
+        return -1;
+    }
+    printk("\n=== [Pico 2 ML-DSA 2/3] OpenSSL 3.5 ML-DSA-44/65/87 Cycle Benchmarks ===\n");
+    ossl_mldsa44_measure_cycles();
+    ossl_mldsa65_measure_cycles();
+    ossl_mldsa87_measure_cycles();
+
+    /* 6. pq-code-package/mldsa-native */
+    printk("\n=== [Pico 2 ML-DSA 3/3] mldsa-native ML-DSA-44/65/87 Tests ===\n");
+    fails += mldn_mldsa44_run_all_tests();
+    fails += mldn_mldsa65_run_all_tests();
+    fails += mldn_mldsa87_run_all_tests();
+    if (fails != 0) {
+        printk("Pico 2 mldsa-native tests failed (%d errors). Aborting.\n", fails);
+        return -1;
+    }
+    printk("\n=== [Pico 2 ML-DSA 3/3] mldsa-native ML-DSA-44/65/87 Cycle Benchmarks ===\n");
+    mldn_mldsa44_measure_cycles();
+    mldn_mldsa65_measure_cycles();
+    mldn_mldsa87_measure_cycles();
+
+    /* 7. Cross-library ML-DSA interoperability (byte-identical deterministic
+     *    signatures + 3 x 3 verify matrix + SHA-256 digests). */
+    printk("\n=== [Pico 2 ML-DSA X-CHECK] Cross-library deterministic signature check ===\n");
+    fails += mldsa_crosscheck_run_all();
+    if (fails != 0) {
+        printk("Pico 2 ML-DSA cross-check failed (%d errors).\n", fails);
+        return -1;
+    }
 
     printk("\n=== Raspberry Pi Pico 2 ALL BENCHMARKS DONE ===\n");
     return 0;

@@ -1,0 +1,113 @@
+  [PASS] OpenSSL ML-DSA-65 param_sizes (pk=1952, sk=4032, sig=3309)
+  [PASS] OpenSSL ML-DSA-65 kat_keygen (tc_id=26)
+  [PASS] OpenSSL ML-DSA-65 sign_verify (tc_id=26, fixed msg=0x00..0x1F)
+  [PASS] OpenSSL ML-DSA-65 verify_bad rejection (sig[0] ^= 0x01)
+OpenSSL 3.5 ML-DSA-65 test summary: ALL PASSED (0 failures)
+
+[OpenSSL 3.5 ML-DSA-65] round 0, KAT tc_id=26, counter 150 MHz
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,9287,3643,4938623,ok
+csv,0,keygen,1,cold,9224,2156,4943553,ok
+csv,0,keygen,2,cold,8279,1635,4939894,ok
+csv,0,keygen,3,warm,8628,1739,4935867,ok
+csv,0,keygen,4,warm,8711,2147,4938570,ok
+csv,0,keygen,5,warm,8581,1887,4933802,ok
+csv,0,keygen,6,warm,8202,1739,4940279,ok
+csv,0,keygen,7,warm,8463,1783,4934573,ok
+csv,0,keygen,8,warm,8979,2047,4932762,ok
+csv,0,keygen,9,warm,8270,1788,4935844,ok
+csv,0,keygen,10,warm,8451,2117,4934675,ok
+csv,0,keygen,11,warm,8314,1830,4938492,ok
+csv,0,keygen,12,warm,8626,1917,4936524,ok
+csv,0,keygen,13,warm,7642,1977,4936259,ok
+csv,0,keygen,14,warm,8466,1917,4932565,ok
+csv,0,keygen,15,warm,8149,1745,4934100,ok
+csv,0,keygen,16,warm,9264,2296,4939154,ok
+csv,0,keygen,17,warm,8288,1868,4937230,ok
+csv,0,keygen,18,warm,8398,2013,4935659,ok
+csv,0,keygen,19,warm,8065,2052,4937387,ok
+csv,0,keygen,20,warm,7997,1984,4937542,ok
+csv,0,keygen,21,warm,7795,1850,4935575,ok
+csv,0,keygen,22,warm,7396,1853,4936838,ok
+sum,0,keygen,warm_runs=20,fails=0,min=4932565,med=4936259,max=4940279,med_us=32908
+csv,0,sign,0,cold,8308,4444671,21873752,ok
+csv,0,sign,1,cold,7483,4468132,21856107,ok
+csv,0,sign,2,cold,7826,4466345,21848085,ok
+csv,0,sign,3,warm,7250,4467696,21852490,ok
+csv,0,sign,4,warm,7490,4461430,21850703,ok
+csv,0,sign,5,warm,8128,4462475,21849006,ok
+csv,0,sign,6,warm,7782,4465970,21852324,ok
+csv,0,sign,7,warm,7488,4463790,21847524,ok
+csv,0,sign,8,warm,7646,4463410,21848049,ok
+csv,0,sign,9,warm,7472,4465144,21851695,ok
+csv,0,sign,10,warm,7846,4466028,21854856,ok
+csv,0,sign,11,warm,7967,4465290,21846713,ok
+csv,0,sign,12,warm,7598,4464482,21849673,ok
+csv,0,sign,13,warm,7496,4466035,21854332,ok
+csv,0,sign,14,warm,7472,4463059,21853857,ok
+csv,0,sign,15,warm,7451,4466735,21852857,ok
+csv,0,sign,16,warm,7770,4463046,21849319,ok
+csv,0,sign,17,warm,7631,4467521,21849170,ok
+csv,0,sign,18,warm,7657,4466122,21851930,ok
+csv,0,sign,19,warm,7248,4461057,21852927,ok
+csv,0,sign,20,warm,7590,4464458,21850029,ok
+csv,0,sign,21,warm,7543,4466566,21848934,ok
+csv,0,sign,22,warm,7700,4464058,21845749,ok
+sum,0,sign,warm_runs=20,fails=0,min=21845749,med=21850703,max=21854856,med_us=145671
+csv,0,verify,0,cold,7178,283737,4613943,ok
+csv,0,verify,1,cold,7778,266899,4603726,ok
+csv,0,verify,2,cold,7833,264321,4602557,ok
+csv,0,verify,3,warm,7797,264917,4599552,ok
+csv,0,verify,4,warm,7983,265453,4598356,ok
+csv,0,verify,5,warm,7944,265890,4598444,ok
+csv,0,verify,6,warm,7695,265097,4601082,ok
+csv,0,verify,7,warm,7715,264199,4599063,ok
+csv,0,verify,8,warm,7900,265030,4598642,ok
+csv,0,verify,9,warm,8221,265141,4598788,ok
+csv,0,verify,10,warm,7763,264688,4600011,ok
+csv,0,verify,11,warm,7576,265254,4598384,ok
+csv,0,verify,12,warm,7173,265806,4599470,ok
+csv,0,verify,13,warm,7642,264513,4600922,ok
+csv,0,verify,14,warm,7820,265820,4600591,ok
+csv,0,verify,15,warm,7593,264420,4599297,ok
+csv,0,verify,16,warm,7093,264952,4601620,ok
+csv,0,verify,17,warm,7727,265311,4599073,ok
+csv,0,verify,18,warm,7940,265660,4599263,ok
+csv,0,verify,19,warm,7603,265258,4600744,ok
+csv,0,verify,20,warm,7407,265079,4601823,ok
+csv,0,verify,21,warm,7734,266493,4601028,ok
+csv,0,verify,22,warm,7669,264612,4598521,ok
+sum,0,verify,warm_runs=20,fails=0,min=4598356,med=4599470,max=4601823,med_us=30663
+csv,0,verify_bad,0,cold,7513,266565,4603003,ok
+csv,0,verify_bad,1,cold,7752,265213,4598565,ok
+csv,0,verify_bad,2,cold,8062,264804,4598896,ok
+csv,0,verify_bad,3,warm,7745,264739,4599638,ok
+csv,0,verify_bad,4,warm,7369,266110,4599152,ok
+csv,0,verify_bad,5,warm,8098,265549,4599827,ok
+csv,0,verify_bad,6,warm,7746,266093,4599368,ok
+csv,0,verify_bad,7,warm,8498,264280,4599668,ok
+csv,0,verify_bad,8,warm,7677,265649,4597117,ok
+csv,0,verify_bad,9,warm,7679,266019,4600377,ok
+csv,0,verify_bad,10,warm,7350,264631,4597665,ok
+csv,0,verify_bad,11,warm,7949,263683,4600171,ok
+csv,0,verify_bad,12,warm,8521,263738,4600147,ok
+csv,0,verify_bad,13,warm,7815,264569,4599728,ok
+csv,0,verify_bad,14,warm,8309,265734,4600212,ok
+csv,0,verify_bad,15,warm,7605,265387,4601201,ok
+csv,0,verify_bad,16,warm,8290,264787,4599160,ok
+csv,0,verify_bad,17,warm,7904,264824,4600397,ok
+csv,0,verify_bad,18,warm,7641,265438,4599146,ok
+csv,0,verify_bad,19,warm,7676,264142,4601326,ok
+csv,0,verify_bad,20,warm,7911,263570,4599150,ok
+csv,0,verify_bad,21,warm,7510,265179,4597877,ok
+csv,0,verify_bad,22,warm,7806,265104,4601769,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=4597117,med=4599728,max=4601769,med_us=30664
+round 0 fails=0
+
+--- OpenSSL 3.5 ML-DSA-65 Summary (clock=150 MHz, warm n=20) ---
+  keygen     op=4936259 (32.90 ms) | prep=1917 | prep+op=4938176 | range=7714 | cold0=2364 | init=8398
+  sign       op=21850703 (145.67 ms) | prep=4465144 | prep+op=26315847 | range=9107 | cold0=23049 | init=7598
+  verify     op=4599470 (30.66 ms) | prep=265141 | prep+op=4864611 | range=3467 | cold0=14473 | init=7727
+  verify_bad op=4599728 (30.66 ms) | prep=265104 | prep+op=4864832 | range=4652 | cold0=3275 | init=7806
+  sign/keygen ratio (op): 4.42x
+  verify_bad - verify median delta: 258 cycles

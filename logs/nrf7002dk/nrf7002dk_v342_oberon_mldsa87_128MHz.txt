@@ -1,0 +1,119 @@
+  [PASS] Oberon ML-DSA-87 param_sizes (pk=2592, sk=4896, sig=4627)
+  [PASS] Oberon ML-DSA-87 kat_keygen (tc_id=51)
+  [PASS] Oberon ML-DSA-87 sign_verify (tc_id=51, fixed msg=0x00..0x1F)
+  [PASS] Oberon ML-DSA-87 verify_bad rejection (sig[0] ^= 0x01)
+  [PASS] Oberon PSA 1.4 ML-DSA-87 (import seed -> export pk == KAT -> sign/verify/verify_bad)
+
+--- Nordic/Oberon ocrypto ML-DSA-87 Cycle Benchmark ---
+nRF5340 DWT counter 128 MHz (HFCLK div enum=0)
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,keygen,0,cold,0,0,4350488,ok
+csv,0,keygen,1,cold,0,0,4350560,ok
+csv,0,keygen,2,cold,0,0,4350548,ok
+csv,0,keygen,3,warm,0,0,4350548,ok
+csv,0,keygen,4,warm,0,0,4350548,ok
+csv,0,keygen,5,warm,0,0,4350548,ok
+csv,0,keygen,6,warm,0,0,4350548,ok
+csv,0,keygen,7,warm,0,0,4350548,ok
+csv,0,keygen,8,warm,0,0,4350548,ok
+csv,0,keygen,9,warm,0,0,4350548,ok
+csv,0,keygen,10,warm,0,0,4350548,ok
+csv,0,keygen,11,warm,0,0,4350548,ok
+csv,0,keygen,12,warm,0,0,4350548,ok
+csv,0,keygen,13,warm,0,0,4350548,ok
+csv,0,keygen,14,warm,0,0,4350548,ok
+csv,0,keygen,15,warm,0,0,4350548,ok
+csv,0,keygen,16,warm,0,0,4350548,ok
+csv,0,keygen,17,warm,0,0,4350548,ok
+csv,0,keygen,18,warm,0,0,4350548,ok
+csv,0,keygen,19,warm,0,0,4350548,ok
+csv,0,keygen,20,warm,0,0,4350548,ok
+csv,0,keygen,21,warm,0,0,4350548,ok
+csv,0,keygen,22,warm,0,0,4350548,ok
+sum,0,keygen,warm_runs=20,fails=0,min=4350548,med=4350548,max=4350548,med_us=33988
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,sign,0,cold,0,0,20519476,ok
+csv,0,sign,1,cold,0,0,20519404,ok
+csv,0,sign,2,cold,0,0,20519404,ok
+csv,0,sign,3,warm,0,0,20519404,ok
+csv,0,sign,4,warm,0,0,20519404,ok
+csv,0,sign,5,warm,0,0,20519404,ok
+csv,0,sign,6,warm,0,0,20519404,ok
+csv,0,sign,7,warm,0,0,20519404,ok
+csv,0,sign,8,warm,0,0,20519404,ok
+csv,0,sign,9,warm,0,0,20519404,ok
+csv,0,sign,10,warm,0,0,20519404,ok
+csv,0,sign,11,warm,0,0,20519404,ok
+csv,0,sign,12,warm,0,0,20519404,ok
+csv,0,sign,13,warm,0,0,20519404,ok
+csv,0,sign,14,warm,0,0,20519404,ok
+csv,0,sign,15,warm,0,0,20519404,ok
+csv,0,sign,16,warm,0,0,20519404,ok
+csv,0,sign,17,warm,0,0,20519404,ok
+csv,0,sign,18,warm,0,0,20519404,ok
+csv,0,sign,19,warm,0,0,20519404,ok
+csv,0,sign,20,warm,0,0,20519404,ok
+csv,0,sign,21,warm,0,0,20519404,ok
+csv,0,sign,22,warm,0,0,20519404,ok
+sum,0,sign,warm_runs=20,fails=0,min=20519404,med=20519404,max=20519404,med_us=160307
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify,0,cold,0,0,4284153,ok
+csv,0,verify,1,cold,0,0,4283888,ok
+csv,0,verify,2,cold,0,0,4283883,ok
+csv,0,verify,3,warm,0,0,4283888,ok
+csv,0,verify,4,warm,0,0,4283886,ok
+csv,0,verify,5,warm,0,0,4283886,ok
+csv,0,verify,6,warm,0,0,4283886,ok
+csv,0,verify,7,warm,0,0,4283886,ok
+csv,0,verify,8,warm,0,0,4283886,ok
+csv,0,verify,9,warm,0,0,4283886,ok
+csv,0,verify,10,warm,0,0,4283886,ok
+csv,0,verify,11,warm,0,0,4283891,ok
+csv,0,verify,12,warm,0,0,4283891,ok
+csv,0,verify,13,warm,0,0,4283891,ok
+csv,0,verify,14,warm,0,0,4283891,ok
+csv,0,verify,15,warm,0,0,4283891,ok
+csv,0,verify,16,warm,0,0,4283891,ok
+csv,0,verify,17,warm,0,0,4283891,ok
+csv,0,verify,18,warm,0,0,4283891,ok
+csv,0,verify,19,warm,0,0,4283891,ok
+csv,0,verify,20,warm,0,0,4283891,ok
+csv,0,verify,21,warm,0,0,4283891,ok
+csv,0,verify,22,warm,0,0,4283891,ok
+sum,0,verify,warm_runs=20,fails=0,min=4283886,med=4283891,max=4283891,med_us=33467
+csv,round,op,run,phase,init_cyc,prep_cyc,op_cyc,status
+csv,0,verify_bad,0,cold,0,0,4283986,ok
+csv,0,verify_bad,1,cold,0,0,4283912,ok
+csv,0,verify_bad,2,cold,0,0,4283917,ok
+csv,0,verify_bad,3,warm,0,0,4283917,ok
+csv,0,verify_bad,4,warm,0,0,4283920,ok
+csv,0,verify_bad,5,warm,0,0,4283920,ok
+csv,0,verify_bad,6,warm,0,0,4283920,ok
+csv,0,verify_bad,7,warm,0,0,4283920,ok
+csv,0,verify_bad,8,warm,0,0,4283920,ok
+csv,0,verify_bad,9,warm,0,0,4283920,ok
+csv,0,verify_bad,10,warm,0,0,4283920,ok
+csv,0,verify_bad,11,warm,0,0,4283920,ok
+csv,0,verify_bad,12,warm,0,0,4283920,ok
+csv,0,verify_bad,13,warm,0,0,4283920,ok
+csv,0,verify_bad,14,warm,0,0,4283920,ok
+csv,0,verify_bad,15,warm,0,0,4283920,ok
+csv,0,verify_bad,16,warm,0,0,4283920,ok
+csv,0,verify_bad,17,warm,0,0,4283920,ok
+csv,0,verify_bad,18,warm,0,0,4283920,ok
+csv,0,verify_bad,19,warm,0,0,4283920,ok
+csv,0,verify_bad,20,warm,0,0,4283920,ok
+csv,0,verify_bad,21,warm,0,0,4283920,ok
+csv,0,verify_bad,22,warm,0,0,4283920,ok
+sum,0,verify_bad,warm_runs=20,fails=0,min=4283917,med=4283920,max=4283920,med_us=33468
+
+--- Nordic/Oberon ocrypto ML-DSA-87 Summary (warm medians) ---
+  keygen     op=4350548 (33.98 ms) | prep=0 | range=0 | cold0=-60
+  sign       op=20519404 (160.30 ms) | prep=0 | range=0 | cold0=72
+  verify     op=4283891 (33.46 ms) | prep=0 | range=5 | cold0=262
+  verify_bad op=4283920 (33.46 ms) | prep=0 | range=3 | cold0=66
+  verify_bad - verify median delta: 29 cycles
+
+--- Oberon PSA Crypto 1.4 ML-DSA API Summary (32-byte seed keypair, warm n=20) ---
+nRF5340 DWT counter 128 MHz (HFCLK div enum=0)
+  PSA ML-DSA-87   | export_pk=4056314 (31.68 ms) | sign=24892434 (194.47 ms) | verify=4287551 (33.49 ms) | bad_delta=8

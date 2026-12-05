@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Upstream Zephyr's soc/raspberrypi/rpi_pico/rp2350/Kconfig omits
+# `select CPU_CORTEX_M_HAS_DWT` on SOC_RP2350A_M33 / SOC_RP2350B_M33 even though
+# RP2350's Arm Cortex-M33 implements the full 32-bit Armv8-M DWT CYCCNT counter.
+# Without this, CONFIG_TIMING_FUNCTIONS silently falls back to arch/common/timing.c
+# (24-bit SysTick via sys_clock_cycle_get_64), which drops wraps during long
+# IRQ-locked benchmark windows (>3M cycles, such as ML-DSA-65/87).
+
+config CPU_CORTEX_M_HAS_DWT
+	default y if SOC_RP2350A_M33 || SOC_RP2350B_M33
+
+source "Kconfig.zephyr"
