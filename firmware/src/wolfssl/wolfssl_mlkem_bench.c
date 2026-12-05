@@ -13,7 +13,7 @@
  */
 
 #include "wolfssl_mlkem_bench.h"
-#include "mlkem_xcheck.h"
+#include "xcheck/mlkem_xcheck.h"
 
 #include <stdint.h>
 #include <string.h>

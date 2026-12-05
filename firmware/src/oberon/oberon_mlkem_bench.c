@@ -767,7 +767,7 @@ void oberon_psa_measure_all_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mlkem_xcheck.h"
+#include "xcheck/mlkem_xcheck.h"
 
 static int ob_mlkem_params(int level, size_t *pk_sz, size_t *ct_sz,
                            const uint8_t **d, const uint8_t **z,

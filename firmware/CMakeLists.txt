@@ -21,17 +21,17 @@ project(embedded_pqc_mlkem_benchmark)
 #    for PSA_WANT_KEY_TYPE_ML_DSA_* and PSA_WANT_ML_DSA_KEY_SIZE_*.
 if(TARGET psa_crypto_config)
     target_compile_options(psa_crypto_config INTERFACE
-        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/oberon_psa_compat.h
+        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/oberon/oberon_psa_compat.h
     )
 endif()
 if(TARGET psa_crypto_library_config)
     target_compile_options(psa_crypto_library_config INTERFACE
-        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/oberon_psa_compat.h
+        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/oberon/oberon_psa_compat.h
     )
 endif()
 if(TARGET psa_core)
     target_compile_options(psa_core PRIVATE
-        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/oberon_psa_compat.h
+        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/oberon/oberon_psa_compat.h
     )
 endif()
 
@@ -42,8 +42,8 @@ set(MLDSA_NATIVE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mldsa-native)
 
 # Isolated static library for pq-code-package/mlkem-native v2.1.0 (512/768/1024)
 add_library(mlkem_native_lib STATIC
-    src/mlkem_native_cfg/mlkem_native_all.c
-    src/mlkem_native_bench.c
+    src/mlkem_native/mlkem_native_all.c
+    src/mlkem_native/mlkem_native_bench.c
 )
 
 target_compile_definitions(mlkem_native_lib PRIVATE
@@ -52,7 +52,7 @@ target_compile_definitions(mlkem_native_lib PRIVATE
 
 target_include_directories(mlkem_native_lib PRIVATE
     src
-    src/mlkem_native_cfg
+    src/mlkem_native
     ${MLKEM_NATIVE_DIR}/mlkem
 )
 
@@ -61,8 +61,8 @@ add_dependencies(mlkem_native_lib zephyr_generated_headers)
 
 # Isolated static library for pq-code-package/mldsa-native (44/65/87)
 add_library(mldsa_native_lib STATIC
-    src/mldsa_native_cfg/mldsa_native_all.c
-    src/mldsa_native_bench.c
+    src/mldsa_native/mldsa_native_all.c
+    src/mldsa_native/mldsa_native_bench.c
 )
 
 target_compile_definitions(mldsa_native_lib PRIVATE
@@ -71,7 +71,7 @@ target_compile_definitions(mldsa_native_lib PRIVATE
 
 target_include_directories(mldsa_native_lib PRIVATE
     src
-    src/mldsa_native_cfg
+    src/mldsa_native
     ${MLDSA_NATIVE_DIR}/mldsa
 )
 
@@ -80,9 +80,9 @@ add_dependencies(mldsa_native_lib zephyr_generated_headers)
 
 # Isolated static library for unmodified OpenSSL 3.5 ML-KEM + ML-DSA + Keccak-1600
 add_library(openssl_lib STATIC
-    src/openssl_shim/openssl_zephyr_shim.c
-    src/openssl_mlkem_bench.c
-    src/openssl_mldsa_bench.c
+    src/openssl/openssl_zephyr_shim.c
+    src/openssl/openssl_mlkem_bench.c
+    src/openssl/openssl_mldsa_bench.c
     ${OPENSSL_DIR}/crypto/ml_kem/ml_kem.c
     ${OPENSSL_DIR}/crypto/ml_dsa/ml_dsa_encoders.c
     ${OPENSSL_DIR}/crypto/ml_dsa/ml_dsa_key.c
@@ -98,7 +98,7 @@ add_library(openssl_lib STATIC
 
 target_include_directories(openssl_lib PRIVATE
     src
-    src/openssl_shim/include
+    src/openssl/include
     ${OPENSSL_DIR}/include
 )
 
@@ -116,10 +116,10 @@ target_include_directories(app PRIVATE
 )
 
 target_sources(app PRIVATE
-    src/wolfssl_mlkem_bench.c
-    src/mlkem_xcheck.c
-    src/wolfssl_mldsa_bench.c
-    src/mldsa_xcheck.c
+    src/wolfssl/wolfssl_mlkem_bench.c
+    src/wolfssl/wolfssl_mldsa_bench.c
+    src/xcheck/mlkem_xcheck.c
+    src/xcheck/mldsa_xcheck.c
     ${WOLFSSL_DIR}/wolfcrypt/src/wc_port.c
     ${WOLFSSL_DIR}/wolfcrypt/src/memory.c
     ${WOLFSSL_DIR}/wolfcrypt/src/random.c
@@ -146,8 +146,8 @@ else()
     target_sources(app PRIVATE src/main_nrf7002dk.c)
     if(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
         target_sources(app PRIVATE
-            src/oberon_mlkem_bench.c
-            src/oberon_mldsa_bench.c
+            src/oberon/oberon_mlkem_bench.c
+            src/oberon/oberon_mldsa_bench.c
         )
     endif()
 endif()

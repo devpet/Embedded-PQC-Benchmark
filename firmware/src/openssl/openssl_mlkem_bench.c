@@ -693,7 +693,7 @@ int openssl_mlkem1024_measure_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mlkem_xcheck.h"
+#include "xcheck/mlkem_xcheck.h"
 
 static int openssl_mlkem_params(int level, int *evp_type,
                              size_t *pk_sz, size_t *sk_sz, size_t *ct_sz,

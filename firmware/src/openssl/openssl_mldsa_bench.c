@@ -490,7 +490,7 @@ int openssl_mldsa87_measure_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mldsa_xcheck.h"
+#include "xcheck/mldsa_xcheck.h"
 
 static const odsa_profile_t *odsa_prof_for(int level)
 {

@@ -4,8 +4,8 @@
 
 This repository provides a reproducible, multi-board, multi-library post-quantum cryptography (PQC) benchmark suite on **Zephyr RTOS**, extending the methodology of Linevych Olha's study, *ML-KEM-768 on Three Microcontrollers — Setup and Results* ([DOI: 10.5281/zenodo.24583516](https://doi.org/10.5281/zenodo.24583516)):
 
-- **Full NIST FIPS 203 ML-KEM Triad:** **ML-KEM-512** ($k=2$), **ML-KEM-768** ($k=3$), and **ML-KEM-1024** ($k=4$) — measuring `keygen`, `encaps`, `decaps`, and implicit-rejection `decaps_rej` (1-bit ciphertext flip `ct[0] ^= 0x01`), plus an on-device **cross-library & cross-board deterministic `keygen`/`encaps`/`decaps`/`rej_ss` check** (`src/mlkem_xcheck.c`).
-- **Full NIST FIPS 204 ML-DSA Triad:** **ML-DSA-44** ($(k,l)=(4,4)$), **ML-DSA-65** ($(k,l)=(6,5)$), and **ML-DSA-87** ($(k,l)=(8,7)$) — measuring deterministic `keygen`, deterministic pure `sign` (`ctx = empty`, `rnd = 0x00*32`, fixed message `0x00..0x1F`), valid `verify`, invalid `verify_bad` (1-bit signature flip `sig[0] ^= 0x01`), plus an on-device **cross-library & cross-board deterministic signature check** (`src/mldsa_xcheck.c`).
+- **Full NIST FIPS 203 ML-KEM Triad:** **ML-KEM-512** ($k=2$), **ML-KEM-768** ($k=3$), and **ML-KEM-1024** ($k=4$) — measuring `keygen`, `encaps`, `decaps`, and implicit-rejection `decaps_rej` (1-bit ciphertext flip `ct[0] ^= 0x01`), plus an on-device **cross-library & cross-board deterministic `keygen`/`encaps`/`decaps`/`rej_ss` check** (`src/xcheck/mlkem_xcheck.c`).
+- **Full NIST FIPS 204 ML-DSA Triad:** **ML-DSA-44** ($(k,l)=(4,4)$), **ML-DSA-65** ($(k,l)=(6,5)$), and **ML-DSA-87** ($(k,l)=(8,7)$) — measuring deterministic `keygen`, deterministic pure `sign` (`ctx = empty`, `rnd = 0x00*32`, fixed message `0x00..0x1F`), valid `verify`, invalid `verify_bad` (1-bit signature flip `sig[0] ^= 0x01`), plus an on-device **cross-library & cross-board deterministic signature check** (`src/xcheck/mldsa_xcheck.c`).
 - **Four Cryptographic Stacks:**
   1. **Nordic / Oberon PSA Crypto `2.1.0` + `nrf_oberon`** — Cortex-M33-optimized implementation shipped in nRF Connect SDK `v3.4.2`, benchmarked both via direct `ocrypto_ml_kem{512,768,1024}` / `ocrypto_ml_dsa{44,65,87}` calls and via the standard **Arm PSA Crypto 1.4 PQC Extension API** (`psa_encapsulate`, `psa_decapsulate`, `psa_sign_message`, `psa_verify_message`).
   2. **wolfSSL `5.9.4`** — Open-source portable C (`WOLFSSL_WC_MLKEM`, `WOLFSSL_HAVE_MLDSA`, `WOLFSSL_SMALL_STACK`).
@@ -41,20 +41,27 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │   │   ├── KATs/                              # NIST FIPS 203 & FIPS 204 ACVP Known Answer Test vectors
 │   │   │   ├── kat_mlkem512.h / 768.h / 1024.h
 │   │   │   └── kat_mldsa.h
-│   │   ├── wolfssl_mlkem_bench.c / .h         # wolfSSL ML-KEM-512/768/1024 tests & DWT cycle harness
-│   │   ├── wolfssl_mldsa_bench.c / .h         # wolfSSL ML-DSA-44/65/87 tests & DWT cycle harness
-│   │   ├── openssl_mlkem_bench.c / .h         # OpenSSL 3.5 ML-KEM-512/768/1024 tests & DWT harness
-│   │   ├── openssl_mldsa_bench.c / .h         # OpenSSL 3.5 ML-DSA-44/65/87 tests & DWT harness
-│   │   ├── openssl_shim/                      # Minimal Zephyr/TRNG/WPACKET shim for unmodified OpenSSL 3.5
-│   │   ├── mlkem_native_bench.c / .h          # mlkem-native v2.1.0 ML-KEM-512/768/1024 tests & DWT harness
-│   │   ├── mlkem_native_cfg/                  # Monolithic multilevel config for mlkem-native v2.1.0
-│   │   ├── mldsa_native_bench.c / .h          # mldsa-native ML-DSA-44/65/87 tests & DWT harness
-│   │   ├── mldsa_native_cfg/                  # Monolithic multilevel config for mldsa-native
-│   │   ├── oberon_mlkem_bench.c / .h          # Nordic/Oberon ocrypto + PSA Crypto 1.4 ML-KEM tests & DWT harness
-│   │   ├── oberon_mldsa_bench.c / .h          # Nordic/Oberon ocrypto + PSA Crypto 1.4 ML-DSA tests & DWT harness
-│   │   ├── mlkem_xcheck.c / .h                # Cross-library & cross-board deterministic ML-KEM encaps/decaps/rej verifier
-│   │   ├── mldsa_xcheck.c / .h                # Cross-library & cross-board deterministic ML-DSA signature verifier
-│   │   └── oberon_psa_compat.h                # CMake shim for NCS v3.4.2 PSA ML-KEM/ML-DSA wrapper & config macros
+│   │   ├── wolfssl/                           # wolfSSL 5.9.4 ML-KEM & ML-DSA tests & DWT harnesses
+│   │   │   ├── wolfssl_mlkem_bench.c / .h
+│   │   │   └── wolfssl_mldsa_bench.c / .h
+│   │   ├── openssl/                           # OpenSSL 3.5 Zephyr shim + ML-KEM & ML-DSA harnesses
+│   │   │   ├── include/                       # Minimal OpenSSL internal shim headers
+│   │   │   ├── openssl_zephyr_shim.c
+│   │   │   ├── openssl_mlkem_bench.c / .h
+│   │   │   └── openssl_mldsa_bench.c / .h
+│   │   ├── mlkem_native/                      # mlkem-native v2.1.0 multilevel config & ML-KEM-512/768/1024 harness
+│   │   │   ├── mlkn_zephyr_config.h / mlkem_native_all.c / .h
+│   │   │   └── mlkem_native_bench.c / .h
+│   │   ├── mldsa_native/                      # mldsa-native multilevel config & ML-DSA-44/65/87 harness
+│   │   │   ├── mldn_zephyr_config.h / mldsa_native_all.c / .h
+│   │   │   └── mldsa_native_bench.c / .h
+│   │   ├── oberon/                            # Nordic/Oberon ocrypto + PSA Crypto 1.4 harnesses & NCS compat shim
+│   │   │   ├── oberon_mlkem_bench.c / .h
+│   │   │   ├── oberon_mldsa_bench.c / .h
+│   │   │   └── oberon_psa_compat.h
+│   │   └── xcheck/                            # Cross-library & cross-board deterministic ML-KEM & ML-DSA verifiers
+│   │       ├── mlkem_xcheck.c / .h
+│   │       └── mldsa_xcheck.c / .h
 │   └── third_party/                           # Clean Git submodules (unmodified)
 │       ├── wolfssl/                           # wolfSSL 5.9.4 (commit 817caea9)
 │       ├── openssl/                           # OpenSSL 3.5 (openssl-3.5 branch, commit ee8e3a49)
@@ -173,7 +180,7 @@ python3 -I scripts/verify_cycles.py \
 
 ---
 
-### 3.2 Cross-Library & Cross-Board Deterministic ML-KEM Verification (`src/mlkem_xcheck.c`)
+### 3.2 Cross-Library & Cross-Board Deterministic ML-KEM Verification (`src/xcheck/mlkem_xcheck.c`)
 
 Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit rejection `J(z || ct_bad) = SHAKE256(z || ct_bad, 32)` (`ct_bad = ct` with `ct_bad[0] ^= 0x01`) are completely deterministic. On-device execution of `mlkem_crosscheck_run_all()` confirmed **100% byte-identical `ek`, `dk`, `ct`, valid `ss`, and implicit-rejection `ss_rej`** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mlkem_xcheck.txt`) and all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mlkem_xcheck.txt`):
 
@@ -260,7 +267,7 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 
 ## 4. Detailed ML-DSA (FIPS 204) Benchmark Results
 
-### 4.1 Cross-Library & Cross-Board Deterministic Signature Verification (`src/mldsa_xcheck.c`)
+### 4.1 Cross-Library & Cross-Board Deterministic Signature Verification (`src/xcheck/mldsa_xcheck.c`)
 
 Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed secret key and message (`0x00..0x1F`) is completely deterministic under FIPS 204, every conformant implementation must execute the **exact same number of rejection-sampling attempts** and output the **exact same signature byte-for-byte**. On-device execution of `mldsa_crosscheck_run_all()` confirmed **100% byte-identical signatures** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mldsa_xcheck.txt`) and all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mldsa_xcheck.txt`):
 
@@ -375,7 +382,7 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 5. **Three Real-World Zephyr / NCS Gotchas Solved Without Dirtying Submodules:**
    - **Zephyr RP2350 `CPU_CORTEX_M_HAS_DWT` Omission (`firmware/Kconfig`):** Upstream `soc/raspberrypi/rpi_pico/rp2350/Kconfig` omits `select CPU_CORTEX_M_HAS_DWT` on `SOC_RP2350A_M33`, causing `CONFIG_TIMING_FUNCTIONS` to silently fall back to the 24-bit SysTick counter (`sys_clock_cycle_get_64`) and drop wraps on IRQ-locked operations `>3M` cycles. Fixed cleanly in `firmware/Kconfig`.
    - **Zephyr `CONFIG_HEAP_MEM_POOL_SIZE` vs. `picolibc` `malloc()` Arena (`firmware/prj.conf`):** Reserving a large Zephyr kernel `k_heap` shrinks `picolibc`'s `malloc()` arena (which uses remaining unused SRAM), causing `MEMORY_E (-125)` on ML-DSA-87's ~138 KB heap allocations. Keeping `CONFIG_HEAP_MEM_POOL_SIZE=16384` leaves `>220–360 KB` for `malloc()`.
-   - **NCS `v3.4.2` Experimental PSA PQC Glue (`firmware/src/oberon_psa_compat.h`):** Bridges symbol naming (`oberon_key_encapsulate` vs. `oberon_encapsulate`) and missing `PSA_WANT_ALG_ML_DSA` / `PSA_WANT_ML_DSA_KEY_SIZE_*` forwarding via a CMake `-include` header.
+   - **NCS `v3.4.2` Experimental PSA PQC Glue (`firmware/src/oberon/oberon_psa_compat.h`):** Bridges symbol naming (`oberon_key_encapsulate` vs. `oberon_encapsulate`) and missing `PSA_WANT_ALG_ML_DSA` / `PSA_WANT_ML_DSA_KEY_SIZE_*` forwarding via a CMake `-include` header.
 
 ---
 

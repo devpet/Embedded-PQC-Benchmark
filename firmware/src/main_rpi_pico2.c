@@ -1,10 +1,12 @@
 /*
  * Standalone main entry point for Raspberry Pi Pico 2
- * (rpi_pico2/rp2350a/m33 — RP2350A Arm Cortex-M33 @ 150 MHz, 520 KB SRAM, HW TRNG).
+ * (rpi_pico2/rp2350a/m33 — RP2350A Arm Cortex-M33 @ 150 MHz, 520 KB SRAM,
+ * 4 MB QSPI XIP Flash, RP2350 HW TRNG).
  *
  * Runs the full FIPS 203 ML-KEM triad (512, 768, 1024) and FIPS 204 ML-DSA
  * triad (44, 65, 87) correctness tests, DWT cycle benchmarks, and cross-library
- * deterministic signature verification across three portable C implementations:
+ * deterministic interoperability checks (ML-KEM keygen/encaps/decaps/rej_ss and
+ * ML-DSA deterministic sign/verify) across three portable C stacks:
  *   1. wolfSSL 5.9.4
  *   2. OpenSSL 3.5
  *   3. pq-code-package/mlkem-native v2.1.0 & mldsa-native
@@ -13,14 +15,14 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
 
-#include "wolfssl_mlkem_bench.h"
-#include "mlkem_native_bench.h"
-#include "openssl_mlkem_bench.h"
-#include "mlkem_xcheck.h"
-#include "wolfssl_mldsa_bench.h"
-#include "openssl_mldsa_bench.h"
-#include "mldsa_native_bench.h"
-#include "mldsa_xcheck.h"
+#include "wolfssl/wolfssl_mlkem_bench.h"
+#include "mlkem_native/mlkem_native_bench.h"
+#include "openssl/openssl_mlkem_bench.h"
+#include "xcheck/mlkem_xcheck.h"
+#include "wolfssl/wolfssl_mldsa_bench.h"
+#include "openssl/openssl_mldsa_bench.h"
+#include "mldsa_native/mldsa_native_bench.h"
+#include "xcheck/mldsa_xcheck.h"
 
 int main(void)
 {
@@ -30,6 +32,8 @@ int main(void)
     printk("  Board: Raspberry Pi Pico 2 (RP2350A Arm Cortex-M33 @ 150 MHz)\n");
     printk("================================================================\n");
 
+    /* Quick single-purpose builds (-DCMAKE_C_FLAGS="-DMLKEM_XCHECK_ONLY" or
+     * "-DMLDSA_XCHECK_ONLY") run only the cross-library check in seconds. */
 #if defined(MLKEM_XCHECK_ONLY)
     printk("\n=== [Pico 2 ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===\n");
     (void)mlkem_crosscheck_run_all();
@@ -43,7 +47,9 @@ int main(void)
     return 0;
 #endif
 
-    /* 1. wolfSSL 5.9.4 */
+    /* ==================== FIPS 203 ML-KEM (512 / 768 / 1024) ==================== */
+
+    /* [ML-KEM 1/3] wolfSSL 5.9.4 */
     printk("\n=== [Pico 2 1/3] wolfSSL 5.9.4 ML-KEM-512/768/1024 Tests ===\n");
     fails += wolfssl_mlkem512_run_all_tests();
     fails += wolfssl_mlkem768_run_all_tests();
@@ -57,7 +63,7 @@ int main(void)
     wolfssl_mlkem768_measure_cycles();
     wolfssl_mlkem1024_measure_cycles();
 
-    /* 2. OpenSSL 3.5 */
+    /* [ML-KEM 2/3] OpenSSL 3.5 */
     printk("\n=== [Pico 2 2/3] OpenSSL 3.5 ML-KEM-512/768/1024 Tests ===\n");
     fails += openssl_mlkem512_run_all_tests();
     fails += openssl_mlkem768_run_all_tests();
@@ -71,7 +77,7 @@ int main(void)
     openssl_mlkem768_measure_cycles();
     openssl_mlkem1024_measure_cycles();
 
-    /* 3. pq-code-package/mlkem-native v2.1.0 */
+    /* [ML-KEM 3/3] pq-code-package/mlkem-native v2.1.0 */
     printk("\n=== [Pico 2 3/3] mlkem-native v2.1.0 ML-KEM-512/768/1024 Tests ===\n");
     fails += mlkn_mlkem512_run_all_tests();
     fails += mlkn_mlkem768_run_all_tests();
@@ -85,8 +91,9 @@ int main(void)
     mlkn_mlkem768_measure_cycles();
     mlkn_mlkem1024_measure_cycles();
 
-    /* Cross-library ML-KEM interoperability (byte-identical ct, ss, and
-     * FIPS 203 implicit-rejection ss_rej across all stacks). */
+    /* [ML-KEM X-CHECK] Cross-library deterministic interoperability check:
+     * byte-identical ek, dk, ct, valid ss, and 1-bit-flip implicit-rejection
+     * ss_rej + 3 x 3 encaps/decaps matrix + SHA-256 digests across all 3 stacks. */
     printk("\n=== [Pico 2 ML-KEM X-CHECK] Cross-library deterministic encaps/decaps check ===\n");
     fails += mlkem_crosscheck_run_all();
     if (fails != 0) {
@@ -94,11 +101,13 @@ int main(void)
         return -1;
     }
 
+    /* ==================== FIPS 204 ML-DSA (44 / 65 / 87) ==================== */
+
     printk("\n================================================================\n");
     printk("  FIPS 204 ML-DSA-44 / ML-DSA-65 / ML-DSA-87 Benchmarks\n");
     printk("================================================================\n");
 
-    /* 4. wolfSSL 5.9.4 ML-DSA */
+    /* [ML-DSA 1/3] wolfSSL 5.9.4 */
     printk("\n=== [Pico 2 ML-DSA 1/3] wolfSSL 5.9.4 ML-DSA-44/65/87 Tests ===\n");
     fails += wolfssl_mldsa44_run_all_tests();
     fails += wolfssl_mldsa65_run_all_tests();
@@ -112,7 +121,7 @@ int main(void)
     wolfssl_mldsa65_measure_cycles();
     wolfssl_mldsa87_measure_cycles();
 
-    /* 5. OpenSSL 3.5 ML-DSA */
+    /* [ML-DSA 2/3] OpenSSL 3.5 */
     printk("\n=== [Pico 2 ML-DSA 2/3] OpenSSL 3.5 ML-DSA-44/65/87 Tests ===\n");
     fails += openssl_mldsa44_run_all_tests();
     fails += openssl_mldsa65_run_all_tests();
@@ -126,7 +135,7 @@ int main(void)
     openssl_mldsa65_measure_cycles();
     openssl_mldsa87_measure_cycles();
 
-    /* 6. pq-code-package/mldsa-native */
+    /* [ML-DSA 3/3] pq-code-package/mldsa-native */
     printk("\n=== [Pico 2 ML-DSA 3/3] mldsa-native ML-DSA-44/65/87 Tests ===\n");
     fails += mldn_mldsa44_run_all_tests();
     fails += mldn_mldsa65_run_all_tests();
@@ -140,8 +149,9 @@ int main(void)
     mldn_mldsa65_measure_cycles();
     mldn_mldsa87_measure_cycles();
 
-    /* 7. Cross-library ML-DSA interoperability (byte-identical deterministic
-     *    signatures + 3 x 3 verify matrix + SHA-256 digests). */
+    /* [ML-DSA X-CHECK] Cross-library deterministic interoperability check:
+     * byte-identical deterministic signatures + 3 x 3 verify/corrupted-sig
+     * reject matrix + SHA-256 digests across all 3 stacks. */
     printk("\n=== [Pico 2 ML-DSA X-CHECK] Cross-library deterministic signature check ===\n");
     fails += mldsa_crosscheck_run_all();
     if (fails != 0) {

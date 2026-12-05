@@ -12,7 +12,7 @@
  */
 
 #include "mldsa_native_bench.h"
-#include "mldsa_native_cfg/mldsa_native_all.h"
+#include "mldsa_native_all.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -456,7 +456,7 @@ void mldn_mldsa87_measure_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mldsa_xcheck.h"
+#include "xcheck/mldsa_xcheck.h"
 
 static const mldn_profile_t *mldn_prof_for(int level)
 {

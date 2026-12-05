@@ -12,7 +12,7 @@
  */
 
 #include "mlkem_native_bench.h"
-#include "mlkem_native_cfg/mlkem_native_all.h"
+#include "mlkem_native_all.h"
 
 #include <stdint.h>
 #include <string.h>
@@ -576,7 +576,7 @@ void mlkn_mlkem1024_measure_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mlkem_xcheck.h"
+#include "xcheck/mlkem_xcheck.h"
 
 static int mlkn_mlkem_params(int level, size_t *ct_sz,
                              const uint8_t **d, const uint8_t **z,

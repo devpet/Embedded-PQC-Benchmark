@@ -655,7 +655,7 @@ void oberon_psa_mldsa_measure_all_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mldsa_xcheck.h"
+#include "xcheck/mldsa_xcheck.h"
 
 static const obdsa_profile_t *obdsa_prof_for(int level)
 {

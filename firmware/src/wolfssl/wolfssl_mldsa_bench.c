@@ -545,7 +545,7 @@ int wolfssl_mldsa87_measure_cycles(void)
 
 /* ==================== Cross-Library Check Adapters ==================== */
 
-#include "mldsa_xcheck.h"
+#include "xcheck/mldsa_xcheck.h"
 #include <wolfssl/wolfcrypt/error-crypt.h>
 
 static const wdsa_profile_t *wdsa_prof_for(int level)
