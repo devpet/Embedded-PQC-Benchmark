@@ -68,11 +68,22 @@ static const uint8_t mldn_fixed_msg[32] = {
 static const uint8_t mldn_pure_empty_pre[2] = { 0x00, 0x00 };
 static const uint8_t mldn_zero_rnd[32]      = { 0 };
 
+#include "bench_scratch.h"
+
 static const mldn_profile_t *md_prof;
-static uint8_t md_pk[MLDN_MAX_PK_SZ];
-static uint8_t md_sk[MLDN_MAX_SK_SZ];
-static uint8_t md_sig[MLDN_MAX_SIG_SZ];
-static uint8_t md_sig_bad[MLDN_MAX_SIG_SZ];
+typedef struct {
+    uint8_t f_pk[MLDN_MAX_PK_SZ];
+    uint8_t f_sk[MLDN_MAX_SK_SZ];
+    uint8_t f_sig[MLDN_MAX_SIG_SZ];
+    uint8_t f_sig_bad[MLDN_MAX_SIG_SZ];
+} mldn_ws_t;
+BUILD_ASSERT(sizeof(mldn_ws_t) <= BENCH_SCRATCH_BYTES, "mldn_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define mldn_ws    (*(mldn_ws_t *)g_bench_scratch)
+#define md_pk      (mldn_ws.f_pk)
+#define md_sk      (mldn_ws.f_sk)
+#define md_sig     (mldn_ws.f_sig)
+#define md_sig_bad (mldn_ws.f_sig_bad)
 
 static uint32_t mdw_init[MLDN_WARM_RUNS];
 static uint32_t mdw_prep[MLDN_WARM_RUNS];

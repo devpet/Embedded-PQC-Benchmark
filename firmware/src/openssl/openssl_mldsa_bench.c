@@ -65,10 +65,19 @@ static const uint8_t odsa_fixed_msg[32] = {
 
 static const uint8_t odsa_zero_rnd[32] = { 0 };
 
+#include "bench_scratch.h"
+
 static const odsa_profile_t *od_prof;
 static ML_DSA_KEY *od_key;
-static uint8_t     od_sig[ODSA_MAX_SIG_SZ];
-static uint8_t     od_sig_bad[ODSA_MAX_SIG_SZ];
+typedef struct {
+    uint8_t f_sig[ODSA_MAX_SIG_SZ];
+    uint8_t f_sig_bad[ODSA_MAX_SIG_SZ];
+} odsa_ws_t;
+BUILD_ASSERT(sizeof(odsa_ws_t) <= BENCH_SCRATCH_BYTES, "odsa_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define odsa_ws    (*(odsa_ws_t *)g_bench_scratch)
+#define od_sig     (odsa_ws.f_sig)
+#define od_sig_bad (odsa_ws.f_sig_bad)
 static size_t      od_sig_len;
 
 static uint32_t odw_init[ODSA_WARM_RUNS];

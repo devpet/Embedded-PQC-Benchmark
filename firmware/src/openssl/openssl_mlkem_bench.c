@@ -73,18 +73,34 @@ static const uint8_t openssl_fixed_m[32] = {
     0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
 };
 
-/* Static buffers keep large ML-KEM buffers off the thread stack. */
+#include "bench_scratch.h"
+
+/* Shared static scratch arena keeps large ML-KEM buffers off the thread stack. */
 static const openssl_profile_t *o_prof;
 static ML_KEM_KEY *o_key;
-static uint8_t  o_seed[ML_KEM_SEED_BYTES];
-static uint8_t  o_ek[OSSL_MAX_PK_SZ];
-static uint8_t  o_dk[OSSL_MAX_SK_SZ];
-static uint8_t  o_ct[OSSL_MAX_CT_SZ];
-static uint8_t  o_ct_bad[OSSL_MAX_CT_SZ];
-static uint8_t  o_ss_enc[OSSL_SS_SZ];
-static uint8_t  o_ss_dec[OSSL_SS_SZ];
-static uint8_t  o_ss_rej1[OSSL_SS_SZ];
-static uint8_t  o_ss_rej2[OSSL_SS_SZ];
+typedef struct {
+    uint8_t f_seed[ML_KEM_SEED_BYTES];
+    uint8_t f_ek[OSSL_MAX_PK_SZ];
+    uint8_t f_dk[OSSL_MAX_SK_SZ];
+    uint8_t f_ct[OSSL_MAX_CT_SZ];
+    uint8_t f_ct_bad[OSSL_MAX_CT_SZ];
+    uint8_t f_ss_enc[OSSL_SS_SZ];
+    uint8_t f_ss_dec[OSSL_SS_SZ];
+    uint8_t f_ss_rej1[OSSL_SS_SZ];
+    uint8_t f_ss_rej2[OSSL_SS_SZ];
+} okem_ws_t;
+BUILD_ASSERT(sizeof(okem_ws_t) <= BENCH_SCRATCH_BYTES, "okem_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define okem_ws   (*(okem_ws_t *)g_bench_scratch)
+#define o_seed    (okem_ws.f_seed)
+#define o_ek      (okem_ws.f_ek)
+#define o_dk      (okem_ws.f_dk)
+#define o_ct      (okem_ws.f_ct)
+#define o_ct_bad  (okem_ws.f_ct_bad)
+#define o_ss_enc  (okem_ws.f_ss_enc)
+#define o_ss_dec  (okem_ws.f_ss_dec)
+#define o_ss_rej1 (okem_ws.f_ss_rej1)
+#define o_ss_rej2 (okem_ws.f_ss_rej2)
 
 static uint32_t ow_init[OSSL_WARM_RUNS];
 static uint32_t ow_prep[OSSL_WARM_RUNS];

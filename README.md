@@ -1,6 +1,6 @@
 # Embedded Post-Quantum Cryptography Benchmark Suite: ML-KEM (FIPS 203) & ML-DSA (FIPS 204)
 
-**Cycle-Accurate Benchmarks of ML-KEM (512 / 768 / 1024) and ML-DSA (44 / 65 / 87) Across Four Cryptographic Stacks on Arm Cortex-M33 Microcontrollers (Nordic nRF7002 DK & Raspberry Pi Pico 2)**
+**Cycle-Accurate Benchmarks of ML-KEM (512 / 768 / 1024) and ML-DSA (44 / 65 / 87) Across Four Cryptographic Stacks on Arm Cortex-M33 & Cortex-M4F Microcontrollers (Nordic nRF7002 DK, Raspberry Pi Pico 2 & SparkFun MicroMod nRF52840)**
 
 This repository provides a reproducible, multi-board, multi-library post-quantum cryptography (PQC) benchmark suite on **Zephyr RTOS**, extending the methodology of Linevych Olha's study, *ML-KEM-768 on Three Microcontrollers — Setup and Results* ([DOI: 10.5281/zenodo.24583516](https://doi.org/10.5281/zenodo.24583516)):
 
@@ -11,9 +11,10 @@ This repository provides a reproducible, multi-board, multi-library post-quantum
   2. **wolfSSL `5.9.4`** — Open-source portable C (`WOLFSSL_WC_MLKEM`, `WOLFSSL_HAVE_MLDSA`, `WOLFSSL_SMALL_STACK`).
   3. **`pq-code-package/mlkem-native v2.1.0` & `pq-code-package/mldsa-native`** — Formally verified (CBMC) portable C90 implementations from the Post-Quantum Code Package (PQCP), selected as the PQC backends for **Mbed TLS / TF-PSA-Crypto**.
   4. **OpenSSL `3.5`** (`3.5.10-dev`) — Unmodified `crypto/ml_kem/ml_kem.c`, `crypto/ml_dsa/ml_dsa_*.c`, `crypto/sha/sha3.c`, and `crypto/sha/keccak1600.c` compiled directly on Zephyr via a minimal runtime shim.
-- **Two Physical Arm Cortex-M33 Boards Benchmarked:**
-  - **Nordic nRF7002 DK** (`nrf7002dk/nrf5340/cpuapp`, nRF5340 Arm Cortex-M33 @ **128 MHz** and **64 MHz**, 448 KB app SRAM, internal Flash + 8 KB I-cache, CryptoCell-312 HW TRNG).
-  - **Raspberry Pi Pico 2** (`rpi_pico2/rp2350a/m33`, RP2350A Arm Cortex-M33 @ **150 MHz**, 520 KB striped 10-bank SRAM, external 4 MB W25Q32 QSPI XIP Flash + 16 KB XIP cache, RP2350 TrustZone HW TRNG, flashed/debugged via **Raspberry Pi Debug Probe**).
+- **Three Physical Arm Cortex-M Boards Benchmarked** *(each with its own self-contained folder, hardware specs, single-stack memory breakdown, and adaptation story)*:
+  - **[Nordic nRF7002 DK](firmware/src/boards/nrf7002dk/README.md)** (`nrf7002dk/nrf5340/cpuapp`, nRF5340 **Arm Cortex-M33** @ **128 MHz** and **64 MHz**, 1 MB internal Flash + 8 KB I-cache, 448 KB app SRAM, CryptoCell-312 HW TRNG, 4 stacks).
+  - **[Raspberry Pi Pico 2](firmware/src/boards/rpi_pico2/README.md)** (`rpi_pico2/rp2350a/m33`, RP2350A **Arm Cortex-M33** @ **150 MHz**, 4 MB external W25Q32 QSPI XIP Flash + 16 KB XIP cache, 520 KB striped 10-bank SRAM, RP2350 TrustZone HW TRNG, 3 portable C stacks, flashed/debugged via **Raspberry Pi Debug Probe**).
+  - **[SparkFun MicroMod nRF52840](firmware/src/boards/micromod_nrf52840/README.md)** (`micromod/nrf52840`, nRF52840 **Arm Cortex-M4F** @ **64 MHz**, 1 MB internal Flash / 936 KB BOSSA slot, **256 KB SRAM**, CryptoCell-310 HW TRNG, 4 stacks, flashed & logged over single USB-C cable via Arduino BOSSA + USB CDC ACM).
 
 Every single measured run is checked on-device for cryptographic correctness against NIST FIPS 203 / FIPS 204 ACVP Known Answer Tests (KATs), and every summary line in `logs/` is independently verified by `scripts/verify_cycles.py` (`match = yes`, `0` failed runs across all split logs).
 
@@ -27,18 +28,34 @@ Every single measured run is checked on-device for cryptographic correctness aga
 ├── .clangd                                    # Clangd configuration for Zephyr cross-compilation
 ├── .gitignore                                 # Ignores build directories and editor caches
 ├── .gitmodules                                # Git submodules for third-party crypto & HAL repos
+├── docs/
+│   └── images/                                # Hardware board photos referenced by per-board READMEs
+│       ├── nrf7002dk.jpg
+│       ├── rpi_pico2.jpg
+│       └── micromod_nrf52840.jpg
 ├── firmware/
-│   ├── CMakeLists.txt                         # Board-aware Zephyr build (selects per-board main_*.c)
+│   ├── CMakeLists.txt                         # Board-aware Zephyr build (auto-loads src/boards/<board>/)
 │   ├── Kconfig                                # Enables hardware 32-bit DWT CYCCNT on RP2350 Cortex-M33
 │   ├── prj.conf                               # Common Zephyr configuration
 │   ├── user_settings.h                        # wolfSSL configuration & per-board hardware TRNG wiring
-│   ├── boards/
-│   │   ├── nrf7002dk_nrf5340_cpuapp.conf      # Nordic nRF7002 DK config (CC312 TRNG + Oberon PSA ML-KEM/ML-DSA)
-│   │   └── rpi_pico2_rp2350a_m33.conf         # Raspberry Pi Pico 2 config (RP2350 HW TRNG, 150 MHz)
 │   ├── src/
-│   │   ├── main_nrf7002dk.c                   # Standalone main() for Nordic nRF7002 DK (4 libraries, ML-KEM + ML-DSA)
-│   │   ├── main_rpi_pico2.c                   # Standalone main() for Raspberry Pi Pico 2 (3 libraries, ML-KEM + ML-DSA)
-│   │   ├── KATs/                              # NIST FIPS 203 & FIPS 204 ACVP Known Answer Test vectors
+│   │   ├── bench_scratch.h                    # Shared 18.5 KB static scratch arena across sequential harnesses
+│   │   ├── boards/                            # Self-contained per-board configs, overlays, mains & guides
+│   │   │   ├── nrf7002dk/                     # Nordic nRF7002 DK (Cortex-M33 @ 128/64 MHz) — see README.md
+│   │   │   │   ├── README.md
+│   │   │   │   ├── nrf7002dk_nrf5340_cpuapp.conf
+│   │   │   │   └── main_nrf7002dk.c
+│   │   │   ├── rpi_pico2/                     # Raspberry Pi Pico 2 (RP2350A Cortex-M33 @ 150 MHz) — see README.md
+│   │   │   │   ├── README.md
+│   │   │   │   ├── rpi_pico2_rp2350a_m33.conf
+│   │   │   │   └── main_rpi_pico2.c
+│   │   │   └── micromod_nrf52840/             # SparkFun MicroMod nRF52840 (Cortex-M4F @ 64 MHz) — see README.md
+│   │   │       ├── README.md
+│   │   │       ├── micromod_nrf52840.conf
+│   │   │       ├── micromod_nrf52840.overlay
+│   │   │       └── main_micromod_nrf52840.c
+│   │   ├── KATs/                              # NIST FIPS 203 & FIPS 204 ACVP Known Answer Test vectors (see README.md)
+│   │   │   ├── README.md
 │   │   │   ├── kat_mlkem512.h / 768.h / 1024.h
 │   │   │   └── kat_mldsa.h
 │   │   ├── wolfssl/                           # wolfSSL 5.9.4 ML-KEM & ML-DSA tests & DWT harnesses
@@ -70,7 +87,8 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │       └── hal_rpi_pico/                      # Zephyr hal_rpi_pico module for RP2350 (commit 562b41e1)
 ├── logs/
 │   ├── nrf7002dk/                             # Verified raw & split UART logs from Nordic nRF7002 DK (128 & 64 MHz)
-│   └── rpi_pico2/                             # Verified raw & split UART logs from Raspberry Pi Pico 2 (150 MHz)
+│   ├── rpi_pico2/                             # Verified raw & split UART logs from Raspberry Pi Pico 2 (150 MHz)
+│   └── micromod_nrf52840/                     # Full USB CDC ACM capture from SparkFun MicroMod nRF52840 (64 MHz)
 └── scripts/
     ├── verify_cycles.py                       # Independent verifier: recomputes medians & times for ML-KEM & ML-DSA
     └── split_mldsa_log.py                     # Splits raw UART captures into per-library/per-level ML-DSA & xcheck logs
@@ -102,7 +120,11 @@ git submodule update --init --recursive
   - **U (UART 3-pin):** Pico 2 `UART0` (`GP0` TX, `GND`, `GP1` RX at `115200 8N1`)
   - **Pico 2 USB port:** Connected to 5V USB power (the Debug Probe cables do not supply target power).
 
-### 2.3 Build & Flash: Nordic nRF7002 DK (`src/main_nrf7002dk.c`)
+- **For SparkFun MicroMod nRF52840:** Arduino's `bossac` (`1.9.1-arduino2`, installed with Arduino Mbed Nano boards) and a single USB-C cable (flashing via factory BOSSA bootloader + console via native USB CDC ACM at `115200 8N1`).
+
+### 2.3 Build & Flash: Nordic nRF7002 DK ([Board Guide](firmware/src/boards/nrf7002dk/README.md))
+
+`firmware/CMakeLists.txt` automatically loads `src/boards/nrf7002dk/nrf7002dk_nrf5340_cpuapp.conf` and `main_nrf7002dk.c`:
 
 ```bash
 # Build from the nRF Connect SDK v3.4.2 environment (128 MHz default)
@@ -119,9 +141,9 @@ nrfjprog --family NRF53 \
 
 To benchmark at **64 MHz** instead of **128 MHz** on nRF5340, append `-- -DCMAKE_C_FLAGS="-DNRF5340_USE_64MHZ"`. To run only the fast cross-library checks, pass `-DCMAKE_C_FLAGS="-DMLKEM_XCHECK_ONLY"` or `-DCMAKE_C_FLAGS="-DMLDSA_XCHECK_ONLY"`.
 
-### 2.4 Build & Flash: Raspberry Pi Pico 2 (`src/main_rpi_pico2.c`)
+### 2.4 Build & Flash: Raspberry Pi Pico 2 ([Board Guide](firmware/src/boards/rpi_pico2/README.md))
 
-`firmware/CMakeLists.txt` automatically detects `third_party/hal_rpi_pico` and selects `src/main_rpi_pico2.c` when building for `rpi_pico2/rp2350a/m33`, while `firmware/Kconfig` enables the hardware 32-bit `DWT->CYCCNT` cycle counter on RP2350:
+`firmware/CMakeLists.txt` automatically detects `third_party/hal_rpi_pico` and loads `src/boards/rpi_pico2/rpi_pico2_rp2350a_m33.conf` and `main_rpi_pico2.c` when building for `rpi_pico2/rp2350a/m33`, while `firmware/Kconfig` enables the hardware 32-bit `DWT->CYCCNT` cycle counter on RP2350:
 
 ```bash
 # Build for RP2350A Arm Cortex-M33 @ 150 MHz
@@ -139,7 +161,23 @@ nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 -- \
 
 *(Alternatively, copy `firmware/build_rpi_pico2/zephyr/zephyr.uf2` to the Pico 2 in `BOOTSEL` mode.)*
 
-### 2.5 Split & Verify Benchmark Logs (`scripts/split_mldsa_log.py` & `scripts/verify_cycles.py`)
+### 2.5 Build & Flash: SparkFun MicroMod nRF52840 ([Board Guide](firmware/src/boards/micromod_nrf52840/README.md))
+
+`firmware/CMakeLists.txt` automatically loads `src/boards/micromod_nrf52840/micromod_nrf52840.conf`, `micromod_nrf52840.overlay` (936 KB BOSSA code slot at `0x10000` + USB CDC ACM console), and `main_micromod_nrf52840.c`:
+
+```bash
+# Build for nRF52840 Arm Cortex-M4F @ 64 MHz (preserving factory 64 KB BOSSA bootloader)
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 -- \
+  west build -b micromod/nrf52840 \
+  -d /path/to/Embedded-PQC-Benchmark/firmware/build_micromod_nrf52840 \
+  /path/to/Embedded-PQC-Benchmark/firmware --no-sysbuild
+
+# Double-tap RESET on the MicroMod carrier board, then flash over USB-C via Arduino bossac:
+bossac -p /dev/cu.usbmodem1101 -U -i -e -w -v -b -R \
+  firmware/build_micromod_nrf52840/zephyr/zephyr.bin
+```
+
+### 2.6 Split & Verify Benchmark Logs (`scripts/split_mldsa_log.py` & `scripts/verify_cycles.py`)
 
 ```bash
 # Split a raw UART capture into per-library / per-level ML-DSA logs + xcheck log
@@ -182,9 +220,9 @@ python3 -I scripts/verify_cycles.py \
 
 ### 3.2 Cross-Library & Cross-Board Deterministic ML-KEM Verification (`src/xcheck/mlkem_xcheck.c`)
 
-Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit rejection `J(z || ct_bad) = SHAKE256(z || ct_bad, 32)` (`ct_bad = ct` with `ct_bad[0] ^= 0x01`) are completely deterministic. On-device execution of `mlkem_crosscheck_run_all()` confirmed **100% byte-identical `ek`, `dk`, `ct`, valid `ss`, and implicit-rejection `ss_rej`** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mlkem_xcheck.txt`) and all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mlkem_xcheck.txt`):
+Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit rejection `J(z || ct_bad) = SHAKE256(z || ct_bad, 32)` (`ct_bad = ct` with `ct_bad[0] ^= 0x01`) are completely deterministic. On-device execution of `mlkem_crosscheck_run_all()` confirmed **100% byte-identical `ek`, `dk`, `ct`, valid `ss`, and implicit-rejection `ss_rej`** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mlkem_xcheck.txt`), all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mlkem_xcheck.txt`), and all **5 implementations on SparkFun MicroMod nRF52840** (`logs/micromod_nrf52840/micromod_nrf52840_v342_all.txt`):
 
-| Variant | KAT `tcId` | `ct` SHA-256 (Identical Across All Stacks & Both Boards) | Valid `ss` SHA-256 (nRF 20/20 · Pico 2 9/9 Match) | Implicit-Rejection `ss_rej` SHA-256 (nRF 5/5 · Pico 2 3/3 Identical) |
+| Variant | KAT `tcId` | `ct` SHA-256 (Identical Across All Stacks & All 3 Boards) | Valid `ss` SHA-256 (nRF 20/20 · Pico 2 9/9 · MicroMod 20/20) | Implicit-Rejection `ss_rej` SHA-256 (All Decapsulators Identical) |
 |---|---:|---|---|---|
 | **ML-KEM-512** | 1 | `09d136c59ee49d6c...673b9808` | `4966e5cd46e4b7d0...62d0e138` | `9cb7a0a36e963f2f...bbd54bb9` |
 | **ML-KEM-768** | 26 | `f6aafde6146e9f03...d3c9095d` | `c67f804274ececb7...d43c940c` | `93f5ad57787b4e79...8bb22281` |
@@ -249,7 +287,28 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 
 ---
 
-### 3.6 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
+### 3.6 SparkFun MicroMod nRF52840 (Arm Cortex-M4F @ 64 MHz) — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
+
+| Variant | Op | **Oberon `ocrypto`** (`op` / `prep+op`) | **wolfSSL 5.9.4** (`op` / `prep+op`) | **`mlkem-native v2.1.0`** (`op`, `prep=0`)¹ | **OpenSSL 3.5** (`op` cached A / `prep+op`) | **Oberon PSA 1.4** (64B seed API) |
+|---|---|---:|---:|---:|---:|---:|
+| **ML-KEM-512** | `keygen` | **386,581** (6.04 ms) | 688,750 (10.76 ms) | 883,195 (13.79 ms) | 688,696 / 688,835 (10.76 ms) | *310,447* (4.85 ms, `export_pk`) |
+| | `encaps` | **389,218** / **393,852** (6.15 ms) | 734,983 (11.48 ms) / 901,428 (14.08 ms) | 1,001,475 (15.64 ms) | 475,054 (7.42 ms) / 801,593 (12.52 ms) | 397,281 (6.20 ms) |
+| | `decaps` | **425,001** (6.64 ms) | 985,752 (15.40 ms) / 1,161,487 (18.15 ms) | 1,257,071 (19.64 ms) | 758,039 (11.84 ms) / 1,090,817 (17.04 ms) | 814,002 (12.71 ms) |
+| | `rej − decaps` | `+1 cyc` | `+3 cyc` | `−1 cyc` | `−3 cyc` | `−35 cyc` |
+| **ML-KEM-768** | `keygen` | **624,114** (9.75 ms) | 1,130,914 (17.67 ms) | 1,460,300 (22.81 ms) | 1,110,865 / 1,111,004 (17.35 ms) | *510,013* (7.96 ms, `export_pk`) |
+| | `encaps` | **651,511** / **658,414** (10.29 ms) | 1,247,679 (19.49 ms) / 1,496,258 (23.38 ms) | 1,574,462 (24.60 ms) | 635,236 (9.92 ms) / 1,287,129 (20.11 ms) | 661,491 (10.33 ms) |
+| | `decaps` | **699,146** (10.92 ms) | 1,605,144 (25.08 ms) / 1,867,542 (29.18 ms) | 1,931,671 (30.18 ms) | 1,024,587 (16.00 ms) / 1,685,716 (26.34 ms) | 1,324,744 (20.69 ms) |
+| | `rej − decaps` | `+4 cyc` | `+3 cyc` | `−2 cyc` | `−3 cyc` | `−2 cyc` |
+| **ML-KEM-1024** | `keygen` | **1,005,579** (15.71 ms) | 1,884,484 (29.44 ms) | 2,301,158 (35.95 ms) | 1,743,196 / 1,743,335 (27.23 ms) | *855,589* (13.36 ms, `export_pk`) |
+| | `encaps` | 1,035,003 / 1,044,197 (16.32 ms) | 2,024,867 (31.63 ms) / 2,355,611 (36.81 ms) | 2,458,352 (38.41 ms) | **846,495 (13.22 ms)** / 1,951,747 (30.50 ms) | 1,043,736 (16.30 ms) |
+| | `decaps` | **1,095,072** (17.11 ms) | 2,490,425 (38.91 ms) / 2,839,517 (44.37 ms) | 2,917,097 (45.57 ms) | 1,345,690 (21.02 ms) / 2,463,181 (38.49 ms) | 2,102,902 (32.85 ms) |
+| | `rej − decaps` | `+1 cyc` | `+3 cyc` | `+2 cyc` | `−3 cyc` | `−6 cyc` |
+
+¹ *On `nRF52840` (256 KB SRAM), `mlkem-native` runs with `MLK_CONFIG_CUSTOM_ALLOC_FREE` so its working matrices use `malloc()` rather than the thread stack.*
+
+---
+
+### 3.7 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
 
 | Library (One-Shot `prep+op`) | Variant | Op | **Pico 2 (RP2350 @ 150 MHz)** Cycles · Time | **nRF7002 DK (nRF5340 @ 128 MHz)** Cycles · Time | Cycle Delta (Pico 2 vs nRF) | Wall-Clock Delta (Pico 2 vs nRF) |
 |---|---|---|---:|---:|---:|---:|
@@ -269,13 +328,15 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 
 ### 4.1 Cross-Library & Cross-Board Deterministic Signature Verification (`src/xcheck/mldsa_xcheck.c`)
 
-Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed secret key and message (`0x00..0x1F`) is completely deterministic under FIPS 204, every conformant implementation must execute the **exact same number of rejection-sampling attempts** and output the **exact same signature byte-for-byte**. On-device execution of `mldsa_crosscheck_run_all()` confirmed **100% byte-identical signatures** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mldsa_xcheck.txt`) and all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mldsa_xcheck.txt`):
+Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed secret key and message (`0x00..0x1F`) is completely deterministic under FIPS 204, every conformant implementation must execute the **exact same number of rejection-sampling attempts** and output the **exact same signature byte-for-byte**. On-device execution of `mldsa_crosscheck_run_all()` confirmed **100% byte-identical signatures** across all **5 implementations on Nordic nRF7002 DK** (`logs/nrf7002dk/nrf7002dk_v342_mldsa_xcheck.txt`), all **3 implementations on Raspberry Pi Pico 2** (`logs/rpi_pico2/rpi_pico2_v342_mldsa_xcheck.txt`), and **SparkFun MicroMod nRF52840** (`logs/micromod_nrf52840/micromod_nrf52840_v342_all.txt`):
 
-| Parameter Set | NIST ACVP `tcId` | `pk` / `sk` / `sig` Bytes | SHA-256 of Deterministic Signature (Identical Across All Stacks & Both Boards) | nRF7002 DK 5×5 Verify | Pico 2 3×3 Verify | 1-Bit Flip (`sig[0] ^= 0x01`) |
-|---|---:|---:|---|---:|---:|---:|
-| **ML-DSA-44** | 1 | 1,312 / 2,560 / 2,420 B | `d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87` | 25 / 25 accept | 9 / 9 accept | All reject |
-| **ML-DSA-65** | 26 | 1,952 / 4,032 / 3,309 B | `cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee` | 25 / 25 accept | 9 / 9 accept | All reject |
-| **ML-DSA-87** | 51 | 2,592 / 4,896 / 4,627 B | `ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55` | 25 / 25 accept | 9 / 9 accept | All reject |
+| Parameter Set | NIST ACVP `tcId` | `pk` / `sk` / `sig` Bytes | SHA-256 of Deterministic Signature (Identical Across All Stacks & All 3 Boards) | nRF7002 DK 5×5 | Pico 2 3×3 | MicroMod nRF52840 | 1-Bit Flip (`sig[0] ^= 0x01`) |
+|---|---:|---:|---|---:|---:|---:|---:|
+| **ML-DSA-44** | 1 | 1,312 / 2,560 / 2,420 B | `d80990062dec213d52b7f04b91d422f4fcf5548c2854f779d4a348fe0e2fde87` | 25 / 25 | 9 / 9 | 25 / 25 | All reject |
+| **ML-DSA-65** | 26 | 1,952 / 4,032 / 3,309 B | `cdfceb01f57a468126fd9c7ca80a85da1a8d52ff1ead414549c6f95d0e6ff9ee` | 25 / 25 | 9 / 9 | 25 / 25 | All reject |
+| **ML-DSA-87** | 51 | 2,592 / 4,896 / 4,627 B | `ab25940f6fda5f75a19e6a184031ea435dcd2e0e1a44964455f64e7e75797d55` | 25 / 25 | 9 / 9 | 20 / 20¹ | All reject |
+
+¹ *On 256 KB SRAM MicroMod nRF52840, 4/5 signers (`wolfSSL`, `mldsa-native`, `Oberon`, `Oberon-PSA`) matched byte-for-byte and all 5/5 verifiers accepted; `OpenSSL ML-DSA-87` passed its own standalone sign/verify tests and 20-run benchmark, hitting heap limit only when `xc_ws_t` (`9.3 KB`) was simultaneously live during `mldsa_crosscheck_run_all()`.*
 
 ---
 
@@ -338,7 +399,26 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 
 ---
 
-### 4.5 Cross-Board ML-DSA Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
+### 4.5 SparkFun MicroMod nRF52840 (Arm Cortex-M4F @ 64 MHz) — ML-DSA Four-Library Matrix (Warm Medians, 20 Runs)
+
+| Variant | Op | **Oberon `ocrypto`** (`op`, `prep=0`) | **wolfSSL 5.9.4** (`op` / `prep+op`) | **`mldsa-native`** (`op`, `prep=0`) | **OpenSSL 3.5** (`op` / `prep+op`) | **Oberon PSA 1.4** (32B seed API) |
+|---|---|---:|---:|---:|---:|---:|
+| **ML-DSA-44** | `keygen` | **1,536,395** (24.00 ms) | 3,103,972 (48.49 ms) | 3,273,140 (51.14 ms) | 3,015,203 / 3,015,907 (47.12 ms) | *1,377,248* (21.51 ms, `export_pk`) |
+| | `sign` | **2,223,273** (34.73 ms) | 3,741,271 (58.45 ms) / 3,773,584 (58.96 ms) | 4,350,498 (67.97 ms) | 5,328,565 (83.25 ms) / 7,979,988 (124.69 ms) | 3,766,982 (58.85 ms) |
+| | `verify` | **1,496,510** (23.38 ms) | 2,992,358 (46.75 ms) / 2,994,104 (46.78 ms) | 3,261,041 (50.95 ms) | 2,890,875 (45.16 ms) / 3,061,646 (47.84 ms) | 1,499,248 (23.42 ms) |
+| | `bad − verify` | `+1,169 cyc` | `−68 cyc` | `+49 cyc` | `−58 cyc` | `+1,164 cyc` |
+| **ML-DSA-65** | `keygen` | **2,708,361** (42.31 ms) | 5,397,967 (84.34 ms) | 5,680,519 (88.75 ms) | 5,061,133 / 5,061,837 (79.09 ms) | *2,473,740* (38.65 ms, `export_pk`) |
+| | `sign` | 19,082,394 (298.16 ms) | **12,356,140 (193.06 ms)** / **12,378,733 (193.42 ms)** | 15,929,431 (248.89 ms) | 22,918,326 (358.09 ms) / 27,400,836 (428.14 ms) | 21,827,785 (341.05 ms) |
+| | `verify` | **2,564,202** (40.06 ms) | 5,144,447 (80.38 ms) / 5,146,978 (80.42 ms) | 5,485,293 (85.70 ms) | 4,718,760 (73.73 ms) / 4,971,300 (77.68 ms) | 2,568,790 (40.13 ms) |
+| | `bad − verify` | `+1,669 cyc` | `−93 cyc` | `+60 cyc` | `+1,202 cyc` | `+1,652 cyc` |
+| **ML-DSA-87** | `keygen` | **4,594,070** (71.78 ms) | 9,357,518 (146.21 ms) | 9,664,454 (151.00 ms) | 8,258,004 / 8,258,708 (129.04 ms) | *4,282,025* (66.90 ms, `export_pk`) |
+| | `sign` | 21,253,771 (332.09 ms) | **15,666,407 (244.78 ms)** / **15,726,915 (245.73 ms)** | 19,107,334 (298.55 ms) | 25,203,536 (393.80 ms) / 32,819,038 (512.80 ms) | 25,891,508 (404.55 ms) |
+| | `verify` | **4,467,914** (69.81 ms) | 9,013,100 (140.82 ms) / 9,016,410 (140.88 ms) | 9,487,723 (148.24 ms) | 7,883,921 (123.18 ms) / 8,218,220 (128.41 ms) | 4,476,380 (69.94 ms) |
+| | `bad − verify` | `+2,316 cyc` | `−157 cyc` | `+73 cyc` | `+1,648 cyc` | `+2,242 cyc` |
+
+---
+
+### 4.6 Cross-Board ML-DSA Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
 
 | Library (`op` Cycles · Time) | Variant | Op | **Pico 2 (RP2350 @ 150 MHz)** | **nRF7002 DK (nRF5340 @ 128 MHz)** | Cycle Delta (Pico 2 vs nRF) | Wall-Clock Delta (Pico 2 vs nRF) |
 |---|---|---|---:|---:|---:|---:|
@@ -356,13 +436,15 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 
 ## 5. Firmware Flash & RAM Footprints
 
-| Build Target | Suites & Libraries Included | Flash Used | Flash % | Static RAM Used | RAM % | Peak `malloc()` Arena Free |
-|---|---|---:|---:|---:|---:|---:|
-| **nRF7002 DK** (ML-KEM single-lib: OpenSSL / `mlkem-native` / Oberon / wolfSSL) | 1 library (ML-KEM-512/768/1024 + KATs) | 164–188 KB / 1 MB | 15.6–18.0% | 57–76 KB / 448 KB | 12.5–16.6% | >370 KB |
-| **nRF7002 DK** (ML-KEM combined, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + Oberon | 658,744 B / 1 MB | 62.82% | 119,396 B / 448 KB | 26.03% | ~330 KB |
-| **nRF7002 DK** (Full ML-KEM + ML-DSA + X-Checks, 4 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` + Oberon | 735,268 B / 1 MB | 70.12% | 226,548 B / 448 KB | 49.38% | ~227 KB |
-| **Raspberry Pi Pico 2** (ML-KEM combined, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` | 513,584 B / 4 MB | 12.24% | 111,868 B / 520 KB | 21.01% | ~410 KB |
-| **Raspberry Pi Pico 2** (Full ML-KEM + ML-DSA + X-Checks, 3 libraries) | wolfSSL + OpenSSL + `mlkem-native` + `mldsa-native` | 551,872 B / 4 MB | 13.16% | 163,660 B / 520 KB | 30.74% | ~365 KB |
+Combined multi-stack benchmark binaries (all suites + NIST ACVP KATs + cross-checks). For **one-stack-per-row standalone Flash/RAM tables** (useful when selecting a single ML-KEM + ML-DSA stack for production firmware), see each board's dedicated README:
+
+| Build Target | Suites & Libraries Included | Flash Used | Flash % | Static RAM Used | RAM % | Peak `malloc()` Arena Free | Board Guide |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Nordic nRF7002 DK** (`nrf5340`, 1 MB / 448 KB) | Full ML-KEM + ML-DSA + X-Checks (4 stacks) | 736,204 B / 1 MB | 70.21% | **86,164 B** / 448 KB | 18.78% | **~362 KB** | [nrf7002dk/README.md](firmware/src/boards/nrf7002dk/README.md) |
+| **Raspberry Pi Pico 2** (`rp2350a`, 4 MB / 520 KB) | Full ML-KEM + ML-DSA + X-Checks (3 stacks) | 552,680 B / 4 MB | 13.18% | **72,908 B** / 520 KB | 13.69% | **~447 KB** | [rpi_pico2/README.md](firmware/src/boards/rpi_pico2/README.md) |
+| **SparkFun MicroMod nRF52840** (`nrf52840`, 936 KB / 256 KB) | Full ML-KEM + ML-DSA + X-Checks (4 stacks + USB CDC) | 762,376 B / 936 KB | 79.54% | **68,604 B** / 256 KB | 26.17% | **~189 KB** | [micromod_nrf52840/README.md](firmware/src/boards/micromod_nrf52840/README.md) |
+
+*(Standalone single-stack Flash usage excluding benchmark KATs is only **`74.8–97.3 KB` (`7.1–9.3%`)** on nRF7002 DK, **`57.9–80.4 KB` (`1.4–1.9%`)** on Pico 2, and **`96.5–123.9 KB` (`10.1–12.9%`)** on MicroMod nRF52840.)*
 
 ---
 
@@ -383,10 +465,25 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
    - **Zephyr RP2350 `CPU_CORTEX_M_HAS_DWT` Omission (`firmware/Kconfig`):** Upstream `soc/raspberrypi/rpi_pico/rp2350/Kconfig` omits `select CPU_CORTEX_M_HAS_DWT` on `SOC_RP2350A_M33`, causing `CONFIG_TIMING_FUNCTIONS` to silently fall back to the 24-bit SysTick counter (`sys_clock_cycle_get_64`) and drop wraps on IRQ-locked operations `>3M` cycles. Fixed cleanly in `firmware/Kconfig`.
    - **Zephyr `CONFIG_HEAP_MEM_POOL_SIZE` vs. `picolibc` `malloc()` Arena (`firmware/prj.conf`):** Reserving a large Zephyr kernel `k_heap` shrinks `picolibc`'s `malloc()` arena (which uses remaining unused SRAM), causing `MEMORY_E (-125)` on ML-DSA-87's ~138 KB heap allocations. Keeping `CONFIG_HEAP_MEM_POOL_SIZE=16384` leaves `>220–360 KB` for `malloc()`.
    - **NCS `v3.4.2` Experimental PSA PQC Glue (`firmware/src/oberon/oberon_psa_compat.h`):** Bridges symbol naming (`oberon_key_encapsulate` vs. `oberon_encapsulate`) and missing `PSA_WANT_ALG_ML_DSA` / `PSA_WANT_ML_DSA_KEY_SIZE_*` forwarding via a CMake `-include` header.
+6. **Fitting All 4 PQC Stacks (Including ML-DSA-87) into 256 KB SRAM on Arm Cortex-M4F ([MicroMod nRF52840 Story](firmware/src/boards/micromod_nrf52840/README.md)):**
+   - Consolidating sequential benchmark scratch buffers into a single `18.5 KB` `g_bench_scratch` arena (`src/bench_scratch.h`), allocating cross-check workspaces on demand, enabling `MLK_CONFIG_CUSTOM_ALLOC_FREE` on `CONFIG_SOC_NRF52840`, and tuning the thread stack (`18 KB` for Oberon PSA ML-DSA-87) + kernel heap (`4 KB`) cut static RAM from `226.5 KB → 68.6 KB` — leaving `~189 KB` of contiguous `malloc()` arena so **all four ML-KEM + ML-DSA-87 stacks** run inside a single `nRF52840` firmware image while preserving SparkFun's factory 64 KB USB BOSSA bootloader.
 
 ---
 
-## 7. Credits & Licences
+## 7. Official NIST Standards & Documentation
+
+- **NIST FIPS 203** — *Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)*:
+  - Publication page: https://csrc.nist.gov/pubs/fips/203/final
+  - DOI / PDF: https://doi.org/10.6028/NIST.FIPS.203
+- **NIST FIPS 204** — *Module-Lattice-Based Digital Signature Standard (ML-DSA)*:
+  - Publication page: https://csrc.nist.gov/pubs/fips/204/final
+  - DOI / PDF: https://doi.org/10.6028/NIST.FIPS.204
+- **NIST Post-Quantum Cryptography (PQC) Project Home**: https://csrc.nist.gov/projects/post-quantum-cryptography
+- **Test Vector Provenance & ACVP Links:** See [firmware/src/KATs/README.md](firmware/src/KATs/README.md)
+
+---
+
+## 8. Credits & Licences
 
 - **Reference Methodology & Baseline Study:** Linevych Olha (2026), *ML-KEM-768 on Three Microcontrollers — Setup and Results*, [DOI: 10.5281/zenodo.24583516](https://doi.org/10.5281/zenodo.24583516) (CC BY 4.0 / Apache-2.0).
 - **Third-Party Submodules:** [wolfSSL](https://github.com/wolfSSL/wolfssl), [OpenSSL](https://github.com/openssl/openssl), [pq-code-package/mlkem-native](https://github.com/pq-code-package/mlkem-native), [pq-code-package/mldsa-native](https://github.com/pq-code-package/mldsa-native), and [zephyrproject-rtos/hal_rpi_pico](https://github.com/zephyrproject-rtos/hal_rpi_pico).

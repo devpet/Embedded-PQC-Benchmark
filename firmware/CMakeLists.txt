@@ -6,6 +6,29 @@
 
 cmake_minimum_required(VERSION 3.20.0)
 
+# Resolve per-board config (.conf) and Devicetree overlay (.overlay) from
+# src/boards/<board>/ before find_package(Zephyr) so plain `west build -b ...`
+# works with zero extra CLI flags.
+if(BOARD MATCHES "^nrf7002dk")
+    set(PQC_BOARD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/boards/nrf7002dk")
+    set(PQC_BOARD_BASENAME "nrf7002dk_nrf5340_cpuapp")
+elseif(BOARD MATCHES "^rpi_pico2")
+    set(PQC_BOARD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/boards/rpi_pico2")
+    set(PQC_BOARD_BASENAME "rpi_pico2_rp2350a_m33")
+elseif(BOARD MATCHES "^micromod")
+    set(PQC_BOARD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/boards/micromod_nrf52840")
+    set(PQC_BOARD_BASENAME "micromod_nrf52840")
+endif()
+
+if(DEFINED PQC_BOARD_DIR)
+    if(EXISTS "${PQC_BOARD_DIR}/${PQC_BOARD_BASENAME}.conf")
+        list(APPEND EXTRA_CONF_FILE "${PQC_BOARD_DIR}/${PQC_BOARD_BASENAME}.conf")
+    endif()
+    if(EXISTS "${PQC_BOARD_DIR}/${PQC_BOARD_BASENAME}.overlay")
+        list(APPEND DTC_OVERLAY_FILE "${PQC_BOARD_DIR}/${PQC_BOARD_BASENAME}.overlay")
+    endif()
+endif()
+
 # Automatically include hal_rpi_pico submodule when building for Raspberry Pi Pico 2
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/hal_rpi_pico/zephyr/module.yml")
     list(APPEND ZEPHYR_EXTRA_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/third_party/hal_rpi_pico")
@@ -137,13 +160,22 @@ target_sources(app PRIVATE
     ${WOLFSSL_DIR}/wolfcrypt/src/error.c
 )
 
-# Separate standalone main program per target board:
-# - Raspberry Pi Pico 2 (rpi_pico2/rp2350a/m33): src/main_rpi_pico2.c
-# - Nordic nRF7002 DK (nrf7002dk/nrf5340/cpuapp): src/main_nrf7002dk.c (+ Oberon PSA Crypto)
+# Separate standalone main program per target board (under src/boards/<board>/):
+# - Raspberry Pi Pico 2 (rpi_pico2/rp2350a/m33): src/boards/rpi_pico2/main_rpi_pico2.c
+# - SparkFun MicroMod nRF52840 (micromod/nrf52840): src/boards/micromod_nrf52840/main_micromod_nrf52840.c (+ Oberon PSA Crypto)
+# - Nordic nRF7002 DK (nrf7002dk/nrf5340/cpuapp): src/boards/nrf7002dk/main_nrf7002dk.c (+ Oberon PSA Crypto)
 if(CONFIG_BOARD_RPI_PICO2 OR CONFIG_SOC_SERIES_RP2350)
-    target_sources(app PRIVATE src/main_rpi_pico2.c)
+    target_sources(app PRIVATE src/boards/rpi_pico2/main_rpi_pico2.c)
+elseif(CONFIG_BOARD_MICROMOD_NRF52840 OR CONFIG_SOC_NRF52840)
+    target_sources(app PRIVATE src/boards/micromod_nrf52840/main_micromod_nrf52840.c)
+    if(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
+        target_sources(app PRIVATE
+            src/oberon/oberon_mlkem_bench.c
+            src/oberon/oberon_mldsa_bench.c
+        )
+    endif()
 else()
-    target_sources(app PRIVATE src/main_nrf7002dk.c)
+    target_sources(app PRIVATE src/boards/nrf7002dk/main_nrf7002dk.c)
     if(CONFIG_PSA_CRYPTO_DRIVER_OBERON)
         target_sources(app PRIVATE
             src/oberon/oberon_mlkem_bench.c

@@ -25,6 +25,17 @@ static inline int mlk_randombytes(uint8_t *ptr, size_t len)
 }
 #endif
 
+/* On 256 KB SRAM targets (nRF52840), allocate large ML-KEM working buffers on
+ * picolibc heap so the main thread stack stays small (<12 KB) alongside ML-DSA-87. */
+#if defined(CONFIG_SOC_NRF52840)
+#define MLK_CONFIG_CUSTOM_ALLOC_FREE
+#if !defined(__ASSEMBLER__)
+#include <stdlib.h>
+#define MLK_CUSTOM_ALLOC(v, T, N) T *v = (T *)malloc(sizeof(T) * (N))
+#define MLK_CUSTOM_FREE(v, T, N)  free(v)
+#endif
+#endif
+
 #if defined(MLK_CONFIG_MULTILEVEL_BUILD)
 #define MLK_DEFAULT_NAMESPACE_PREFIX PQCP_MLKEM_NATIVE_MLKEM
 #elif MLK_CONFIG_PARAMETER_SET == 512

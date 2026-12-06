@@ -16,6 +16,7 @@
 #include "mlkem_xcheck.h"
 
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
@@ -48,15 +49,33 @@ static const xck_lib_t xck_libs[] = {
 };
 #define XCK_N ((int)(sizeof(xck_libs) / sizeof(xck_libs[0])))
 
-static uint8_t xck_pk[XCK_MAX_PK_SZ];
-static uint8_t xck_sk[XCK_MAX_SK_SZ];
-static uint8_t xck_ct[XCK_N][XCK_MAX_CT_SZ];
-static size_t  xck_ct_len[XCK_N];
-static uint8_t xck_ss[XCK_N][XCK_SS_SZ];
-static int     xck_enc_ok[XCK_N];
-static uint8_t xck_ct_bad[XCK_MAX_CT_SZ];
-static uint8_t xck_ss_dec[XCK_SS_SZ];
-static uint8_t xck_ss_rej[XCK_N][XCK_SS_SZ];
+#include "bench_scratch.h"
+
+uint8_t g_bench_scratch[BENCH_SCRATCH_BYTES] __aligned(16);
+
+typedef struct {
+    uint8_t f_pk[XCK_MAX_PK_SZ];
+    uint8_t f_sk[XCK_MAX_SK_SZ];
+    uint8_t f_ct[XCK_N][XCK_MAX_CT_SZ];
+    size_t  f_ct_len[XCK_N];
+    uint8_t f_ss[XCK_N][XCK_SS_SZ];
+    int     f_enc_ok[XCK_N];
+    uint8_t f_ct_bad[XCK_MAX_CT_SZ];
+    uint8_t f_ss_dec[XCK_SS_SZ];
+    uint8_t f_ss_rej[XCK_N][XCK_SS_SZ];
+} xck_ws_t;
+
+static xck_ws_t *xck_ws_ptr;
+#define xck_ws     (*xck_ws_ptr)
+#define xck_pk     (xck_ws.f_pk)
+#define xck_sk     (xck_ws.f_sk)
+#define xck_ct     (xck_ws.f_ct)
+#define xck_ct_len (xck_ws.f_ct_len)
+#define xck_ss     (xck_ws.f_ss)
+#define xck_enc_ok (xck_ws.f_enc_ok)
+#define xck_ct_bad (xck_ws.f_ct_bad)
+#define xck_ss_dec (xck_ws.f_ss_dec)
+#define xck_ss_rej (xck_ws.f_ss_rej)
 
 static void xck_print_sha256(const uint8_t *buf, size_t len)
 {
@@ -226,6 +245,13 @@ int mlkem_crosscheck_run_all(void)
     static const int levels[3] = { 512, 768, 1024 };
     int fails = 0;
 
+    xck_ws_ptr = (xck_ws_t *)malloc(sizeof(xck_ws_t));
+    if (xck_ws_ptr == NULL) {
+        printk("  [FAIL] ML-KEM cross-check: out of heap (%u B)\n",
+               (unsigned int)sizeof(xck_ws_t));
+        return 1;
+    }
+
     for (int i = 0; i < 3; i++) {
         int tc_id = 0;
         const uint8_t *ek = NULL, *dk = NULL;
@@ -233,10 +259,14 @@ int mlkem_crosscheck_run_all(void)
 
         if (wolfssl_mlkem_xc_kat_info(levels[i], &tc_id,
                                       &ek, &pk_sz, &dk, &sk_sz, &ct_sz) != 0) {
+            free(xck_ws_ptr);
+            xck_ws_ptr = NULL;
             return fails + 1;
         }
         fails += xck_run_level(levels[i], tc_id, ek, pk_sz, dk, sk_sz, ct_sz);
     }
+    free(xck_ws_ptr);
+    xck_ws_ptr = NULL;
     printk("\nML-KEM cross-library check summary: %s (%d failures)\n",
            fails ? "FAILED" : "ALL PASSED", fails);
     return fails;

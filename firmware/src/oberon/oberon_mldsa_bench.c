@@ -80,12 +80,30 @@ static const uint8_t obdsa_fixed_msg[32] = {
 
 static const uint8_t obdsa_zero_rnd[32] = { 0 };
 
+#include "bench_scratch.h"
+
 static const obdsa_profile_t *obd_prof;
-static obdsa_ctx_t obd_ctx;
-static uint8_t     obd_pk[OBDSA_MAX_PK_SZ];
-static uint8_t     obd_sk[OBDSA_MAX_SK_SZ];
-static uint8_t     obd_sig[OBDSA_MAX_SIG_SZ];
-static uint8_t     obd_sig_bad[OBDSA_MAX_SIG_SZ];
+typedef struct {
+    obdsa_ctx_t f_ctx;
+    union {
+        struct {
+            uint8_t f_pk[OBDSA_MAX_PK_SZ];
+            uint8_t f_sk[OBDSA_MAX_SK_SZ];
+        } kp;
+        struct {
+            uint8_t f_sig[OBDSA_MAX_SIG_SZ];
+            uint8_t f_sig_bad[OBDSA_MAX_SIG_SZ];
+        } sg;
+    } io;
+} obdsa_ws_t;
+BUILD_ASSERT(sizeof(obdsa_ws_t) <= BENCH_SCRATCH_BYTES, "obdsa_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define obdsa_ws    (*(obdsa_ws_t *)g_bench_scratch)
+#define obd_ctx     (obdsa_ws.f_ctx)
+#define obd_pk      (obdsa_ws.io.kp.f_pk)
+#define obd_sk      (obdsa_ws.io.kp.f_sk)
+#define obd_sig     (obdsa_ws.io.sg.f_sig)
+#define obd_sig_bad (obdsa_ws.io.sg.f_sig_bad)
 
 static uint32_t obdw_init[OBDSA_WARM_RUNS];
 static uint32_t obdw_prep[OBDSA_WARM_RUNS];
@@ -490,6 +508,12 @@ static void obdsa_set_clock_and_log(void)
         printk("nRF5340 DWT counter %u MHz (HFCLK div enum=%u)\n",
                (unsigned int)obd_mhz, (unsigned int)div);
     }
+#else
+    obd_mhz = sys_clock_hw_cycles_per_sec() / 1000000U;
+    if (obd_mhz == 0U) {
+        obd_mhz = 64U;
+    }
+    printk("CPU DWT counter %u MHz\n", (unsigned int)obd_mhz);
 #endif
 }
 
@@ -501,17 +525,14 @@ static void obdsa_measure_profile(const obdsa_profile_t *prof)
     timing_start();
 
     obd_prof = prof;
-    (void)obdsa_dispatch_sign(prof->level, obd_sig,
-                              obdsa_fixed_msg, sizeof(obdsa_fixed_msg),
-                              prof->sk, obdsa_zero_rnd);
-    memcpy(obd_sig_bad, obd_sig, prof->sig_sz);
-    obd_sig_bad[0] ^= 0x01;
 
     printk("\n--- Nordic/Oberon ocrypto %s Cycle Benchmark ---\n", prof->label);
     obdsa_set_clock_and_log();
 
     obdsa_bench_op("keygen",     obdsa_op_keygen,     obdsa_check_keygen, &s_kg);
     obdsa_bench_op("sign",       obdsa_op_sign,       NULL,               &s_sig);
+    memcpy(obd_sig_bad, obd_sig, prof->sig_sz);
+    obd_sig_bad[0] ^= 0x01;
     obdsa_bench_op("verify",     obdsa_op_verify,     NULL,               &s_ver);
     obdsa_bench_op("verify_bad", obdsa_op_verify_bad, NULL,               &s_bad);
 

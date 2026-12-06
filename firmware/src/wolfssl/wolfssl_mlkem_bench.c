@@ -74,19 +74,37 @@ static const uint8_t wkem_fixed_m[32] = {
     0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
 };
 
-/* Shared static buffers sized to WC_ML_KEM_MAX_* keep keys off the stack. */
+#include "bench_scratch.h"
+
+/* Shared static scratch arena keeps keys/ciphertexts off the stack and deduplicated across harnesses. */
 static const mlkem_profile_t *cur_prof;
-static MlKemKey w_kem_key;
-static WC_RNG   w_kem_rng;
-static uint8_t  w_seed[64];
-static uint8_t  w_ek[WC_ML_KEM_MAX_PUBLIC_KEY_SIZE];
-static uint8_t  w_dk[WC_ML_KEM_MAX_PRIVATE_KEY_SIZE];
-static uint8_t  w_ct[WC_ML_KEM_MAX_CIPHER_TEXT_SIZE];
-static uint8_t  w_ct_bad[WC_ML_KEM_MAX_CIPHER_TEXT_SIZE];
-static uint8_t  w_ss_enc[WC_ML_KEM_SS_SZ];
-static uint8_t  w_ss_dec[WC_ML_KEM_SS_SZ];
-static uint8_t  w_ss_rej1[WC_ML_KEM_SS_SZ];
-static uint8_t  w_ss_rej2[WC_ML_KEM_SS_SZ];
+typedef struct {
+    MlKemKey f_kem_key;
+    WC_RNG   f_kem_rng;
+    uint8_t  f_seed[64];
+    uint8_t  f_ek[WC_ML_KEM_MAX_PUBLIC_KEY_SIZE];
+    uint8_t  f_dk[WC_ML_KEM_MAX_PRIVATE_KEY_SIZE];
+    uint8_t  f_ct[WC_ML_KEM_MAX_CIPHER_TEXT_SIZE];
+    uint8_t  f_ct_bad[WC_ML_KEM_MAX_CIPHER_TEXT_SIZE];
+    uint8_t  f_ss_enc[WC_ML_KEM_SS_SZ];
+    uint8_t  f_ss_dec[WC_ML_KEM_SS_SZ];
+    uint8_t  f_ss_rej1[WC_ML_KEM_SS_SZ];
+    uint8_t  f_ss_rej2[WC_ML_KEM_SS_SZ];
+} wkem_ws_t;
+BUILD_ASSERT(sizeof(wkem_ws_t) <= BENCH_SCRATCH_BYTES, "wkem_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define wkem_ws   (*(wkem_ws_t *)g_bench_scratch)
+#define w_kem_key (wkem_ws.f_kem_key)
+#define w_kem_rng (wkem_ws.f_kem_rng)
+#define w_seed    (wkem_ws.f_seed)
+#define w_ek      (wkem_ws.f_ek)
+#define w_dk      (wkem_ws.f_dk)
+#define w_ct      (wkem_ws.f_ct)
+#define w_ct_bad  (wkem_ws.f_ct_bad)
+#define w_ss_enc  (wkem_ws.f_ss_enc)
+#define w_ss_dec  (wkem_ws.f_ss_dec)
+#define w_ss_rej1 (wkem_ws.f_ss_rej1)
+#define w_ss_rej2 (wkem_ws.f_ss_rej2)
 
 static uint32_t w_init[CYC_WARM_RUNS];
 static uint32_t w_prep[CYC_WARM_RUNS];

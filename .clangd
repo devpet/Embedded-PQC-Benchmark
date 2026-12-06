@@ -14,3 +14,9 @@ If:
   PathMatch: .*main_rpi_pico2\.c
 CompileFlags:
   CompilationDatabase: firmware/build_rpi_pico2
+
+---
+If:
+  PathMatch: .*main_micromod_nrf52840\.c
+CompileFlags:
+  CompilationDatabase: firmware/build_micromod_nrf52840

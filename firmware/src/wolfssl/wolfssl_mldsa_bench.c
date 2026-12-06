@@ -71,12 +71,30 @@ static const uint8_t wdsa_fixed_msg[32] = {
 
 static const uint8_t wdsa_zero_rnd[32] = { 0 };
 
+#include "bench_scratch.h"
+
 static const wdsa_profile_t *w_prof;
-static wc_MlDsaKey w_key;
-static uint8_t  w_pk[WDSA_MAX_PK_SZ];
-static uint8_t  w_sk[WDSA_MAX_SK_SZ];
-static uint8_t  w_sig[WDSA_MAX_SIG_SZ];
-static uint8_t  w_sig_bad[WDSA_MAX_SIG_SZ];
+typedef struct {
+    wc_MlDsaKey f_key;
+    union {
+        struct {
+            uint8_t f_pk[WDSA_MAX_PK_SZ];
+            uint8_t f_sk[WDSA_MAX_SK_SZ];
+        } kp;
+        struct {
+            uint8_t f_sig[WDSA_MAX_SIG_SZ];
+            uint8_t f_sig_bad[WDSA_MAX_SIG_SZ];
+        } sg;
+    } io;
+} wdsa_ws_t;
+BUILD_ASSERT(sizeof(wdsa_ws_t) <= BENCH_SCRATCH_BYTES, "wdsa_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define wdsa_ws   (*(wdsa_ws_t *)g_bench_scratch)
+#define w_key     (wdsa_ws.f_key)
+#define w_pk      (wdsa_ws.io.kp.f_pk)
+#define w_sk      (wdsa_ws.io.kp.f_sk)
+#define w_sig     (wdsa_ws.io.sg.f_sig)
+#define w_sig_bad (wdsa_ws.io.sg.f_sig_bad)
 static word32   w_sig_len;
 static int      w_verify_res;
 

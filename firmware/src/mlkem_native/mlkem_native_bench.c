@@ -100,16 +100,32 @@ static const uint8_t mlkn_fixed_m[32] = {
     0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
 };
 
+#include "bench_scratch.h"
+
 static const mlkn_profile_t *mn_prof;
-static uint8_t mn_coins[2 * MLKEM_SYMBYTES];
-static uint8_t mn_ek[MLKN_MAX_PK_SZ];
-static uint8_t mn_dk[MLKN_MAX_SK_SZ];
-static uint8_t mn_ct[MLKN_MAX_CT_SZ];
-static uint8_t mn_ct_bad[MLKN_MAX_CT_SZ];
-static uint8_t mn_ss_enc[MLKN_SS_SZ];
-static uint8_t mn_ss_dec[MLKN_SS_SZ];
-static uint8_t mn_ss_rej1[MLKN_SS_SZ];
-static uint8_t mn_ss_rej2[MLKN_SS_SZ];
+typedef struct {
+    uint8_t f_coins[2 * MLKEM_SYMBYTES];
+    uint8_t f_ek[MLKN_MAX_PK_SZ];
+    uint8_t f_dk[MLKN_MAX_SK_SZ];
+    uint8_t f_ct[MLKN_MAX_CT_SZ];
+    uint8_t f_ct_bad[MLKN_MAX_CT_SZ];
+    uint8_t f_ss_enc[MLKN_SS_SZ];
+    uint8_t f_ss_dec[MLKN_SS_SZ];
+    uint8_t f_ss_rej1[MLKN_SS_SZ];
+    uint8_t f_ss_rej2[MLKN_SS_SZ];
+} mlkn_ws_t;
+BUILD_ASSERT(sizeof(mlkn_ws_t) <= BENCH_SCRATCH_BYTES, "mlkn_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define mlkn_ws    (*(mlkn_ws_t *)g_bench_scratch)
+#define mn_coins   (mlkn_ws.f_coins)
+#define mn_ek      (mlkn_ws.f_ek)
+#define mn_dk      (mlkn_ws.f_dk)
+#define mn_ct      (mlkn_ws.f_ct)
+#define mn_ct_bad  (mlkn_ws.f_ct_bad)
+#define mn_ss_enc  (mlkn_ws.f_ss_enc)
+#define mn_ss_dec  (mlkn_ws.f_ss_dec)
+#define mn_ss_rej1 (mlkn_ws.f_ss_rej1)
+#define mn_ss_rej2 (mlkn_ws.f_ss_rej2)
 
 static uint32_t mnw_init[MLKN_WARM_RUNS];
 static uint32_t mnw_prep[MLKN_WARM_RUNS];

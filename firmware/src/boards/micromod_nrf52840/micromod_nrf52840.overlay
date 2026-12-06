@@ -1,0 +1,54 @@
+/*
+ * SparkFun MicroMod nRF52840 overlay for Embedded PQC Benchmark Suite:
+ *   1. Routes Zephyr console to native USB CDC ACM (&zephyr_udc0) so flashing
+ *      and benchmark log capture both run over the single USB-C cable.
+ *   2. Merges dual MCUboot slots into a single 936 KB code partition starting
+ *      at 0x10000, preserving SparkFun's factory 64 KB Arduino BOSSA bootloader
+ *      at 0x00000..0x0FFFF.
+ *   3. Disables unused carrier peripherals (UART/I2C/QSPI/802.15.4) to save RAM.
+ */
+
+/ {
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+		zephyr,shell-uart = &cdc_acm_uart0;
+		zephyr,code-partition = &slot0_partition;
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+/delete-node/ &slot1_partition;
+
+&slot0_partition {
+	label = "code";
+	reg = <0x00010000 0x000ea000>;
+};
+
+&uart0 {
+	status = "disabled";
+};
+
+&uart1 {
+	status = "disabled";
+};
+
+&i2c0 {
+	status = "disabled";
+};
+
+&i2c1 {
+	status = "disabled";
+};
+
+&qspi {
+	status = "disabled";
+};
+
+&ieee802154 {
+	status = "disabled";
+};

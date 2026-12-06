@@ -80,17 +80,34 @@ static const uint8_t ob_fixed_m[32] = {
     0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
 };
 
+#include "bench_scratch.h"
+
 static const ob_profile_t *ob_prof;
-static ob_ctx_t ob_ctx;
-static uint8_t  ob_seed[64];
-static uint8_t  ob_ek[OB_MAX_PK_SZ];
-static uint8_t  ob_dk[OB_MAX_SK_SZ];
-static uint8_t  ob_ct[OB_MAX_CT_SZ];
-static uint8_t  ob_ct_bad[OB_MAX_CT_SZ];
-static uint8_t  ob_ss_enc[OB_SS_SZ];
-static uint8_t  ob_ss_dec[OB_SS_SZ];
-static uint8_t  ob_ss_rej1[OB_SS_SZ];
-static uint8_t  ob_ss_rej2[OB_SS_SZ];
+typedef struct {
+    ob_ctx_t f_ctx;
+    uint8_t  f_seed[64];
+    uint8_t  f_ek[OB_MAX_PK_SZ];
+    uint8_t  f_dk[OB_MAX_SK_SZ];
+    uint8_t  f_ct[OB_MAX_CT_SZ];
+    uint8_t  f_ct_bad[OB_MAX_CT_SZ];
+    uint8_t  f_ss_enc[OB_SS_SZ];
+    uint8_t  f_ss_dec[OB_SS_SZ];
+    uint8_t  f_ss_rej1[OB_SS_SZ];
+    uint8_t  f_ss_rej2[OB_SS_SZ];
+} ob_ws_t;
+BUILD_ASSERT(sizeof(ob_ws_t) <= BENCH_SCRATCH_BYTES, "ob_ws_t exceeds BENCH_SCRATCH_BYTES");
+
+#define ob_ws      (*(ob_ws_t *)g_bench_scratch)
+#define ob_ctx     (ob_ws.f_ctx)
+#define ob_seed    (ob_ws.f_seed)
+#define ob_ek      (ob_ws.f_ek)
+#define ob_dk      (ob_ws.f_dk)
+#define ob_ct      (ob_ws.f_ct)
+#define ob_ct_bad  (ob_ws.f_ct_bad)
+#define ob_ss_enc  (ob_ws.f_ss_enc)
+#define ob_ss_dec  (ob_ws.f_ss_dec)
+#define ob_ss_rej1 (ob_ws.f_ss_rej1)
+#define ob_ss_rej2 (ob_ws.f_ss_rej2)
 
 static uint32_t obw_init[OB_WARM_RUNS];
 static uint32_t obw_prep[OB_WARM_RUNS];
@@ -566,6 +583,12 @@ static void ob_set_clock_and_log(void)
         printk("nRF5340 DWT counter %u MHz (HFCLK div enum=%u)\n",
                (unsigned int)ob_mhz, (unsigned int)div);
     }
+#else
+    ob_mhz = sys_clock_hw_cycles_per_sec() / 1000000U;
+    if (ob_mhz == 0U) {
+        ob_mhz = 64U;
+    }
+    printk("CPU DWT counter %u MHz\n", (unsigned int)ob_mhz);
 #endif
 }
 

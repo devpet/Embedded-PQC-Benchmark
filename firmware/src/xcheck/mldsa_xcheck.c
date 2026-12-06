@@ -12,6 +12,7 @@
 #include "mldsa_xcheck.h"
 
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
@@ -41,10 +42,21 @@ static const xc_lib_t xc_libs[] = {
 };
 #define XC_N ((int)(sizeof(xc_libs) / sizeof(xc_libs[0])))
 
-static uint8_t xc_sig[XC_N][XC_MAX_SIG_SZ];
-static size_t  xc_len[XC_N];
-static int     xc_sign_ok[XC_N];
-static uint8_t xc_bad[XC_MAX_SIG_SZ];
+typedef struct {
+    size_t  f_len[XC_N];
+    int     f_sign_ok[XC_N];
+    int     f_matches_ref[XC_N];
+    uint8_t f_ref_sig[XC_MAX_SIG_SZ];
+    uint8_t f_cur_sig[XC_MAX_SIG_SZ];
+} xc_ws_t;
+
+static xc_ws_t *xc_ws_ptr;
+#define xc_ws          (*xc_ws_ptr)
+#define xc_len         (xc_ws.f_len)
+#define xc_sign_ok     (xc_ws.f_sign_ok)
+#define xc_matches_ref (xc_ws.f_matches_ref)
+#define xc_ref_sig     (xc_ws.f_ref_sig)
+#define xc_cur_sig     (xc_ws.f_cur_sig)
 
 static void xc_print_sha256(const uint8_t *buf, size_t len)
 {
@@ -68,59 +80,55 @@ static int xc_run_level(int level, int tc_id, size_t sig_sz)
            "rnd=0x00*32 (deterministic, sig=%u B)\n", level, tc_id,
            (unsigned int)sig_sz);
 
-    /* 1. Sign with every library */
+    /* 1. Sign with every library and compare byte-for-byte against the first signer */
     for (int i = 0; i < XC_N; i++) {
         int ret;
 
-        memset(xc_sig[i], 0, sizeof(xc_sig[i]));
+        memset(xc_cur_sig, 0, sig_sz);
         xc_len[i] = 0;
-        ret = xc_libs[i].sign(level, xc_sig[i], &xc_len[i]);
+        xc_matches_ref[i] = 0;
+        ret = xc_libs[i].sign(level, xc_cur_sig, &xc_len[i]);
         xc_sign_ok[i] = (ret == 0 && xc_len[i] == sig_sz);
         printk("  sign   %-12s ret=%d len=%u sha256=", xc_libs[i].name, ret,
                (unsigned int)xc_len[i]);
         if (xc_sign_ok[i]) {
-            xc_print_sha256(xc_sig[i], xc_len[i]);
+            xc_print_sha256(xc_cur_sig, xc_len[i]);
+            printk("\n");
             if (ref < 0) {
                 ref = i;
+                memcpy(xc_ref_sig, xc_cur_sig, sig_sz);
+                xc_matches_ref[i] = 1;
+            } else if (memcmp(xc_cur_sig, xc_ref_sig, sig_sz) == 0) {
+                xc_matches_ref[i] = 1;
+                printk("  bytes  %-12s == %s : identical\n", xc_libs[i].name,
+                       xc_libs[ref].name);
+            } else {
+                size_t off = 0, ndiff = 0;
+
+                for (size_t k = 0; k < sig_sz; k++) {
+                    if (xc_cur_sig[k] != xc_ref_sig[k]) {
+                        if (ndiff == 0) {
+                            off = k;
+                        }
+                        ndiff++;
+                    }
+                }
+                printk("  bytes  %-12s != %s : DIFFERENT (first diff @%u, %u/%u bytes differ)\n",
+                       xc_libs[i].name, xc_libs[ref].name, (unsigned int)off,
+                       (unsigned int)ndiff, (unsigned int)sig_sz);
+                fails++;
             }
         } else {
-            printk("-");
+            printk("-\n");
             fails++;
         }
-        printk("\n");
     }
     if (ref < 0) {
         printk("  [FAIL] ML-DSA-%d: no library produced a signature\n", level);
         return fails;
     }
 
-    /* 2. Byte-for-byte comparison against the first successful signer */
-    for (int i = 0; i < XC_N; i++) {
-        if (!xc_sign_ok[i] || i == ref) {
-            continue;
-        }
-        if (memcmp(xc_sig[i], xc_sig[ref], sig_sz) == 0) {
-            printk("  bytes  %-12s == %s : identical\n", xc_libs[i].name,
-                   xc_libs[ref].name);
-        } else {
-            size_t off = 0, ndiff = 0;
-
-            for (size_t k = 0; k < sig_sz; k++) {
-                if (xc_sig[i][k] != xc_sig[ref][k]) {
-                    if (ndiff == 0) {
-                        off = k;
-                    }
-                    ndiff++;
-                }
-            }
-            printk("  bytes  %-12s != %s : DIFFERENT (first diff @%u, %u/%u bytes differ)\n",
-                   xc_libs[i].name, xc_libs[ref].name, (unsigned int)off,
-                   (unsigned int)ndiff, (unsigned int)sig_sz);
-            fails++;
-        }
-    }
-
-    /* 3. N x N verify matrix + 4. bit-flip rejection row */
+    /* 2. N x N verify matrix + 3. bit-flip rejection row */
     printk("  verify matrix (row = signer, col = verifier; 1 = accept, 0 = reject, E = error)\n");
     printk("  %-12s", "");
     for (int j = 0; j < XC_N; j++) {
@@ -128,15 +136,23 @@ static int xc_run_level(int level, int tc_id, size_t sig_sz)
     }
     printk("\n");
 
-    memcpy(xc_bad, xc_sig[ref], sig_sz);
-    xc_bad[0] ^= 0x01;
-
     for (int i = 0; i <= XC_N; i++) {
         const int bad_row = (i == XC_N);
-        const uint8_t *sig = bad_row ? xc_bad : xc_sig[i];
+        const uint8_t *sig;
 
         if (!bad_row && !xc_sign_ok[i]) {
             continue;
+        }
+        if (bad_row) {
+            memcpy(xc_cur_sig, xc_ref_sig, sig_sz);
+            xc_cur_sig[0] ^= 0x01;
+            sig = xc_cur_sig;
+        } else if (xc_matches_ref[i]) {
+            sig = xc_ref_sig;
+        } else {
+            size_t tmp_len = 0;
+            (void)xc_libs[i].sign(level, xc_cur_sig, &tmp_len);
+            sig = xc_cur_sig;
         }
         printk("  %-12s", bad_row ? "bitflip(ref)" : xc_libs[i].name);
         for (int j = 0; j < XC_N; j++) {
@@ -160,9 +176,19 @@ int mldsa_crosscheck_run_all(void)
 {
     int fails = 0;
 
+    xc_ws_ptr = (xc_ws_t *)malloc(sizeof(xc_ws_t));
+    if (xc_ws_ptr == NULL) {
+        printk("  [FAIL] ML-DSA cross-check: out of heap (%u B)\n",
+               (unsigned int)sizeof(xc_ws_t));
+        return 1;
+    }
+
     fails += xc_run_level(44, KAT_MLDSA44_TC_ID, KAT_MLDSA44_SIG_BYTES);
     fails += xc_run_level(65, KAT_MLDSA65_TC_ID, KAT_MLDSA65_SIG_BYTES);
     fails += xc_run_level(87, KAT_MLDSA87_TC_ID, KAT_MLDSA87_SIG_BYTES);
+
+    free(xc_ws_ptr);
+    xc_ws_ptr = NULL;
     printk("\nML-DSA cross-library check summary: %s (%d failures)\n",
            fails ? "FAILED" : "ALL PASSED", fails);
     return fails;
