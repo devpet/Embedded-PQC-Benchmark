@@ -24,6 +24,8 @@
 
 ## 2. Memory Footprint (Single-Stack vs. Combined)
 
+![Raspberry Pi Pico 2 Memory Footprint](../../../../docs/images/charts/rpi_pico2_memory.svg)
+
 The table below shows the **per-stack standalone footprint** (Zephyr RTOS + RP2350 HAL + stack/kheap + that single ML-KEM + ML-DSA stack, excluding benchmark ACVP KAT vectors) alongside the **combined 3-stack benchmark binary**, derived from `build_rpi_pico2/zephyr/zephyr.map` (GCC 14.3.0 `-O2`, NCS `v3.4.2` + `hal_rpi_pico`, `4 MB` Flash / `520 KB` SRAM):
 
 | PQC Stack (ML-KEM-512/768/1024 + ML-DSA-44/65/87) | Crypto Lib Flash | Flash Used | Flash % | Static RAM Used | RAM % | Peak `malloc()` Heap (ML-DSA-87) |
@@ -71,6 +73,8 @@ Board files in this folder (auto-loaded by `firmware/CMakeLists.txt`):
 ---
 
 ## 5. Verified Results Summary (150 MHz)
+
+![Raspberry Pi Pico 2 Performance Comparison](../../../../docs/images/charts/rpi_pico2_perf.svg)
 
 - **ML-KEM-768:** `wolfSSL` (`7.35 / 8.07 / 10.67 ms`), `OpenSSL` (`7.47 / 4.24 / 6.97 ms` op), `mlkem-native` (`11.24 / 12.23 / 14.37 ms`).
 - **ML-DSA-87:** `wolfSSL` (`55.89 / 84.74 / 52.34 ms`), `mldsa-native` (`53.77 / 102.15 / 51.05 ms`), `OpenSSL` (`50.90 / 160.75 / 47.46 ms` op).

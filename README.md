@@ -29,10 +29,16 @@ Every single measured run is checked on-device for cryptographic correctness aga
 ├── .gitignore                                 # Ignores build directories and editor caches
 ├── .gitmodules                                # Git submodules for third-party crypto & HAL repos
 ├── docs/
-│   └── images/                                # Hardware board photos referenced by per-board READMEs
+│   └── images/                                # Hardware board photos & hand-drawn benchmark charts
 │       ├── nrf7002dk.jpg
 │       ├── rpi_pico2.jpg
-│       └── micromod_nrf52840.jpg
+│       ├── micromod_nrf52840.jpg
+│       └── charts/                            # SVG bar graphs for each PQC algorithm & board
+│           ├── mlkem512.svg / mlkem768.svg / mlkem1024.svg
+│           ├── mldsa44.svg / mldsa65.svg / mldsa87.svg
+│           ├── nrf7002dk_perf.svg / nrf7002dk_memory.svg
+│           ├── rpi_pico2_perf.svg / rpi_pico2_memory.svg
+│           └── micromod_nrf52840_perf.svg / micromod_nrf52840_memory.svg
 ├── firmware/
 │   ├── CMakeLists.txt                         # Board-aware Zephyr build (auto-loads src/boards/<board>/)
 │   ├── Kconfig                                # Enables hardware 32-bit DWT CYCCNT on RP2350 Cortex-M33
@@ -91,7 +97,8 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │   └── micromod_nrf52840/                     # Full USB CDC ACM capture from SparkFun MicroMod nRF52840 (64 MHz)
 └── scripts/
     ├── verify_cycles.py                       # Independent verifier: recomputes medians & times for ML-KEM & ML-DSA
-    └── split_mldsa_log.py                     # Splits raw UART captures into per-library/per-level ML-DSA & xcheck logs
+    ├── split_mldsa_log.py                     # Splits raw UART captures into per-library/per-level ML-DSA & xcheck logs
+    └── generate_charts.py                     # Generates hand-drawn SVG bar graphs under docs/images/charts/
 ```
 
 ---
@@ -201,6 +208,12 @@ python3 -I scripts/verify_cycles.py \
 ---
 
 ## 3. Detailed ML-KEM (FIPS 203) Benchmark Results
+
+### Visual Comparison — Time by Stack
+
+![ML-KEM-512 Benchmark Chart](docs/images/charts/mlkem512.svg)
+![ML-KEM-768 Benchmark Chart](docs/images/charts/mlkem768.svg)
+![ML-KEM-1024 Benchmark Chart](docs/images/charts/mlkem1024.svg)
 
 ### 3.1 Baseline Validation: nRF7002 DK vs. Reference Study (ML-KEM-768, wolfSSL 5.9.4)
 
@@ -325,6 +338,12 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 ---
 
 ## 4. Detailed ML-DSA (FIPS 204) Benchmark Results
+
+### Visual Comparison — Time by Stack
+
+![ML-DSA-44 Benchmark Chart](docs/images/charts/mldsa44.svg)
+![ML-DSA-65 Benchmark Chart](docs/images/charts/mldsa65.svg)
+![ML-DSA-87 Benchmark Chart](docs/images/charts/mldsa87.svg)
 
 ### 4.1 Cross-Library & Cross-Board Deterministic Signature Verification (`src/xcheck/mldsa_xcheck.c`)
 
