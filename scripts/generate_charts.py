@@ -508,8 +508,8 @@ PALETTE_FLASH = [
 BOARD_PERF_CHARTS = [
     {
         "slug": "nrf7002dk_perf",
-        "title": "Nordic nRF7002 DK (Arm Cortex-M33 @ 128 MHz) — Stack Comparison",
-        "subtitle": "Warm medians (20 runs, hardware 32-bit DWT CYCCNT) · Lower is faster",
+        "title": "Nordic nRF7002 DK — Stack Comparison",
+        "subtitle": "Arm Cortex-M33 @ 128 MHz · Warm medians (20 runs, 32-bit DWT CYCCNT) · Lower is faster",
         "panels": [
             (
                 "ML-KEM-768 (FIPS 203)",
@@ -535,8 +535,8 @@ BOARD_PERF_CHARTS = [
     },
     {
         "slug": "rpi_pico2_perf",
-        "title": "Raspberry Pi Pico 2 (RP2350A Cortex-M33 @ 150 MHz) — Stack Comparison",
-        "subtitle": "Warm medians (20 runs, hardware 32-bit DWT CYCCNT) · Lower is faster",
+        "title": "Raspberry Pi Pico 2 — Stack Comparison",
+        "subtitle": "RP2350A Cortex-M33 @ 150 MHz · Warm medians (20 runs, 32-bit DWT CYCCNT) · Lower is faster",
         "panels": [
             (
                 "ML-KEM-768 (FIPS 203)",
@@ -560,8 +560,8 @@ BOARD_PERF_CHARTS = [
     },
     {
         "slug": "micromod_nrf52840_perf",
-        "title": "SparkFun MicroMod nRF52840 (Arm Cortex-M4F @ 64 MHz) — Stack Comparison",
-        "subtitle": "Warm medians (20 runs, hardware 32-bit DWT CYCCNT) · Lower is faster",
+        "title": "SparkFun MicroMod nRF52840 — Stack Comparison",
+        "subtitle": "Arm Cortex-M4F @ 64 MHz · Warm medians (20 runs, 32-bit DWT CYCCNT) · Lower is faster",
         "panels": [
             (
                 "ML-KEM-768 (FIPS 203)",
@@ -939,7 +939,16 @@ def main():
     for bc in BOARD_PERF_CHARTS:
         path = os.path.join(OUT_DIR, f"{bc['slug']}.svg")
         with open(path, "w", encoding="utf-8") as f:
-            f.write(render_two_panel_chart(bc["slug"], bc["title"], bc["subtitle"], bc["panels"], y_label="Time (ms)"))
+            f.write(
+                render_two_panel_chart(
+                    bc["slug"],
+                    bc["title"],
+                    bc["subtitle"],
+                    bc["panels"],
+                    y_label="Time (ms)",
+                    layout="vertical",
+                )
+            )
         print(f"Wrote {path} ({os.path.getsize(path)} bytes)")
 
     for mc in BOARD_MEM_CHARTS:
