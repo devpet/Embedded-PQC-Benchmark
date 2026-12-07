@@ -484,6 +484,13 @@ def render_chart(ds):
             f'font-family="{FONT_STACK}" font-size="11" fill="{MUTED}">Cryptographic Stack</text>'
         )
 
+    if footer:
+        foot_fs = min(10.8, (W - 60) / max(1, len(footer) * 0.56))
+        svg.append(
+            f'<text x="{W/2:.1f}" y="{H - 22:.1f}" text-anchor="middle" '
+            f'font-family="{FONT_STACK}" font-size="{foot_fs:.1f}" fill="{MUTED}">{escape(footer)}</text>'
+        )
+
     svg.append("</svg>\n")
     return "\n".join(svg)
 
@@ -583,63 +590,84 @@ BOARD_PERF_CHARTS = [
 BOARD_MEM_CHARTS = [
     {
         "slug": "nrf7002dk_memory",
-        "title": "Nordic nRF7002 DK (1 MB Flash / 448 KB SRAM) — Standalone Memory Footprint",
-        "subtitle": "Single ML-KEM + ML-DSA stack + Zephyr RTOS (excluding benchmark KATs) · Lower is smaller",
+        "title": "Nordic nRF7002 DK — Standalone Memory Footprint",
+        "subtitle": "1 MB Flash / 448 KB SRAM · Single ML-KEM + ML-DSA stack + Zephyr RTOS · Lower is smaller",
+        "footer": "Crypto Lib = pure PQC code/tables  |  Standalone Total = Crypto Lib + Zephyr RTOS & drivers (~43.2 KB)",
         "ram_cap_kb": 448,
         "flash_stacks": [
-            ("Oberon+PSA",   [31.6, 74.8]),
-            ("OpenSSL",      [29.8, 73.0]),
-            ("mlkem+mldsa",  [50.9, 94.1]),
-            ("wolfSSL",      [51.8, 95.0]),
+            ("Oberon+PSA",         [31.6, 74.8]),
+            ("OpenSSL",            [29.8, 73.0]),
+            ("mlkem/mldsa-native", [50.9, 94.1]),
+            ("wolfSSL",            [51.8, 95.0]),
         ],
         "ram_stacks": [
-            ("Oberon+PSA",   [72.4, 0.0]),
-            ("OpenSSL",      [53.7, 185.0]),
-            ("mlkem+mldsa",  [53.6, 138.0]),
-            ("wolfSSL",      [61.4, 105.0]),
+            ("Oberon+PSA",         [72.4, 0.0]),
+            ("OpenSSL",            [53.7, 185.0]),
+            ("mlkem/mldsa-native", [53.6, 138.0]),
+            ("wolfSSL",            [61.4, 105.0]),
         ],
     },
     {
         "slug": "rpi_pico2_memory",
-        "title": "Raspberry Pi Pico 2 (4 MB Flash / 520 KB SRAM) — Standalone Memory Footprint",
-        "subtitle": "Single ML-KEM + ML-DSA stack + Zephyr RTOS (excluding benchmark KATs) · Lower is smaller",
+        "title": "Raspberry Pi Pico 2 — Standalone Memory Footprint",
+        "subtitle": "4 MB Flash / 520 KB SRAM · Single ML-KEM + ML-DSA stack + Zephyr RTOS · Lower is smaller",
+        "footer": "Crypto Lib = pure PQC code/tables  |  Standalone Total = Crypto Lib + Zephyr RTOS & RP2350 HAL (~26.7 KB)",
         "ram_cap_kb": 520,
         "flash_stacks": [
-            ("OpenSSL",      [29.9, 56.5]),
-            ("mlkem+mldsa",  [50.9, 77.6]),
-            ("wolfSSL",      [51.8, 78.5]),
+            ("OpenSSL",            [29.9, 56.5]),
+            ("mlkem/mldsa-native", [50.9, 77.6]),
+            ("wolfSSL",            [51.8, 78.5]),
         ],
         "ram_stacks": [
-            ("OpenSSL",      [50.8, 185.0]),
-            ("mlkem+mldsa",  [50.7, 138.0]),
-            ("wolfSSL",      [58.5, 105.0]),
+            ("OpenSSL",            [50.8, 185.0]),
+            ("mlkem/mldsa-native", [50.7, 138.0]),
+            ("wolfSSL",            [58.5, 105.0]),
         ],
     },
     {
         "slug": "micromod_nrf52840_memory",
-        "title": "SparkFun MicroMod nRF52840 (936 KB Slot / 256 KB SRAM) — Standalone Memory Footprint",
-        "subtitle": "Single ML-KEM + ML-DSA stack + Zephyr USB CDC (excluding benchmark KATs) · Lower is smaller",
+        "title": "SparkFun MicroMod nRF52840 — Standalone Memory Footprint",
+        "subtitle": "936 KB Slot / 256 KB SRAM · Single ML-KEM + ML-DSA stack + Zephyr USB CDC · Lower is smaller",
+        "footer": "Crypto Lib = pure PQC code/tables  |  Standalone Total = Crypto Lib + Zephyr RTOS & USB CDC (~65.4 KB)",
         "ram_cap_kb": 256,
         "flash_stacks": [
-            ("Oberon+PSA",   [31.5, 97.0]),
-            ("OpenSSL",      [28.8, 94.3]),
-            ("mlkem+mldsa",  [55.6, 121.0]),
-            ("wolfSSL",      [51.7, 117.1]),
+            ("Oberon+PSA",         [31.5, 97.0]),
+            ("OpenSSL",            [28.8, 94.3]),
+            ("mlkem/mldsa-native", [55.6, 121.0]),
+            ("wolfSSL",            [51.7, 117.1]),
         ],
         "ram_stacks": [
-            ("Oberon+PSA",   [48.5, 0.0]),
-            ("OpenSSL",      [29.8, 185.0]),
-            ("mlkem+mldsa",  [29.8, 138.0]),
-            ("wolfSSL",      [37.5, 105.0]),
+            ("Oberon+PSA",         [48.5, 0.0]),
+            ("OpenSSL",            [29.8, 185.0]),
+            ("mlkem/mldsa-native", [29.8, 138.0]),
+            ("wolfSSL",            [37.5, 105.0]),
         ],
     },
 ]
 
 
-def render_two_panel_chart(slug, title, subtitle, panels, y_label="Time (ms)", ref_lines=None):
-    """Render a crisp 2-panel side-by-side hand-drawn SVG bar chart."""
+def render_two_panel_chart(slug, title, subtitle, panels, y_label="Time (ms)", ref_lines=None, layout="horizontal", footer=None):
+    """Render a crisp 2-panel (horizontal or vertical) hand-drawn SVG bar chart."""
     rng = random.Random(hash(slug) & 0xFFFFFFFF)
-    W, H = 1040, 445
+    if layout == "vertical":
+        W = 780
+        panel_y0 = 74
+        panel_h = 335
+        gap_y = 20
+        footer_h = 30 if footer else 0
+        H = panel_y0 + 2 * panel_h + gap_y + 22 + footer_h
+        margin_x = 24
+        panel_w = W - 2 * margin_x
+    else:
+        W, H = 1040, 445
+        panel_y0 = 74
+        panel_h = 352
+        margin_x = 24
+        gap_x = 22
+        panel_w = (W - 2 * margin_x - gap_x) / 2.0
+
+    title_fs = min(18.5, (W - 60) / max(1, len(title) * 0.62))
+    sub_fs = min(12.0, (W - 60) / max(1, len(subtitle) * 0.56))
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         f'<rect x="0" y="0" width="{W}" height="{H}" rx="14" fill="{PAPER}"/>',
@@ -648,20 +676,18 @@ def render_two_panel_chart(slug, title, subtitle, panels, y_label="Time (ms)", r
         sketch_double_line(rng, W - 10, H - 10, 10, H - 10, stroke="#CFC9B8", width=1.4, rough=1.8),
         sketch_double_line(rng, 10, H - 10, 10, 10, stroke="#CFC9B8", width=1.4, rough=1.8),
         f'<text x="{W/2:.1f}" y="36" text-anchor="middle" font-family="{FONT_STACK}" '
-        f'font-size="20" font-weight="bold" fill="{INK}">{escape(title)}</text>',
+        f'font-size="{title_fs:.1f}" font-weight="bold" fill="{INK}">{escape(title)}</text>',
         f'<text x="{W/2:.1f}" y="56" text-anchor="middle" font-family="{FONT_STACK}" '
-        f'font-size="12" fill="{MUTED}">{escape(subtitle)}</text>',
+        f'font-size="{sub_fs:.1f}" fill="{MUTED}">{escape(subtitle)}</text>',
     ]
 
-    panel_y = 74
-    panel_h = 352
-    margin_x = 24
-    gap_x = 22
-    panel_w = (W - 2 * margin_x - gap_x) / 2.0
-
     for p_idx, (p_title, ops, stacks) in enumerate(panels):
-        px = margin_x + p_idx * (panel_w + gap_x)
-        py = panel_y
+        if layout == "vertical":
+            px = margin_x
+            py = panel_y0 + p_idx * (panel_h + gap_y)
+        else:
+            px = margin_x + p_idx * (panel_w + gap_x)
+            py = panel_y0
 
         svg.append(
             f'<rect x="{px:.1f}" y="{py:.1f}" width="{panel_w:.1f}" height="{panel_h:.1f}" '
@@ -775,6 +801,119 @@ def render_two_panel_chart(slug, title, subtitle, panels, y_label="Time (ms)", r
             f'font-family="{FONT_STACK}" font-size="11" fill="{MUTED}">Cryptographic Stack</text>'
         )
 
+    if footer:
+        foot_fs = min(10.8, (W - 60) / max(1, len(footer) * 0.56))
+        svg.append(
+            f'<text x="{W/2:.1f}" y="{H - 22:.1f}" text-anchor="middle" '
+            f'font-family="{FONT_STACK}" font-size="{foot_fs:.1f}" fill="{MUTED}">{escape(footer)}</text>'
+        )
+
+    svg.append("</svg>\n")
+    return "\n".join(svg)
+
+
+def render_single_chart(slug, title, subtitle, ops, stacks):
+    """Render one spacious single-panel hand-drawn SVG bar graph (Y = Time ms, X = Stack)."""
+    rng = random.Random(hash(slug) & 0xFFFFFFFF)
+    W, H = 780, 420
+    title_fs = min(19.0, (W - 60) / max(1, len(title) * 0.62))
+    sub_fs = min(12.0, (W - 60) / max(1, len(subtitle) * 0.56))
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        f'<rect x="0" y="0" width="{W}" height="{H}" rx="14" fill="{PAPER}"/>',
+        sketch_double_line(rng, 10, 10, W - 10, 10, stroke="#CFC9B8", width=1.4, rough=1.8),
+        sketch_double_line(rng, W - 10, 10, W - 10, H - 10, stroke="#CFC9B8", width=1.4, rough=1.8),
+        sketch_double_line(rng, W - 10, H - 10, 10, H - 10, stroke="#CFC9B8", width=1.4, rough=1.8),
+        sketch_double_line(rng, 10, H - 10, 10, 10, stroke="#CFC9B8", width=1.4, rough=1.8),
+        f'<text x="{W/2:.1f}" y="38" text-anchor="middle" font-family="{FONT_STACK}" '
+        f'font-size="{title_fs:.1f}" font-weight="bold" fill="{INK}">{escape(title)}</text>',
+        f'<text x="{W/2:.1f}" y="58" text-anchor="middle" font-family="{FONT_STACK}" '
+        f'font-size="{sub_fs:.1f}" fill="{MUTED}">{escape(subtitle)}</text>',
+    ]
+
+    leg_w = 128
+    leg_start = (W - leg_w * len(ops)) / 2.0
+    for idx, (op_name, fill, hatch) in enumerate(ops):
+        lx = leg_start + idx * leg_w
+        ly = 70
+        svg.append(sketch_rect(rng, lx, ly, 20, 14, fill, hatch, stroke=INK, clip_id=f"sleg_{slug}_{idx}"))
+        svg.append(
+            f'<text x="{lx + 28:.1f}" y="{ly + 12:.1f}" font-family="{FONT_STACK}" '
+            f'font-size="13.5" font-weight="bold" fill="{INK}">{escape(op_name)}</text>'
+        )
+
+    plot_l, plot_r = 86, W - 36
+    plot_t, plot_b = 108, H - 62
+    plot_w = plot_r - plot_l
+    plot_h = plot_b - plot_t
+
+    svg.append(
+        f'<rect x="{plot_l - 48:.1f}" y="{plot_t - 14:.1f}" width="{plot_w + 66:.1f}" '
+        f'height="{plot_h + 64:.1f}" rx="10" fill="{CARD_BG}" stroke="#DFDACB" '
+        f'stroke-width="1.2" stroke-dasharray="6,3"/>'
+    )
+
+    max_val = max(v for _, vals in stacks for v in vals)
+    y_max = nice_max(max_val * 1.14)
+
+    svg.append(
+        f'<text x="24" y="{(plot_t + plot_b)/2:.1f}" text-anchor="middle" '
+        f'font-family="{FONT_STACK}" font-size="13.5" font-weight="bold" fill="{MUTED}" '
+        f'transform="rotate(-90 24 {(plot_t + plot_b)/2:.1f})">Time (ms)</text>'
+    )
+
+    n_ticks = 5
+    for t in range(n_ticks + 1):
+        frac = t / n_ticks
+        ty = plot_b - frac * plot_h
+        val = frac * y_max
+        if t > 0:
+            svg.append(
+                f'<path d="{sketch_line(rng, plot_l, ty, plot_r, ty, rough=0.8)}" '
+                f'fill="none" stroke="{GRID}" stroke-width="1.1" stroke-dasharray="4,4"/>'
+            )
+        lbl = f"{val:.0f}" if y_max >= 10 else f"{val:.1f}"
+        svg.append(
+            f'<text x="{plot_l - 10:.1f}" y="{ty + 4:.1f}" text-anchor="end" '
+            f'font-family="{FONT_STACK}" font-size="12" fill="{MUTED}">{lbl}</text>'
+        )
+
+    svg.append(sketch_double_line(rng, plot_l, plot_b, plot_l, plot_t - 6, stroke=INK, width=1.9, rough=1.0))
+    svg.append(sketch_double_line(rng, plot_l - 4, plot_t, plot_l, plot_t - 7, stroke=INK, width=1.7, rough=0.5))
+    svg.append(sketch_double_line(rng, plot_l + 4, plot_t, plot_l, plot_t - 7, stroke=INK, width=1.7, rough=0.5))
+    svg.append(sketch_double_line(rng, plot_l, plot_b, plot_r + 6, plot_b, stroke=INK, width=1.9, rough=1.0))
+
+    n_stacks = len(stacks)
+    group_w = plot_w / n_stacks
+    bar_gap = 6.0
+    inner_pad = group_w * 0.16
+    bar_w = (group_w - 2 * inner_pad - 2 * bar_gap) / 3.0
+
+    for s_idx, (stack_name, vals) in enumerate(stacks):
+        gx = plot_l + s_idx * group_w
+        for o_idx, val in enumerate(vals):
+            bx = gx + inner_pad + o_idx * (bar_w + bar_gap)
+            bh = max(2.0, (val / y_max) * plot_h)
+            by = plot_b - bh
+            _, fill, hatch = ops[o_idx]
+            cid = f"sc_{slug}_{s_idx}_{o_idx}"
+            svg.append(sketch_rect(rng, bx, by, bar_w, bh, fill, hatch, stroke=INK, clip_id=cid))
+            svg.append(
+                f'<text x="{bx + bar_w / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" '
+                f'font-family="{FONT_STACK}" font-size="11.5" font-weight="bold" fill="{INK}">'
+                f'{fmt_val(val)}</text>'
+            )
+
+        svg.append(
+            f'<text x="{gx + group_w / 2:.1f}" y="{plot_b + 22:.1f}" text-anchor="middle" '
+            f'font-family="{FONT_STACK}" font-size="13.5" font-weight="bold" fill="{INK}">'
+            f'{escape(stack_name)}</text>'
+        )
+
+    svg.append(
+        f'<text x="{(plot_l + plot_r) / 2:.1f}" y="{plot_b + 43:.1f}" text-anchor="middle" '
+        f'font-family="{FONT_STACK}" font-size="12.5" fill="{MUTED}">Cryptographic Stack</text>'
+    )
     svg.append("</svg>\n")
     return "\n".join(svg)
 
@@ -782,10 +921,20 @@ def render_two_panel_chart(slug, title, subtitle, panels, y_label="Time (ms)", r
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     for ds in DATASETS:
-        path = os.path.join(OUT_DIR, f"{ds['slug']}.svg")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(render_chart(ds))
-        print(f"Wrote {path} ({os.path.getsize(path)} bytes)")
+        alg_label = ds["title"].split("—")[0].strip()
+        for board_title, stacks in ds["boards"]:
+            if "nRF7002" in board_title:
+                b_slug = "nrf7002dk"
+            elif "Pico 2" in board_title:
+                b_slug = "rpi_pico2"
+            else:
+                b_slug = "micromod_nrf52840"
+            slug = f"{b_slug}_{ds['slug']}"
+            title = f"{alg_label} — {board_title}"
+            path = os.path.join(OUT_DIR, f"{slug}.svg")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(render_single_chart(slug, title, ds["subtitle"], ds["ops"], stacks))
+            print(f"Wrote {path} ({os.path.getsize(path)} bytes)")
 
     for bc in BOARD_PERF_CHARTS:
         path = os.path.join(OUT_DIR, f"{bc['slug']}.svg")
@@ -801,7 +950,18 @@ def main():
         ]
         ref_lines = [None, (mc["ram_cap_kb"], f"{mc['ram_cap_kb']} KB SRAM limit")]
         with open(path, "w", encoding="utf-8") as f:
-            f.write(render_two_panel_chart(mc["slug"], mc["title"], mc["subtitle"], panels, y_label=("Flash (KB)", "RAM (KB)"), ref_lines=ref_lines))
+            f.write(
+                render_two_panel_chart(
+                    mc["slug"],
+                    mc["title"],
+                    mc["subtitle"],
+                    panels,
+                    y_label=("Flash (KB)", "RAM (KB)"),
+                    ref_lines=ref_lines,
+                    layout="vertical",
+                    footer=mc.get("footer"),
+                )
+            )
         print(f"Wrote {path} ({os.path.getsize(path)} bytes)")
 
 

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420">
+<rect x="0" y="0" width="780" height="420" rx="14" fill="#FFFEFA"/>
+<path d="M 10.5 10.6 Q 391.0 8.6 770.5 10.0" fill="none" stroke="#CFC9B8" stroke-width="1.4" stroke-linecap="round" opacity="1.0"/>
+<path d="M 10.4 10.2 Q 389.0 10.1 769.6 9.8" fill="none" stroke="#CFC9B8" stroke-width="1.05" stroke-linecap="round" opacity="0.65"/>
+<path d="M 769.8 10.2 Q 770.4 210.7 769.3 409.6" fill="none" stroke="#CFC9B8" stroke-width="1.4" stroke-linecap="round" opacity="1.0"/>
+<path d="M 769.8 10.4 Q 769.3 208.7 769.8 410.6" fill="none" stroke="#CFC9B8" stroke-width="1.05" stroke-linecap="round" opacity="0.65"/>
+<path d="M 769.6 410.1 Q 391.7 411.0 10.2 410.7" fill="none" stroke="#CFC9B8" stroke-width="1.4" stroke-linecap="round" opacity="1.0"/>
+<path d="M 770.4 410.6 Q 389.3 411.4 9.7 410.3" fill="none" stroke="#CFC9B8" stroke-width="1.05" stroke-linecap="round" opacity="0.65"/>
+<path d="M 10.1 410.5 Q 8.9 211.5 9.9 9.5" fill="none" stroke="#CFC9B8" stroke-width="1.4" stroke-linecap="round" opacity="1.0"/>
+<path d="M 10.0 410.3 Q 8.5 210.6 10.1 10.0" fill="none" stroke="#CFC9B8" stroke-width="1.05" stroke-linecap="round" opacity="0.65"/>
+<text x="390.0" y="38" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="19.0" font-weight="bold" fill="#2B2D42">ML-DSA-65 (FIPS 204) — Raspberry Pi Pico 2 (M33 @ 150 MHz)</text>
+<text x="390.0" y="58" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12.0" fill="#5C6274">Warm medians (20 runs, deterministic pure sign, msg=0x00..0x1F) · Lower is faster</text>
+<polygon points="197.3,69.6 217.6,69.3 218.2,84.3 197.7,83.8" fill="#90BE6D" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sleg_rpi_pico2_mldsa65_0"><rect x="198.0" y="70.0" width="20.0" height="14.0"/></clipPath>
+<path d="M 184.1 85.9 Q 188.8 76.9 193.3 68.2 M 192.1 86.2 Q 196.6 76.9 201.2 68.0 M 200.3 85.9 Q 205.1 77.1 209.1 68.0 M 208.2 86.3 Q 212.0 77.3 217.2 67.8 M 216.1 86.2 Q 220.6 76.6 225.1 67.8 M 223.7 85.8 Q 228.4 76.9 233.1 68.1" clip-path="url(#sleg_rpi_pico2_mldsa65_0)" fill="none" stroke="#3B7A2A" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 198.0 70.2 Q 207.2 70.5 217.9 69.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 198.2 70.1 Q 207.8 69.3 218.2 69.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 217.9 69.8 Q 217.2 77.3 218.2 83.8" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 217.7 70.2 Q 218.6 76.7 217.9 84.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 217.8 84.0 Q 207.8 83.7 197.8 84.1" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 217.8 84.3 Q 208.5 84.5 197.9 84.3" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 197.8 84.0 Q 198.8 76.9 198.1 70.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 198.3 84.1 Q 197.4 76.4 198.0 69.9" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="226.0" y="82.0" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#2B2D42">KeyGen</text>
+<polygon points="326.8,70.6 346.5,70.9 346.4,84.3 325.8,84.6" fill="#F94144" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sleg_rpi_pico2_mldsa65_1"><rect x="326.0" y="70.0" width="20.0" height="14.0"/></clipPath>
+<path d="M 312.1 85.7 Q 316.1 76.4 320.8 68.1 M 320.2 86.0 Q 324.4 76.4 329.1 68.3 M 328.3 86.1 Q 333.3 76.6 336.9 68.2 M 336.3 86.1 Q 340.1 76.4 345.3 68.1 M 343.8 86.1 Q 349.0 76.6 353.1 68.0 M 352.0 86.2 Q 355.8 77.4 361.3 67.8" clip-path="url(#sleg_rpi_pico2_mldsa65_1)" fill="none" stroke="#B91C1C" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 326.0 70.3 Q 335.8 70.6 346.3 70.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 326.0 70.0 Q 335.4 69.9 345.9 69.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 345.8 69.9 Q 346.2 76.4 345.7 84.0" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 346.3 70.3 Q 346.0 77.7 345.8 84.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 345.9 84.2 Q 336.6 83.7 325.7 83.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 345.8 84.0 Q 335.7 83.6 325.9 84.1" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 325.9 84.2 Q 326.8 76.9 326.0 69.7" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 325.9 83.7 Q 325.7 77.5 326.0 70.1" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="354.0" y="82.0" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#2B2D42">Sign</text>
+<polygon points="454.4,69.9 474.3,69.5 474.0,84.3 453.3,84.4" fill="#577590" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sleg_rpi_pico2_mldsa65_2"><rect x="454.0" y="70.0" width="20.0" height="14.0"/></clipPath>
+<path d="M 439.9 86.0 Q 445.1 77.2 449.4 68.2 M 448.0 85.9 Q 452.5 76.3 456.9 68.0 M 456.1 85.9 Q 459.8 76.3 465.0 68.1 M 464.3 85.8 Q 468.7 77.7 473.0 67.8 M 472.3 86.1 Q 476.2 77.6 481.3 67.8 M 479.9 86.3 Q 484.9 76.6 489.3 68.1" clip-path="url(#sleg_rpi_pico2_mldsa65_2)" fill="none" stroke="#264653" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 454.3 70.3 Q 464.2 69.9 474.1 70.0" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 453.8 69.7 Q 464.4 69.6 473.9 70.3" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 474.3 69.8 Q 473.4 76.6 473.9 83.8" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 473.8 69.7 Q 474.1 76.9 474.2 83.7" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 474.4 83.9 Q 463.9 84.9 453.8 84.2" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 473.7 83.7 Q 464.2 84.1 454.1 84.1" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 454.0 84.0 Q 453.4 77.4 454.1 70.1" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 453.9 83.8 Q 453.3 77.5 454.2 70.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="482.0" y="82.0" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#2B2D42">Verify</text>
+<rect x="38.0" y="94.0" width="724.0" height="314.0" rx="10" fill="#FAF8F1" stroke="#DFDACB" stroke-width="1.2" stroke-dasharray="6,3"/>
+<text x="24" y="233.0" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#5C6274" transform="rotate(-90 24 233.0)">Time (ms)</text>
+<text x="76.0" y="362.0" text-anchor="end" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12" fill="#5C6274">0</text>
+<path d="M 85.7 307.7 Q 415.6 307.9 743.8 308.0" fill="none" stroke="#E6E2D6" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="76.0" y="312.0" text-anchor="end" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12" fill="#5C6274">50</text>
+<path d="M 85.8 258.2 Q 414.9 257.5 743.9 257.9" fill="none" stroke="#E6E2D6" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="76.0" y="262.0" text-anchor="end" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12" fill="#5C6274">100</text>
+<path d="M 86.2 208.0 Q 415.6 208.3 744.2 207.9" fill="none" stroke="#E6E2D6" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="76.0" y="212.0" text-anchor="end" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12" fill="#5C6274">150</text>
+<path d="M 86.2 158.1 Q 415.6 158.2 744.2 158.3" fill="none" stroke="#E6E2D6" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="76.0" y="162.0" text-anchor="end" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12" fill="#5C6274">200</text>
+<path d="M 86.0 108.2 Q 415.5 108.4 744.0 108.0" fill="none" stroke="#E6E2D6" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="76.0" y="112.0" text-anchor="end" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12" fill="#5C6274">250</text>
+<path d="M 85.7 358.0 Q 85.6 230.0 85.9 101.8" fill="none" stroke="#2B2D42" stroke-width="1.9" stroke-linecap="round" opacity="1.0"/>
+<path d="M 86.3 358.0 Q 86.0 229.7 86.3 101.9" fill="none" stroke="#2B2D42" stroke-width="1.42" stroke-linecap="round" opacity="0.65"/>
+<path d="M 82.1 107.9 Q 83.9 104.7 85.9 101.2" fill="none" stroke="#2B2D42" stroke-width="1.7" stroke-linecap="round" opacity="1.0"/>
+<path d="M 82.0 108.1 Q 84.1 104.6 85.9 100.9" fill="none" stroke="#2B2D42" stroke-width="1.27" stroke-linecap="round" opacity="0.65"/>
+<path d="M 90.1 108.1 Q 88.0 104.2 86.0 101.1" fill="none" stroke="#2B2D42" stroke-width="1.7" stroke-linecap="round" opacity="1.0"/>
+<path d="M 90.0 107.9 Q 88.1 104.7 86.1 101.2" fill="none" stroke="#2B2D42" stroke-width="1.27" stroke-linecap="round" opacity="0.65"/>
+<path d="M 86.1 357.8 Q 418.6 358.1 750.4 358.4" fill="none" stroke="#2B2D42" stroke-width="1.9" stroke-linecap="round" opacity="1.0"/>
+<path d="M 86.1 357.7 Q 418.3 358.8 749.9 358.3" fill="none" stroke="#2B2D42" stroke-width="1.42" stroke-linecap="round" opacity="0.65"/>
+<polygon points="121.8,332.1 166.4,331.8 167.2,357.5 121.6,358.5" fill="#90BE6D" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_0_0"><rect x="121.1" y="331.9" width="45.7" height="26.1"/></clipPath>
+<path d="M 94.9 359.8 Q 103.8 344.5 111.9 329.8 M 103.0 359.7 Q 111.1 344.4 119.9 330.2 M 111.1 360.1 Q 119.8 344.7 127.7 330.1 M 119.2 360.3 Q 128.2 345.5 135.7 329.7 M 127.3 359.9 Q 134.9 345.2 143.9 329.9 M 135.3 359.7 Q 144.2 344.4 152.1 329.6 M 143.1 360.0 Q 151.3 344.7 159.8 329.7 M 150.9 359.8 Q 159.5 345.2 167.8 329.7 M 159.2 360.3 Q 166.8 344.4 176.1 330.2 M 167.3 360.3 Q 176.1 344.3 184.2 329.8 M 174.8 359.9 Q 183.3 345.5 191.8 329.7 M 183.1 359.8 Q 191.9 345.1 200.0 329.7 M 191.1 360.2 Q 199.7 344.7 207.7 329.9" clip-path="url(#sc_rpi_pico2_mldsa65_0_0)" fill="none" stroke="#3B7A2A" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 121.1 331.8 Q 144.4 331.6 166.5 331.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 121.1 332.1 Q 143.9 331.6 166.9 332.0" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 166.5 331.8 Q 167.0 345.6 166.6 358.0" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 166.5 331.6 Q 167.1 344.7 166.8 358.0" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 166.9 358.3 Q 144.5 358.3 121.0 358.1" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 167.1 358.0 Q 144.0 358.1 120.8 358.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 121.4 357.7 Q 120.7 344.2 121.1 331.6" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 121.3 357.7 Q 121.0 345.6 121.0 332.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="144.0" y="326.9" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">26.1</text>
+<polygon points="172.5,291.4 217.8,291.2 218.8,358.1 173.4,358.1" fill="#F94144" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_0_1"><rect x="172.8" y="291.4" width="45.7" height="66.6"/></clipPath>
+<path d="M 106.0 359.8 Q 128.3 325.1 149.5 289.3 M 114.4 360.1 Q 136.3 324.5 157.5 289.7 M 122.5 360.0 Q 144.5 324.2 165.4 289.4 M 130.5 359.7 Q 152.0 324.5 173.4 289.4 M 138.2 359.7 Q 160.4 324.0 181.5 289.7 M 146.3 360.0 Q 167.6 324.3 189.7 289.5 M 154.3 359.8 Q 175.5 324.7 197.2 289.5 M 162.5 360.2 Q 183.5 324.4 205.4 289.5 M 169.9 359.8 Q 192.3 324.2 213.4 289.3 M 178.2 359.7 Q 200.1 324.5 221.6 289.7 M 186.4 360.0 Q 208.5 324.0 229.7 289.4 M 194.3 360.1 Q 215.7 324.3 237.3 289.3 M 202.2 359.8 Q 224.6 324.8 245.6 289.5 M 210.1 360.2 Q 232.5 324.6 253.4 289.3 M 218.1 360.2 Q 240.1 324.1 261.2 289.4 M 226.3 360.2 Q 247.8 324.0 269.5 289.7 M 234.3 359.9 Q 256.5 324.7 277.7 289.7 M 242.2 359.9 Q 263.5 324.3 285.6 289.3 M 250.1 360.0 Q 271.2 324.4 293.6 289.7 M 257.9 359.8 Q 279.7 324.4 301.7 289.4 M 266.2 359.9 Q 288.4 324.3 309.4 289.3 M 274.4 360.1 Q 296.3 325.4 317.2 289.6 M 282.4 360.3 Q 303.8 324.3 325.3 289.6" clip-path="url(#sc_rpi_pico2_mldsa65_0_1)" fill="none" stroke="#B91C1C" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 172.5 291.5 Q 195.5 291.3 218.4 291.7" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 172.7 291.4 Q 194.9 292.2 218.8 291.6" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 218.3 291.1 Q 218.2 324.4 218.8 357.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 218.4 291.2 Q 217.8 325.2 218.8 357.9" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 218.6 357.7 Q 196.2 358.4 172.5 358.1" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 218.6 357.8 Q 195.5 357.6 172.6 357.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 172.5 357.9 Q 172.5 324.8 173.0 291.2" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 172.9 357.9 Q 172.1 324.0 172.8 291.7" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="195.7" y="286.4" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">66.6</text>
+<polygon points="225.0,332.2 270.8,332.4 270.7,357.2 225.1,357.8" fill="#577590" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_0_2"><rect x="224.5" y="332.9" width="45.7" height="25.1"/></clipPath>
+<path d="M 199.4 359.9 Q 207.0 345.2 216.0 331.0 M 207.2 359.7 Q 216.2 345.4 223.7 331.1 M 215.3 360.2 Q 223.6 344.8 231.5 331.2 M 223.6 359.9 Q 232.1 345.2 239.5 330.8 M 231.6 360.1 Q 238.8 345.0 247.5 330.9 M 239.2 360.3 Q 247.4 346.2 255.5 330.7 M 247.2 360.1 Q 255.5 345.6 263.6 330.7 M 255.4 360.1 Q 263.7 345.3 271.7 331.1 M 263.1 360.1 Q 270.9 345.5 279.5 330.9 M 271.5 360.2 Q 279.9 345.4 287.5 330.6 M 279.3 359.9 Q 288.0 345.3 296.0 330.9 M 287.4 360.3 Q 295.3 345.8 304.0 330.9" clip-path="url(#sc_rpi_pico2_mldsa65_0_2)" fill="none" stroke="#264653" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 224.6 333.0 Q 247.4 333.2 270.4 332.5" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 224.8 332.9 Q 247.5 332.2 270.2 332.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 270.0 333.1 Q 270.0 346.2 270.3 358.2" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 270.2 332.9 Q 271.0 345.4 270.3 357.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 270.3 358.1 Q 247.0 358.7 224.3 357.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 270.3 357.8 Q 247.0 358.6 224.6 358.0" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 224.3 357.7 Q 223.8 345.1 224.5 333.2" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 224.2 358.1 Q 224.7 345.8 224.7 333.0" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="247.4" y="327.9" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">25.1</text>
+<text x="195.7" y="380.0" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#2B2D42">wolfSSL</text>
+<polygon points="340.3,330.4 386.6,330.8 386.5,357.6 339.9,357.2" fill="#90BE6D" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_1_0"><rect x="340.4" y="330.4" width="45.7" height="27.6"/></clipPath>
+<path d="M 312.7 360.2 Q 321.5 343.9 330.5 328.5 M 320.6 359.9 Q 330.3 344.4 338.9 328.4 M 328.8 359.8 Q 337.2 344.6 346.7 328.7 M 336.5 359.9 Q 346.0 344.2 354.5 328.4 M 344.7 360.2 Q 353.9 343.7 362.7 328.3 M 353.0 360.3 Q 362.5 344.0 371.0 328.2 M 360.8 360.3 Q 370.2 344.3 378.5 328.5 M 368.6 360.1 Q 377.5 344.1 386.5 328.1 M 376.9 359.7 Q 385.6 343.8 394.5 328.5 M 384.9 360.2 Q 393.5 343.7 402.9 328.5 M 392.7 360.3 Q 401.8 344.0 410.9 328.5 M 400.7 359.7 Q 409.9 343.5 418.5 328.2 M 408.8 360.1 Q 417.8 344.3 426.9 328.1" clip-path="url(#sc_rpi_pico2_mldsa65_1_0)" fill="none" stroke="#3B7A2A" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 340.2 330.7 Q 363.7 330.9 386.3 330.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 340.7 330.2 Q 364.0 329.8 385.9 330.5" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 385.8 330.2 Q 385.9 343.4 386.2 357.8" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 386.3 330.6 Q 385.4 343.9 385.9 357.9" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 386.4 358.4 Q 363.9 358.4 340.2 358.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 386.0 357.9 Q 362.8 358.0 340.6 358.0" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 340.6 357.7 Q 340.8 345.0 340.7 330.5" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 340.2 358.2 Q 339.7 344.5 340.3 330.1" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="363.3" y="325.4" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">27.6</text>
+<polygon points="391.6,268.7 437.7,268.9 437.6,358.5 391.5,358.8" fill="#F94144" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_1_1"><rect x="392.1" y="269.3" width="45.7" height="88.7"/></clipPath>
+<path d="M 303.3 359.8 Q 332.9 313.1 361.3 267.4 M 311.4 359.9 Q 340.2 313.4 368.9 267.0 M 319.3 360.2 Q 348.7 313.8 377.1 267.4 M 327.6 359.8 Q 355.6 314.1 384.9 267.4 M 335.8 360.2 Q 365.0 313.1 393.0 267.5 M 343.4 359.9 Q 372.2 312.9 401.4 267.1 M 351.7 360.2 Q 380.7 313.6 409.1 267.1 M 359.5 359.9 Q 387.7 313.5 417.3 267.1 M 367.3 360.1 Q 396.6 314.3 424.9 267.6 M 375.3 359.9 Q 403.9 313.5 433.2 267.4 M 383.6 359.7 Q 412.5 313.9 441.3 267.2 M 391.6 359.9 Q 419.8 314.0 448.9 267.4 M 399.5 360.0 Q 428.8 313.6 456.9 267.6 M 407.7 360.1 Q 435.8 314.2 465.0 267.2 M 415.6 359.9 Q 444.6 313.6 473.0 267.5 M 423.2 359.7 Q 452.1 314.2 480.9 267.1 M 431.2 360.0 Q 459.9 314.3 489.3 267.6 M 439.2 360.2 Q 468.7 314.0 497.0 267.2 M 447.6 360.1 Q 476.8 313.0 505.2 267.3 M 455.4 359.7 Q 484.1 313.4 513.2 267.3 M 463.7 359.8 Q 492.9 314.4 521.4 267.4 M 471.2 359.9 Q 500.9 313.9 528.8 267.5 M 479.4 360.1 Q 508.9 313.8 537.0 267.3 M 487.6 360.3 Q 516.3 313.7 545.1 267.5 M 495.5 359.9 Q 524.6 314.0 552.8 267.6 M 503.4 359.9 Q 532.6 314.2 561.1 267.6 M 511.5 359.8 Q 540.7 314.0 569.1 267.2 M 519.7 360.3 Q 548.5 313.1 577.0 267.6" clip-path="url(#sc_rpi_pico2_mldsa65_1_1)" fill="none" stroke="#B91C1C" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 392.4 269.3 Q 414.3 269.2 438.0 269.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 392.0 269.1 Q 414.3 270.0 438.1 269.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 438.1 269.5 Q 437.4 312.8 437.6 357.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 438.2 269.2 Q 437.9 314.2 438.0 358.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 437.7 358.1 Q 415.0 358.6 392.0 358.2" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 437.8 357.8 Q 414.3 357.9 392.0 358.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 392.1 358.3 Q 391.8 314.4 391.8 269.1" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 392.2 358.1 Q 391.7 313.0 392.4 269.3" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="415.0" y="264.3" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">88.7</text>
+<polygon points="443.2,331.0 490.4,331.0 489.1,358.0 444.4,358.3" fill="#577590" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_1_2"><rect x="443.9" y="330.8" width="45.7" height="27.2"/></clipPath>
+<path d="M 416.4 359.9 Q 425.2 344.6 434.2 328.8 M 424.5 360.1 Q 433.7 345.1 442.2 328.6 M 432.5 360.1 Q 441.0 344.6 450.4 328.6 M 440.6 360.0 Q 449.0 344.6 458.5 328.8 M 448.8 360.2 Q 457.4 345.0 466.4 328.7 M 456.6 360.2 Q 465.9 344.4 474.5 328.7 M 464.7 359.8 Q 473.0 345.1 482.2 328.6 M 472.5 360.2 Q 480.9 343.9 490.6 328.5 M 480.6 359.8 Q 489.4 344.2 498.2 328.8 M 488.6 360.2 Q 497.2 344.3 506.3 328.6 M 496.6 359.8 Q 505.2 343.8 514.5 329.0 M 504.6 359.9 Q 513.3 344.6 522.2 328.5 M 512.4 360.0 Q 522.0 344.9 530.3 328.9" clip-path="url(#sc_rpi_pico2_mldsa65_1_2)" fill="none" stroke="#264653" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 443.7 331.0 Q 466.7 331.7 489.8 330.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 443.6 330.8 Q 466.6 330.6 489.5 330.7" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 489.4 331.0 Q 490.3 343.9 489.8 357.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 489.7 330.8 Q 490.1 344.1 489.8 357.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 489.9 358.1 Q 467.2 357.2 443.6 357.8" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 489.6 357.7 Q 466.5 357.7 443.7 358.3" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 444.1 358.1 Q 444.1 344.4 443.9 330.7" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 443.6 357.9 Q 443.7 343.7 443.7 330.7" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="466.7" y="325.8" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">27.2</text>
+<text x="415.0" y="380.0" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#2B2D42">mldsa-native</text>
+<polygon points="558.9,325.8 605.8,325.2 605.5,357.7 560.0,357.3" fill="#90BE6D" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_2_0"><rect x="559.8" y="325.1" width="45.7" height="32.9"/></clipPath>
+<path d="M 526.7 360.0 Q 538.3 341.3 548.3 322.9 M 535.1 360.1 Q 546.0 341.0 556.1 322.9 M 542.8 360.3 Q 553.1 342.1 564.4 323.3 M 550.9 359.9 Q 561.8 341.6 572.2 323.2 M 558.6 360.2 Q 569.9 341.6 580.3 323.4 M 567.1 360.0 Q 577.0 340.8 588.3 323.3 M 574.6 360.0 Q 585.2 341.2 596.1 323.4 M 582.6 359.9 Q 593.3 341.9 604.2 322.9 M 590.7 360.0 Q 601.0 341.9 612.4 323.4 M 598.6 359.9 Q 608.8 342.3 620.2 323.0 M 607.0 359.9 Q 617.9 341.6 628.3 323.1 M 614.7 360.2 Q 624.9 341.3 636.2 323.2 M 622.6 360.2 Q 633.4 341.0 644.3 323.0 M 630.8 359.7 Q 641.7 341.6 652.4 322.8" clip-path="url(#sc_rpi_pico2_mldsa65_2_0)" fill="none" stroke="#3B7A2A" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 559.5 325.0 Q 583.0 325.0 605.2 324.9" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 559.9 324.9 Q 582.4 325.8 605.6 324.9" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 605.6 325.1 Q 605.8 342.0 605.4 358.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 605.3 324.9 Q 605.0 340.9 605.7 358.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 605.4 357.9 Q 583.3 358.8 560.1 358.2" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 605.2 358.0 Q 582.6 357.8 559.9 358.2" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 559.6 358.1 Q 559.8 340.7 559.7 324.8" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 559.6 357.8 Q 559.0 341.9 559.7 325.3" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="582.6" y="320.1" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">32.9</text>
+<polygon points="611.6,213.0 657.7,212.5 657.2,358.1 611.8,358.9" fill="#F94144" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_2_1"><rect x="611.5" y="212.3" width="45.7" height="145.7"/></clipPath>
+<path d="M 466.0 359.9 Q 512.5 285.0 560.3 210.0 M 473.9 360.1 Q 520.7 285.3 568.2 210.4 M 481.5 359.8 Q 529.6 285.8 576.2 210.3 M 489.5 360.2 Q 536.9 284.8 584.2 210.2 M 498.0 360.3 Q 545.5 285.3 592.5 210.5 M 505.6 359.9 Q 553.6 285.0 600.3 210.6 M 513.6 359.8 Q 561.6 285.5 608.4 210.2 M 521.6 360.1 Q 568.9 284.6 616.5 210.2 M 530.0 360.2 Q 576.5 284.5 624.3 210.6 M 537.8 360.3 Q 584.8 284.8 632.5 210.3 M 545.7 360.2 Q 592.5 285.0 640.5 210.5 M 554.0 360.1 Q 601.6 285.6 648.3 210.5 M 562.0 359.8 Q 608.4 284.7 656.6 210.1 M 569.6 360.2 Q 617.1 284.7 664.2 210.5 M 577.6 360.0 Q 625.9 284.5 672.6 210.1 M 585.7 360.0 Q 632.9 284.7 680.4 210.5 M 593.7 359.9 Q 641.2 285.8 688.8 210.4 M 602.0 360.1 Q 648.6 285.0 696.5 210.3 M 610.0 359.7 Q 657.3 284.6 704.3 210.6 M 617.9 360.3 Q 664.8 285.3 712.6 210.4 M 626.1 360.1 Q 672.6 285.2 720.4 210.6 M 633.7 360.1 Q 681.3 285.1 728.8 210.6 M 641.9 360.0 Q 689.7 284.8 736.3 210.3 M 649.8 360.0 Q 697.1 285.7 744.4 210.3 M 657.6 359.9 Q 705.3 285.9 752.8 210.1 M 665.5 359.8 Q 713.7 285.4 760.7 210.5 M 673.5 359.9 Q 720.9 285.8 768.7 210.6 M 681.7 360.2 Q 728.8 285.3 776.6 210.4 M 689.8 359.8 Q 737.4 285.5 784.4 210.6 M 697.5 360.2 Q 745.9 284.7 792.2 210.4 M 706.0 360.0 Q 753.0 285.0 800.4 210.5 M 713.5 359.9 Q 761.0 284.8 808.4 210.6 M 721.7 359.9 Q 768.6 284.7 816.6 210.3 M 729.5 360.0 Q 777.0 285.9 824.7 210.4 M 737.6 359.8 Q 784.4 285.1 832.7 210.5 M 746.1 360.0 Q 792.8 285.6 840.7 210.6 M 753.6 359.9 Q 800.6 284.6 848.7 210.1 M 761.8 360.1 Q 809.1 284.8 856.2 210.4 M 769.8 359.7 Q 816.5 284.7 864.4 210.6 M 777.9 360.1 Q 825.0 285.1 872.5 210.5 M 785.6 360.2 Q 832.6 285.7 880.6 210.4 M 793.6 359.9 Q 841.0 284.4 888.4 210.4 M 801.7 360.1 Q 849.6 285.0 896.5 210.3" clip-path="url(#sc_rpi_pico2_mldsa65_2_1)" fill="none" stroke="#B91C1C" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 611.2 212.4 Q 634.1 211.7 657.0 212.0" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 611.4 212.5 Q 634.2 211.9 657.4 212.4" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 657.2 212.1 Q 657.7 285.4 656.8 358.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 657.3 212.1 Q 657.6 284.5 657.5 358.3" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 657.4 357.9 Q 633.4 358.7 611.7 357.7" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 657.4 358.1 Q 634.5 357.4 611.3 357.7" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 611.8 358.1 Q 611.7 284.3 611.3 212.7" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 611.4 358.1 Q 611.6 285.3 611.7 212.4" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="634.3" y="207.3" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">146</text>
+<polygon points="663.8,327.2 708.4,328.2 709.5,357.1 664.0,357.4" fill="#577590" fill-opacity="0.72" stroke="none"/>
+<clipPath id="sc_rpi_pico2_mldsa65_2_2"><rect x="663.2" y="327.3" width="45.7" height="30.7"/></clipPath>
+<path d="M 632.5 360.1 Q 642.4 343.1 652.5 325.5 M 640.5 360.1 Q 650.7 342.2 660.5 325.3 M 648.7 360.3 Q 659.1 342.5 668.2 325.1 M 656.8 360.0 Q 667.1 342.4 676.3 325.1 M 664.8 360.1 Q 674.3 342.0 684.5 325.2 M 672.3 360.1 Q 681.9 343.0 692.2 325.6 M 680.2 360.1 Q 689.8 343.1 700.2 325.1 M 688.4 360.2 Q 697.8 342.1 708.7 325.2 M 696.5 359.9 Q 706.8 343.4 716.4 325.1 M 704.3 359.9 Q 714.1 342.6 724.6 325.1 M 712.3 360.2 Q 721.9 343.1 732.5 325.3 M 720.6 359.8 Q 731.1 342.7 740.7 325.3 M 728.7 359.8 Q 738.0 342.3 748.7 325.5 M 736.7 359.7 Q 746.7 343.0 756.5 325.5" clip-path="url(#sc_rpi_pico2_mldsa65_2_2)" fill="none" stroke="#264653" stroke-width="1.15" stroke-linecap="round" opacity="0.45"/>
+<path d="M 663.4 327.3 Q 685.4 328.0 709.0 327.0" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 663.3 327.4 Q 686.4 326.7 708.7 327.4" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 708.9 327.5 Q 708.7 343.4 708.8 358.3" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 708.8 327.3 Q 708.4 342.6 709.2 357.8" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 709.2 357.9 Q 686.6 358.4 663.1 358.0" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 708.7 358.2 Q 686.4 358.0 662.9 357.9" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<path d="M 663.5 358.1 Q 664.0 343.5 663.1 327.5" fill="none" stroke="#2B2D42" stroke-width="1.45" stroke-linecap="round" opacity="1.0"/>
+<path d="M 663.2 357.9 Q 663.8 343.2 663.4 327.4" fill="none" stroke="#2B2D42" stroke-width="1.09" stroke-linecap="round" opacity="0.65"/>
+<text x="686.0" y="322.3" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="11.5" font-weight="bold" fill="#2B2D42">30.7</text>
+<text x="634.3" y="380.0" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="13.5" font-weight="bold" fill="#2B2D42">OpenSSL</text>
+<text x="415.0" y="401.0" text-anchor="middle" font-family="'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Segoe Print', cursive, sans-serif" font-size="12.5" fill="#5C6274">Cryptographic Stack</text>
+</svg>

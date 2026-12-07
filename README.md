@@ -33,9 +33,10 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │       ├── nrf7002dk.jpg
 │       ├── rpi_pico2.jpg
 │       ├── micromod_nrf52840.jpg
-│       └── charts/                            # SVG bar graphs for each PQC algorithm & board
-│           ├── mlkem512.svg / mlkem768.svg / mlkem1024.svg
-│           ├── mldsa44.svg / mldsa65.svg / mldsa87.svg
+│       └── charts/                            # Single-graph SVG bar charts per board & PQC algorithm
+│           ├── nrf7002dk_mlkem{512,768,1024}.svg / nrf7002dk_mldsa{44,65,87}.svg
+│           ├── rpi_pico2_mlkem{512,768,1024}.svg / rpi_pico2_mldsa{44,65,87}.svg
+│           ├── micromod_nrf52840_mlkem{512,768,1024}.svg / micromod_nrf52840_mldsa{44,65,87}.svg
 │           ├── nrf7002dk_perf.svg / nrf7002dk_memory.svg
 │           ├── rpi_pico2_perf.svg / rpi_pico2_memory.svg
 │           └── micromod_nrf52840_perf.svg / micromod_nrf52840_memory.svg
@@ -209,12 +210,6 @@ python3 -I scripts/verify_cycles.py \
 
 ## 3. Detailed ML-KEM (FIPS 203) Benchmark Results
 
-### Visual Comparison — Time by Stack
-
-![ML-KEM-512 Benchmark Chart](docs/images/charts/mlkem512.svg)
-![ML-KEM-768 Benchmark Chart](docs/images/charts/mlkem768.svg)
-![ML-KEM-1024 Benchmark Chart](docs/images/charts/mlkem1024.svg)
-
 ### 3.1 Baseline Validation: nRF7002 DK vs. Reference Study (ML-KEM-768, wolfSSL 5.9.4)
 
 | Metric | nRF7002 DK `v2.4.2` (GCC 12.2, 128 MHz) | nRF7002 DK `v3.4.2` (GCC 14.3, 128 MHz) | Reference nRF5340 DK `v3.4.2` (128 MHz) | nRF7002 DK `v3.4.2` (64 MHz) | Reference nRF5340 DK `v3.4.2` (64 MHz) |
@@ -260,6 +255,10 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 | | `decaps` | **1,047,134** (8.18 ms) | 1,867,623 (14.59 ms) / 2,112,507 (16.50 ms) | 2,194,684 (17.15 ms) | 1,354,684 (10.58 ms) / 2,454,316 (19.17 ms) | 2,004,660 (15.66 ms) |
 | | `rej − decaps` | `+8 cyc` | `+1 cyc` | `+8 cyc` | `−212 cyc` | `−20 cyc` |
 
+<p align="center"><img src="docs/images/charts/nrf7002dk_mlkem512.svg" alt="nRF7002 DK ML-KEM-512"></p>
+<p align="center"><img src="docs/images/charts/nrf7002dk_mlkem768.svg" alt="nRF7002 DK ML-KEM-768"></p>
+<p align="center"><img src="docs/images/charts/nrf7002dk_mlkem1024.svg" alt="nRF7002 DK ML-KEM-1024"></p>
+
 ---
 
 ### 3.4 Nordic nRF7002 DK @ 64 MHz — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
@@ -298,6 +297,10 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 | | `decaps` | 2,065,000 (13.77 ms) | 2,345,744 (15.64 ms) | **2,247,873** (14.99 ms) | **1,412,336** (9.42 ms) | 2,618,208 (17.45 ms) |
 | | `rej − decaps` | `+1,502 cyc` | — | `+767 cyc` | `+902 cyc` | — |
 
+<p align="center"><img src="docs/images/charts/rpi_pico2_mlkem512.svg" alt="Raspberry Pi Pico 2 ML-KEM-512"></p>
+<p align="center"><img src="docs/images/charts/rpi_pico2_mlkem768.svg" alt="Raspberry Pi Pico 2 ML-KEM-768"></p>
+<p align="center"><img src="docs/images/charts/rpi_pico2_mlkem1024.svg" alt="Raspberry Pi Pico 2 ML-KEM-1024"></p>
+
 ---
 
 ### 3.6 SparkFun MicroMod nRF52840 (Arm Cortex-M4F @ 64 MHz) — ML-KEM Four-Library Matrix (Warm Medians, 20 Runs)
@@ -319,6 +322,10 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 
 ¹ *On `nRF52840` (256 KB SRAM), `mlkem-native` runs with `MLK_CONFIG_CUSTOM_ALLOC_FREE` so its working matrices use `malloc()` rather than the thread stack.*
 
+<p align="center"><img src="docs/images/charts/micromod_nrf52840_mlkem512.svg" alt="SparkFun MicroMod nRF52840 ML-KEM-512"></p>
+<p align="center"><img src="docs/images/charts/micromod_nrf52840_mlkem768.svg" alt="SparkFun MicroMod nRF52840 ML-KEM-768"></p>
+<p align="center"><img src="docs/images/charts/micromod_nrf52840_mlkem1024.svg" alt="SparkFun MicroMod nRF52840 ML-KEM-1024"></p>
+
 ---
 
 ### 3.7 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
@@ -338,12 +345,6 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 ---
 
 ## 4. Detailed ML-DSA (FIPS 204) Benchmark Results
-
-### Visual Comparison — Time by Stack
-
-![ML-DSA-44 Benchmark Chart](docs/images/charts/mldsa44.svg)
-![ML-DSA-65 Benchmark Chart](docs/images/charts/mldsa65.svg)
-![ML-DSA-87 Benchmark Chart](docs/images/charts/mldsa87.svg)
 
 ### 4.1 Cross-Library & Cross-Board Deterministic Signature Verification (`src/xcheck/mldsa_xcheck.c`)
 
@@ -377,6 +378,10 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 | | `bad − verify` | `+29 cyc` | `−103 cyc` | `+34 cyc` | `−105 cyc` | `+8 cyc` |
 
 ¹ *OpenSSL 3.5 `ossl_ml_dsa_sk_decode()` (`prep` for `sign`: `2.57M / 4.38M / 7.49M` cycles) recomputes the public key from $(s_1, s_2)$ and hashes it to validate `tr = H(pk)` on every private-key load.*
+
+<p align="center"><img src="docs/images/charts/nrf7002dk_mldsa44.svg" alt="nRF7002 DK ML-DSA-44"></p>
+<p align="center"><img src="docs/images/charts/nrf7002dk_mldsa65.svg" alt="nRF7002 DK ML-DSA-65"></p>
+<p align="center"><img src="docs/images/charts/nrf7002dk_mldsa87.svg" alt="nRF7002 DK ML-DSA-87"></p>
 
 ---
 
@@ -416,6 +421,10 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 | | `verify` | **6,436,940** (42.91 ms) | **6,454,577** (43.03 ms) | 6,919,444 (46.13 ms) | 7,680,538 (51.20 ms) | 8,032,380 (53.55 ms) |
 | | `bad − verify` | `+731 cyc` | — | `+483 cyc` | `−398 cyc` | — |
 
+<p align="center"><img src="docs/images/charts/rpi_pico2_mldsa44.svg" alt="Raspberry Pi Pico 2 ML-DSA-44"></p>
+<p align="center"><img src="docs/images/charts/rpi_pico2_mldsa65.svg" alt="Raspberry Pi Pico 2 ML-DSA-65"></p>
+<p align="center"><img src="docs/images/charts/rpi_pico2_mldsa87.svg" alt="Raspberry Pi Pico 2 ML-DSA-87"></p>
+
 ---
 
 ### 4.5 SparkFun MicroMod nRF52840 (Arm Cortex-M4F @ 64 MHz) — ML-DSA Four-Library Matrix (Warm Medians, 20 Runs)
@@ -434,6 +443,10 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 | | `sign` | 21,253,771 (332.09 ms) | **15,666,407 (244.78 ms)** / **15,726,915 (245.73 ms)** | 19,107,334 (298.55 ms) | 25,203,536 (393.80 ms) / 32,819,038 (512.80 ms) | 25,891,508 (404.55 ms) |
 | | `verify` | **4,467,914** (69.81 ms) | 9,013,100 (140.82 ms) / 9,016,410 (140.88 ms) | 9,487,723 (148.24 ms) | 7,883,921 (123.18 ms) / 8,218,220 (128.41 ms) | 4,476,380 (69.94 ms) |
 | | `bad − verify` | `+2,316 cyc` | `−157 cyc` | `+73 cyc` | `+1,648 cyc` | `+2,242 cyc` |
+
+<p align="center"><img src="docs/images/charts/micromod_nrf52840_mldsa44.svg" alt="SparkFun MicroMod nRF52840 ML-DSA-44"></p>
+<p align="center"><img src="docs/images/charts/micromod_nrf52840_mldsa65.svg" alt="SparkFun MicroMod nRF52840 ML-DSA-65"></p>
+<p align="center"><img src="docs/images/charts/micromod_nrf52840_mldsa87.svg" alt="SparkFun MicroMod nRF52840 ML-DSA-87"></p>
 
 ---
 

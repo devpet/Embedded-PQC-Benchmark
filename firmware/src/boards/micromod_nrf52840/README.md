@@ -25,7 +25,10 @@
 
 ## 2. Memory Footprint (Single-Stack vs. Combined)
 
-![SparkFun MicroMod nRF52840 Memory Footprint](../../../../docs/images/charts/micromod_nrf52840_memory.svg)
+<p align="center"><img src="../../../../docs/images/charts/micromod_nrf52840_memory.svg" alt="SparkFun MicroMod nRF52840 Memory Footprint"></p>
+
+- **Crypto Lib:** Pure PQC cryptographic library code and read-only lookup tables (ML-KEM-512/768/1024 + ML-DSA-44/65/87) only.
+- **Standalone Total:** **Crypto Lib** *plus* the fixed Zephyr RTOS kernel, native USB CDC ACM stack, nRF52840 drivers, and C runtime (`67,000 B` / `~65.4 KB` baseline) — this is why **Standalone Total** is larger than **Crypto Lib**, representing a complete bootable single-stack firmware image.
 
 The table below shows the **per-stack standalone footprint** (Zephyr RTOS + USB CDC ACM stack + tuned stack/kheap + that single ML-KEM + ML-DSA stack, excluding benchmark ACVP KAT vectors) alongside the **combined 4-stack benchmark binary**, derived from `build_micromod_nrf52840/zephyr/zephyr.map` (GCC 14.3.0 `-O2`, NCS `v3.4.2`, `936 KB` BOSSA code slot / `256 KB` SRAM):
 
@@ -85,7 +88,7 @@ Bringing up the SparkFun MicroMod nRF52840 was a classic embedded systems puzzle
 
 ## 5. Verified Results Summary (64 MHz Cortex-M4F)
 
-![SparkFun MicroMod nRF52840 Performance Comparison](../../../../docs/images/charts/micromod_nrf52840_perf.svg)
+<p align="center"><img src="../../../../docs/images/charts/micromod_nrf52840_perf.svg" alt="SparkFun MicroMod nRF52840 Performance Comparison"></p>
 
 - **ML-KEM-768:** Oberon `ocrypto` (`9.75 / 10.17 / 10.92 ms`) leads `wolfSSL` (`17.67 / 19.49 / 25.08 ms`), `OpenSSL` (`17.35 / 9.92 / 16.00 ms` op), and `mlkem-native` (`22.81 / 24.60 / 30.18 ms`) — all with `range = 0` cycles.
 - **ML-DSA-87:** Oberon `ocrypto` wins `keygen` (`71.78 ms`) and `verify` (`69.81 ms`), while `wolfSSL 5.9.4` (`244.78 ms`) and `mldsa-native` (`298.55 ms`) beat Oberon (`332.09 ms`) on multi-attempt signing; `OpenSSL 3.5` completes `keygen / sign / verify` in `129.03 / 393.80 / 123.18 ms`.

@@ -24,7 +24,10 @@
 
 ## 2. Memory Footprint (Single-Stack vs. Combined)
 
-![Nordic nRF7002 DK Memory Footprint](../../../../docs/images/charts/nrf7002dk_memory.svg)
+<p align="center"><img src="../../../../docs/images/charts/nrf7002dk_memory.svg" alt="Nordic nRF7002 DK Memory Footprint"></p>
+
+- **Crypto Lib:** Pure PQC cryptographic library code and read-only lookup tables (ML-KEM-512/768/1024 + ML-DSA-44/65/87) only.
+- **Standalone Total:** **Crypto Lib** *plus* the fixed Zephyr RTOS kernel, nRF5340 peripheral drivers, and C runtime (`44,237 B` / `~43.2 KB` baseline) — this is why **Standalone Total** is larger than **Crypto Lib**, representing a complete bootable single-stack firmware image.
 
 The table below shows the **per-stack standalone footprint** (Zephyr RTOS + board drivers + stack/kheap + that single ML-KEM + ML-DSA stack, excluding benchmark ACVP KAT vectors) alongside the **combined 4-stack benchmark binary**, derived from `build_nrf7002dk/zephyr/zephyr.map` (GCC 14.3.0 `-O2`, NCS `v3.4.2`, `1 MB` Flash / `448 KB` SRAM):
 
@@ -79,7 +82,7 @@ Board files in this folder (auto-loaded by `firmware/CMakeLists.txt`):
 
 ## 5. Verified Results Summary (128 MHz)
 
-![Nordic nRF7002 DK Performance Comparison](../../../../docs/images/charts/nrf7002dk_perf.svg)
+<p align="center"><img src="../../../../docs/images/charts/nrf7002dk_perf.svg" alt="Nordic nRF7002 DK Performance Comparison"></p>
 
 - **ML-KEM-768:** Oberon `ocrypto` (`4.74 / 4.86 / 5.29 ms`) leads portable C (`wolfSSL` `8.59 / 9.29 / 12.16 ms`, `OpenSSL` `8.52 / 4.91 / 7.93 ms` op, `mlkem-native` `11.17 / 11.79 / 14.37 ms`).
 - **ML-DSA-87:** Oberon `ocrypto` wins single-pass `keygen` (`33.99 ms`) and `verify` (`33.17 ms`), while `wolfSSL 5.9.4` (`93.28 ms`) and `mldsa-native` (`135.47 ms`) beat Oberon (`160.31 ms`) on multi-attempt signing by caching matrix $\hat{A}$ in heap across rejection-sampling retries.
