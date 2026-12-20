@@ -533,8 +533,9 @@ Combined multi-stack benchmark binaries (all suites + NIST ACVP KATs + cross-che
 | **Nordic nRF7002 DK** (`nrf5340`, 1 MB / 448 KB) | Full ML-KEM + ML-DSA + X-Checks (4 stacks) | 736,204 B / 1 MB | 70.21% | **86,164 B** / 448 KB | 18.78% | **~362 KB** | [nrf7002dk/README.md](firmware/src/boards/nrf7002dk/README.md) |
 | **Raspberry Pi Pico 2** (`rp2350a`, 4 MB / 520 KB) | Full ML-KEM + ML-DSA + X-Checks (3 stacks) | 552,680 B / 4 MB | 13.18% | **72,908 B** / 520 KB | 13.69% | **~447 KB** | [rpi_pico2/README.md](firmware/src/boards/rpi_pico2/README.md) |
 | **SparkFun MicroMod nRF52840** (`nrf52840`, 936 KB / 256 KB) | Full ML-KEM + ML-DSA + X-Checks (4 stacks + USB CDC) | 762,376 B / 936 KB | 79.54% | **68,604 B** / 256 KB | 26.17% | **~189 KB** | [micromod_nrf52840/README.md](firmware/src/boards/micromod_nrf52840/README.md) |
+| **Sony Spresense** (`CXD5602`, 1.5 MB shared SRAM) | Full ML-KEM + ML-DSA + X-Checks (3 stacks + NuttX 10.2.0) | 685,340 B (`text+data` in SRAM) | 43.57% | **33,876 B** (`.bss`) | 2.15% | **~854 KB** | [spresense/README.md](firmware/src/boards/spresense/README.md) |
 
-*(Standalone single-stack Flash usage excluding benchmark KATs is only **`74.8–97.3 KB` (`7.1–9.3%`)** on nRF7002 DK, **`57.9–80.4 KB` (`1.4–1.9%`)** on Pico 2, and **`96.5–123.9 KB` (`10.1–12.9%`)** on MicroMod nRF52840.)*
+*(Standalone single-stack Flash usage excluding benchmark KATs is only **`74.8–97.3 KB` (`7.1–9.3%`)** on nRF7002 DK, **`57.9–80.4 KB` (`1.4–1.9%`)** on Pico 2, and **`96.5–123.9 KB` (`10.1–12.9%`)** on MicroMod nRF52840. On Sony Spresense, `CONFIG_BOOT_RUNFROMISRAM=y` loads code directly into the 1.5 MB SRAM (`719,216 B` / `45.72%` total `text+data+bss`, leaving `~854 KB` free for stacks & heap); unstripped `libapps.a` Crypto Lib sizes are **`30.0 KB`** OpenSSL 3.5, **`57.9 KB`** `mlkem/mldsa-native`, and **`113.0 KB`** wolfSSL 5.9.4.)*
 
 ---
 
