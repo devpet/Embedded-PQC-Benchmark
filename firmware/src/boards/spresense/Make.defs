@@ -1,0 +1,3 @@
+ifneq ($(CONFIG_EXAMPLES_PQC_BENCH),)
+CONFIGURED_APPS += pqc_bench
+endif

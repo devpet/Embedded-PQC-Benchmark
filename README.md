@@ -11,10 +11,11 @@ This repository provides a reproducible, multi-board, multi-library post-quantum
   2. **wolfSSL `5.9.4`** — Open-source portable C (`WOLFSSL_WC_MLKEM`, `WOLFSSL_HAVE_MLDSA`, `WOLFSSL_SMALL_STACK`).
   3. **`pq-code-package/mlkem-native v2.1.0` & `pq-code-package/mldsa-native`** — Formally verified (CBMC) portable C90 implementations from the Post-Quantum Code Package (PQCP), selected as the PQC backends for **Mbed TLS / TF-PSA-Crypto**.
   4. **OpenSSL `3.5`** (`3.5.10-dev`) — Unmodified `crypto/ml_kem/ml_kem.c`, `crypto/ml_dsa/ml_dsa_*.c`, `crypto/sha/sha3.c`, and `crypto/sha/keccak1600.c` compiled directly on Zephyr via a minimal runtime shim.
-- **Three Physical Arm Cortex-M Boards Benchmarked** *(each with its own self-contained folder, hardware specs, single-stack memory breakdown, and adaptation story)*:
-  - **[Nordic nRF7002 DK](firmware/src/boards/nrf7002dk/README.md)** (`nrf7002dk/nrf5340/cpuapp`, nRF5340 **Arm Cortex-M33** @ **128 MHz** and **64 MHz**, 1 MB internal Flash + 8 KB I-cache, 448 KB app SRAM, CryptoCell-312 HW TRNG, 4 stacks).
-  - **[Raspberry Pi Pico 2](firmware/src/boards/rpi_pico2/README.md)** (`rpi_pico2/rp2350a/m33`, RP2350A **Arm Cortex-M33** @ **150 MHz**, 4 MB external W25Q32 QSPI XIP Flash + 16 KB XIP cache, 520 KB striped 10-bank SRAM, RP2350 TrustZone HW TRNG, 3 portable C stacks, flashed/debugged via **Raspberry Pi Debug Probe**).
-  - **[SparkFun MicroMod nRF52840](firmware/src/boards/micromod_nrf52840/README.md)** (`micromod/nrf52840`, nRF52840 **Arm Cortex-M4F** @ **64 MHz**, 1 MB internal Flash / 936 KB BOSSA slot, **256 KB SRAM**, CryptoCell-310 HW TRNG, 4 stacks, flashed & logged over single USB-C cable via Arduino BOSSA + USB CDC ACM).
+- **Four Physical Arm Cortex-M Boards Benchmarked** *(each with its own self-contained folder, hardware specs, memory breakdown, and adaptation story)*:
+  - **[Nordic nRF7002 DK](firmware/src/boards/nrf7002dk/README.md)** (`nrf7002dk/nrf5340/cpuapp`, nRF5340 **Arm Cortex-M33** @ **128 MHz** and **64 MHz**, Zephyr RTOS, 1 MB internal Flash + 8 KB I-cache, 448 KB app SRAM, CryptoCell-312 HW TRNG, 4 stacks).
+  - **[Raspberry Pi Pico 2](firmware/src/boards/rpi_pico2/README.md)** (`rpi_pico2/rp2350a/m33`, RP2350A **Arm Cortex-M33** @ **150 MHz**, Zephyr RTOS, 4 MB external W25Q32 QSPI XIP Flash + 16 KB XIP cache, 520 KB striped 10-bank SRAM, RP2350 TrustZone HW TRNG, 3 portable C stacks, flashed/debugged via **Raspberry Pi Debug Probe**).
+  - **[SparkFun MicroMod nRF52840](firmware/src/boards/micromod_nrf52840/README.md)** (`micromod/nrf52840`, nRF52840 **Arm Cortex-M4F** @ **64 MHz**, Zephyr RTOS, 1 MB internal Flash / 936 KB BOSSA slot, **256 KB SRAM**, CryptoCell-310 HW TRNG, 4 stacks, flashed & logged over single USB-C cable via Arduino BOSSA + USB CDC ACM).
+  - **[Sony Spresense](firmware/src/boards/spresense/README.md)** (`CXD5602`, **Arm Cortex-M4F** @ **156 MHz**, **NuttX 10.2.0**, **1.5 MB internal SRAM** with XIP-from-SRAM, GCC 9.2.1, 3 portable C stacks via minimal `zephyr_compat/` shim, flashed & logged via built-in CP2102N USB-UART).
 
 Every single measured run is checked on-device for cryptographic correctness against NIST FIPS 203 / FIPS 204 ACVP Known Answer Tests (KATs), and every summary line in `logs/` is independently verified by `scripts/verify_cycles.py` (`match = yes`, `0` failed runs across all split logs).
 
@@ -33,13 +34,16 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │       ├── nrf7002dk.jpg
 │       ├── rpi_pico2.jpg
 │       ├── micromod_nrf52840.jpg
+│       ├── sony_spresence.jpg
 │       └── charts/                            # Single-graph SVG bar charts per board & PQC algorithm
 │           ├── nrf7002dk_mlkem{512,768,1024}.svg / nrf7002dk_mldsa{44,65,87}.svg
 │           ├── rpi_pico2_mlkem{512,768,1024}.svg / rpi_pico2_mldsa{44,65,87}.svg
 │           ├── micromod_nrf52840_mlkem{512,768,1024}.svg / micromod_nrf52840_mldsa{44,65,87}.svg
+│           ├── spresense_mlkem{512,768,1024}.svg / spresense_mldsa{44,65,87}.svg
 │           ├── nrf7002dk_perf.svg / nrf7002dk_memory.svg
 │           ├── rpi_pico2_perf.svg / rpi_pico2_memory.svg
-│           └── micromod_nrf52840_perf.svg / micromod_nrf52840_memory.svg
+│           ├── micromod_nrf52840_perf.svg / micromod_nrf52840_memory.svg
+│           └── spresense_perf.svg / spresense_memory.svg
 ├── firmware/
 │   ├── CMakeLists.txt                         # Board-aware Zephyr build (auto-loads src/boards/<board>/)
 │   ├── Kconfig                                # Enables hardware 32-bit DWT CYCCNT on RP2350 Cortex-M33
@@ -56,11 +60,16 @@ Every single measured run is checked on-device for cryptographic correctness aga
 │   │   │   │   ├── README.md
 │   │   │   │   ├── rpi_pico2_rp2350a_m33.conf
 │   │   │   │   └── main_rpi_pico2.c
-│   │   │   └── micromod_nrf52840/             # SparkFun MicroMod nRF52840 (Cortex-M4F @ 64 MHz) — see README.md
+│   │   │   ├── micromod_nrf52840/             # SparkFun MicroMod nRF52840 (Cortex-M4F @ 64 MHz) — see README.md
+│   │   │   │   ├── README.md
+│   │   │   │   ├── micromod_nrf52840.conf
+│   │   │   │   ├── micromod_nrf52840.overlay
+│   │   │   │   └── main_micromod_nrf52840.c
+│   │   │   └── spresense/                     # Sony Spresense (CXD5602 Cortex-M4F @ 156 MHz, NuttX) — see README.md
 │   │   │       ├── README.md
-│   │   │       ├── micromod_nrf52840.conf
-│   │   │       ├── micromod_nrf52840.overlay
-│   │   │       └── main_micromod_nrf52840.c
+│   │   │       ├── Kconfig / Make.defs / Makefile / defconfig
+│   │   │       ├── user_settings.h / spresense_rng.c / main_spresense.c
+│   │   │       └── zephyr_compat/             # Minimal NuttX header shim (DWT CYCCNT, irq_lock, printk)
 │   │   ├── KATs/                              # NIST FIPS 203 & FIPS 204 ACVP Known Answer Test vectors (see README.md)
 │   │   │   ├── README.md
 │   │   │   ├── kat_mlkem512.h / 768.h / 1024.h
@@ -95,7 +104,8 @@ Every single measured run is checked on-device for cryptographic correctness aga
 ├── logs/
 │   ├── nrf7002dk/                             # Verified raw & split UART logs from Nordic nRF7002 DK (128 & 64 MHz)
 │   ├── rpi_pico2/                             # Verified raw & split UART logs from Raspberry Pi Pico 2 (150 MHz)
-│   └── micromod_nrf52840/                     # Full USB CDC ACM capture from SparkFun MicroMod nRF52840 (64 MHz)
+│   ├── micromod_nrf52840/                     # Full USB CDC ACM capture from SparkFun MicroMod nRF52840 (64 MHz)
+│   └── spresense/                             # Full NuttX NSH capture from Sony Spresense (CXD5602, 156 MHz)
 └── scripts/
     ├── verify_cycles.py                       # Independent verifier: recomputes medians & times for ML-KEM & ML-DSA
     ├── split_mldsa_log.py                     # Splits raw UART captures into per-library/per-level ML-DSA & xcheck logs
@@ -328,7 +338,32 @@ Under FIPS 203, deterministic `Encaps_internal(ek, m = 0x00..0x1F)` and implicit
 
 ---
 
-### 3.7 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
+### 3.7 Sony Spresense (CXD5602 Cortex-M4F @ 156 MHz, NuttX 10.2.0) — ML-KEM Three-Library Matrix (Warm Medians, 20 Runs)
+
+> *Built with Spresense SDK `v2.5.1` (`arm-none-eabi-gcc 9.2.1 -O2`, `CONFIG_BOOT_RUNFROMISRAM=y`, CPU locked to HV 156 MHz). Every operation achieved `range = 0` cycles and `rej − decaps = 0` cycles.*
+
+| Variant | Op | **wolfSSL 5.9.4** `op` | **wolfSSL 5.9.4** `prep + op` (one-shot) | **`mlkem-native v2.1.0`** `op` (`prep=0`) | **OpenSSL 3.5** `op` (cached A) | **OpenSSL 3.5** `prep + op` (one-shot) |
+|---|---|---:|---:|---:|---:|---:|
+| **ML-KEM-512** | `keygen` | **775,087** (4.96 ms) | **775,087** (4.96 ms) | 1,050,358 (6.73 ms) | 1,323,930 (8.48 ms) | 1,324,492 (8.49 ms) |
+| | `encaps` | 820,389 (5.25 ms) | **1,005,452** (6.45 ms) | 1,208,261 (7.74 ms) | **695,522 (4.45 ms)** | 1,437,254 (9.21 ms) |
+| | `decaps` | **1,093,293 (7.00 ms)** | **1,290,151** (8.27 ms) | 1,497,437 (9.59 ms) | 1,141,252 (7.31 ms) | 1,890,680 (12.12 ms) |
+| | `rej − decaps` | `0 cyc` | — | `0 cyc` | `0 cyc` | — |
+| **ML-KEM-768** | `keygen` | **1,278,007** (8.19 ms) | **1,278,007** (8.19 ms) | 1,765,002 (11.31 ms) | 2,126,812 (13.63 ms) | 2,127,374 (13.64 ms) |
+| | `encaps` | 1,399,939 (8.97 ms) | **1,675,309** (10.74 ms) | 1,928,539 (12.36 ms) | **877,750 (5.62 ms)** | 2,356,265 (15.10 ms) |
+| | `decaps` | 1,788,706 (11.46 ms) | **2,081,254** (13.34 ms) | 2,333,506 (14.95 ms) | **1,504,964 (9.64 ms)** | 2,994,536 (19.20 ms) |
+| | `rej − decaps` | `0 cyc` | — | `0 cyc` | `0 cyc` | — |
+| **ML-KEM-1024** | `keygen` | **2,133,482** (13.67 ms) | **2,133,482** (13.67 ms) | 2,779,331 (17.81 ms) | 3,390,579 (21.73 ms) | 3,391,141 (21.74 ms) |
+| | `encaps` | 2,277,298 (14.59 ms) | **2,642,975** (16.94 ms) | 3,007,513 (19.27 ms) | **1,159,976 (7.43 ms)** | 3,662,154 (23.48 ms) |
+| | `decaps` | 2,783,539 (17.84 ms) | **3,171,777** (20.33 ms) | 3,544,876 (22.72 ms) | **1,973,174 (12.64 ms)** | 4,489,767 (28.78 ms) |
+| | `rej − decaps` | `0 cyc` | — | `0 cyc` | `0 cyc` | — |
+
+<p align="center"><img src="docs/images/charts/spresense_mlkem512.svg" alt="Sony Spresense ML-KEM-512"></p>
+<p align="center"><img src="docs/images/charts/spresense_mlkem768.svg" alt="Sony Spresense ML-KEM-768"></p>
+<p align="center"><img src="docs/images/charts/spresense_mlkem1024.svg" alt="Sony Spresense ML-KEM-1024"></p>
+
+---
+
+### 3.8 Cross-Board ML-KEM Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
 
 | Library (One-Shot `prep+op`) | Variant | Op | **Pico 2 (RP2350 @ 150 MHz)** Cycles · Time | **nRF7002 DK (nRF5340 @ 128 MHz)** Cycles · Time | Cycle Delta (Pico 2 vs nRF) | Wall-Clock Delta (Pico 2 vs nRF) |
 |---|---|---|---:|---:|---:|---:|
@@ -450,7 +485,30 @@ Because pure deterministic ML-DSA (`ctx = empty`, `rnd = 0x00*32`) over a fixed 
 
 ---
 
-### 4.6 Cross-Board ML-DSA Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
+### 4.6 Sony Spresense (CXD5602 Cortex-M4F @ 156 MHz, NuttX 10.2.0) — ML-DSA Three-Library Matrix (Warm Medians, 20 Runs)
+
+| Variant | Op | **wolfSSL 5.9.4** `op` | **wolfSSL 5.9.4** `prep + op` (one-shot) | **`mldsa-native`** `op` (`prep=0`) | **OpenSSL 3.5** `op` (decoded key) | **OpenSSL 3.5** `prep + op` (one-shot) |
+|---|---|---:|---:|---:|---:|---:|
+| **ML-DSA-44** | `keygen` | **3,541,839** (22.70 ms) | **3,541,839** (22.70 ms) | 3,948,829 (25.31 ms) | 5,487,257 (35.17 ms) | 5,488,204 (35.18 ms) |
+| | `sign` | **4,228,002 (27.10 ms)** | **4,279,870** (27.44 ms) | 5,288,089 (33.89 ms) | 8,118,137 (52.03 ms) | 12,980,932 (83.21 ms) |
+| | `verify` | **3,555,858 (22.79 ms)** | **3,570,377** (22.89 ms) | 3,891,544 (24.94 ms) | 5,060,435 (32.43 ms) | 5,474,954 (35.10 ms) |
+| | `bad − verify` | `−404 cyc` | — | `+15 cyc` | `−339 cyc` | — |
+| **ML-DSA-65** | `keygen` | **6,158,497** (39.47 ms) | **6,158,497** (39.47 ms) | 6,863,913 (43.99 ms) | 9,512,899 (60.98 ms) | 9,513,846 (60.99 ms) |
+| | `sign` | **14,067,214 (90.17 ms)** | **14,135,473** (90.61 ms) | 19,086,612 (122.35 ms) | 32,867,907 (210.69 ms) | 41,343,685 (265.02 ms) |
+| | `verify` | **6,115,369 (39.20 ms)** | **6,136,931** (39.34 ms) | 6,607,857 (42.35 ms) | 8,576,873 (54.97 ms) | 9,192,315 (58.93 ms) |
+| | `bad − verify` | `−589 cyc` | — | `+50 cyc` | `+473 cyc` | — |
+| **ML-DSA-87** | `keygen` | **10,693,166** (68.54 ms) | **10,693,166** (68.54 ms) | 11,708,113 (75.05 ms) | 15,890,062 (101.85 ms) | 15,891,009 (101.87 ms) |
+| | `sign` | **17,835,164 (114.32 ms)** | **17,933,433** (114.96 ms) | 23,350,275 (149.68 ms) | 38,218,292 (244.98 ms) | 53,045,125 (340.03 ms) |
+| | `verify` | **10,706,198 (68.62 ms)** | **10,734,799** (68.81 ms) | 11,457,668 (73.44 ms) | 14,862,868 (95.27 ms) | 15,679,227 (100.51 ms) |
+| | `bad − verify` | `−796 cyc` | — | `+50 cyc` | `+680 cyc` | — |
+
+<p align="center"><img src="docs/images/charts/spresense_mldsa44.svg" alt="Sony Spresense ML-DSA-44"></p>
+<p align="center"><img src="docs/images/charts/spresense_mldsa65.svg" alt="Sony Spresense ML-DSA-65"></p>
+<p align="center"><img src="docs/images/charts/spresense_mldsa87.svg" alt="Sony Spresense ML-DSA-87"></p>
+
+---
+
+### 4.7 Cross-Board ML-DSA Comparison: Raspberry Pi Pico 2 (150 MHz) vs. Nordic nRF7002 DK (128 MHz)
 
 | Library (`op` Cycles · Time) | Variant | Op | **Pico 2 (RP2350 @ 150 MHz)** | **nRF7002 DK (nRF5340 @ 128 MHz)** | Cycle Delta (Pico 2 vs nRF) | Wall-Clock Delta (Pico 2 vs nRF) |
 |---|---|---|---:|---:|---:|---:|

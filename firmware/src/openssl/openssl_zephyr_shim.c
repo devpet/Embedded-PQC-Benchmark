@@ -20,6 +20,8 @@
 #include <zephyr/device.h>
 #include <zephyr/drivers/entropy.h>
 #define OSSL_TRNG_NODE DT_NODELABEL(rng)
+#elif defined(CONFIG_SPRESENSE_PQC_RNG)
+extern int spresense_rng_fill(unsigned char *buf, size_t len);
 #endif
 
 struct evp_md_st {
@@ -305,6 +307,8 @@ static int hw_trng_bytes(unsigned char *buf, size_t num)
         num -= chunk;
     }
     return 1;
+#elif defined(CONFIG_SPRESENSE_PQC_RNG)
+    return (spresense_rng_fill(buf, num) == 0) ? 1 : 0;
 #else
     (void)buf;
     (void)num;

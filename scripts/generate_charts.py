@@ -73,6 +73,14 @@ DATASETS = [
                     ("OpenSSL",      [10.76, 7.42, 11.84]),
                 ],
             ),
+            (
+                "Sony Spresense (M4F @ 156 MHz)",
+                [
+                    ("wolfSSL",      [4.96, 5.25, 7.00]),
+                    ("mlkem-native", [6.73, 7.74, 9.59]),
+                    ("OpenSSL",      [8.48, 4.45, 7.31]),
+                ],
+            ),
         ],
     },
     {
@@ -105,6 +113,14 @@ DATASETS = [
                     ("wolfSSL",      [17.67, 19.49, 25.08]),
                     ("mlkem-native",    [22.81, 24.60, 30.18]),
                     ("OpenSSL",      [17.35, 9.92, 16.00]),
+                ],
+            ),
+            (
+                "Sony Spresense (M4F @ 156 MHz)",
+                [
+                    ("wolfSSL",      [8.19, 8.97, 11.46]),
+                    ("mlkem-native", [11.31, 12.36, 14.95]),
+                    ("OpenSSL",      [13.63, 5.62, 9.64]),
                 ],
             ),
         ],
@@ -141,6 +157,14 @@ DATASETS = [
                     ("OpenSSL",      [27.23, 13.22, 21.02]),
                 ],
             ),
+            (
+                "Sony Spresense (M4F @ 156 MHz)",
+                [
+                    ("wolfSSL",      [13.67, 14.59, 17.84]),
+                    ("mlkem-native", [17.81, 19.27, 22.72]),
+                    ("OpenSSL",      [21.73, 7.43, 12.64]),
+                ],
+            ),
         ],
     },
     {
@@ -173,6 +197,14 @@ DATASETS = [
                     ("wolfSSL",      [48.49, 58.45, 46.75]),
                     ("mldsa-native",    [51.14, 67.97, 50.95]),
                     ("OpenSSL",      [47.11, 83.25, 45.16]),
+                ],
+            ),
+            (
+                "Sony Spresense (M4F @ 156 MHz)",
+                [
+                    ("wolfSSL",      [22.70, 27.10, 22.79]),
+                    ("mldsa-native", [25.31, 33.89, 24.94]),
+                    ("OpenSSL",      [35.17, 52.03, 32.43]),
                 ],
             ),
         ],
@@ -209,6 +241,14 @@ DATASETS = [
                     ("OpenSSL",      [79.08, 358.09, 73.73]),
                 ],
             ),
+            (
+                "Sony Spresense (M4F @ 156 MHz)",
+                [
+                    ("wolfSSL",      [39.47, 90.17, 39.20]),
+                    ("mldsa-native", [43.99, 122.35, 42.35]),
+                    ("OpenSSL",      [60.98, 210.69, 54.97]),
+                ],
+            ),
         ],
     },
     {
@@ -241,6 +281,14 @@ DATASETS = [
                     ("wolfSSL",      [146.21, 244.78, 140.82]),
                     ("mldsa-native",    [151.00, 298.55, 148.24]),
                     ("OpenSSL",      [129.03, 393.80, 123.18]),
+                ],
+            ),
+            (
+                "Sony Spresense (M4F @ 156 MHz)",
+                [
+                    ("wolfSSL",      [68.54, 114.32, 68.62]),
+                    ("mldsa-native", [75.05, 149.68, 73.44]),
+                    ("OpenSSL",      [101.85, 244.98, 95.27]),
                 ],
             ),
         ],
@@ -585,6 +633,31 @@ BOARD_PERF_CHARTS = [
             ),
         ],
     },
+    {
+        "slug": "spresense_perf",
+        "title": "Sony Spresense — Stack Comparison",
+        "subtitle": "CXD5602 Cortex-M4F @ 156 MHz (NuttX 10.2.0, GCC 9.2.1) · Warm medians · Lower is faster",
+        "panels": [
+            (
+                "ML-KEM-768 (FIPS 203)",
+                PALETTE_KEM,
+                [
+                    ("wolfSSL",      [8.19, 8.97, 11.46]),
+                    ("mlkem-native", [11.31, 12.36, 14.95]),
+                    ("OpenSSL",      [13.63, 5.62, 9.64]),
+                ],
+            ),
+            (
+                "ML-DSA-65 (FIPS 204)",
+                PALETTE_DSA,
+                [
+                    ("wolfSSL",      [39.47, 90.17, 39.20]),
+                    ("mldsa-native", [43.99, 122.35, 42.35]),
+                    ("OpenSSL",      [60.98, 210.69, 54.97]),
+                ],
+            ),
+        ],
+    },
 ]
 
 BOARD_MEM_CHARTS = [
@@ -641,6 +714,23 @@ BOARD_MEM_CHARTS = [
             ("OpenSSL",            [29.8, 185.0]),
             ("mlkem/mldsa-native", [29.8, 138.0]),
             ("wolfSSL",            [37.5, 105.0]),
+        ],
+    },
+    {
+        "slug": "spresense_memory",
+        "title": "Sony Spresense — Memory Footprint (NuttX 10.2.0)",
+        "subtitle": "1.5 MB Internal SRAM (XIP from SRAM) · libapps.a Crypto Lib vs. combined nuttx ELF (669.3 KB)",
+        "footer": "Crypto Lib = pure PQC code/tables (wolfSSL unstripped)  |  Combined nuttx = 702.4 KB total inside 1.5 MB SRAM",
+        "ram_cap_kb": 1536,
+        "flash_stacks": [
+            ("OpenSSL",            [30.0, 669.3]),
+            ("mlkem/mldsa-native", [57.9, 669.3]),
+            ("wolfSSL",            [113.0, 669.3]),
+        ],
+        "ram_stacks": [
+            ("OpenSSL",            [33.1, 185.0]),
+            ("mlkem/mldsa-native", [33.1, 138.0]),
+            ("wolfSSL",            [33.1, 105.0]),
         ],
     },
 ]
@@ -927,6 +1017,8 @@ def main():
                 b_slug = "nrf7002dk"
             elif "Pico 2" in board_title:
                 b_slug = "rpi_pico2"
+            elif "Spresense" in board_title:
+                b_slug = "spresense"
             else:
                 b_slug = "micromod_nrf52840"
             slug = f"{b_slug}_{ds['slug']}"

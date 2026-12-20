@@ -1,0 +1,22 @@
+config EXAMPLES_PQC_BENCH
+	tristate "Embedded PQC Benchmark (ML-KEM & ML-DSA)"
+	default n
+	---help---
+		Run FIPS 203 ML-KEM and FIPS 204 ML-DSA benchmarks across wolfSSL,
+		OpenSSL 3.5, mlkem-native, and mldsa-native on Sony Spresense.
+
+if EXAMPLES_PQC_BENCH
+
+config EXAMPLES_PQC_BENCH_PROGNAME
+	string "Program name"
+	default "pqc_bench"
+
+config EXAMPLES_PQC_BENCH_PRIORITY
+	int "Task priority"
+	default 100
+
+config EXAMPLES_PQC_BENCH_STACKSIZE
+	int "Task stack size"
+	default 49152
+
+endif

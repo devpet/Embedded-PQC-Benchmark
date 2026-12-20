@@ -1,6 +1,16 @@
 # Build outputs
 firmware/build*/
 build*/
+*.o
+*.d
+*.ddc
+*.bak
+Make.dep
+.depend
+.built
+.context
+.kconfig
+*.spk
 
 # IDE & Editor caches
 .DS_Store
